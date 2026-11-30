@@ -26,6 +26,7 @@ export function mediosDossier(c) {
     if (b.imgs) lista.push(...b.imgs);
     if (b.side) lista.push(b.side);
     if (b.foto) lista.push(b.foto);
+    if (b.type === 'faq') for (const x of b.items || []) if (x.dibujo) lista.push(x.dibujo);
     if (b.type === 'ciclos') {
       if (b.chiqueten) lista.push(b.chiqueten);
       for (const z of b.ciclos || []) { if (z.sticker) lista.push(z.sticker); for (const l of z.libros || []) if (l.img) lista.push(l.img); }
@@ -151,13 +152,24 @@ function ciclosBlock(b, id, ctx) {
 /* ---------- Preguntas frecuentes (tipo `faq`) ----------
    Lista de preguntas desplegables (<details>, sin JavaScript). Las mismas preguntas y respuestas van como FAQPage
    en los datos para buscadores (ver renderDossier), así Google puede mostrarlas. */
-function faqBlock(b, id) {
+function faqBlock(b, id, sitio, ctx) {
+  const colores = ['verde', 'frambuesa', 'bordo']; // al abrirse, cada pregunta toma el color de un ciclo
   let h = `<section class="text faq" id="${id || 'preguntas-frecuentes'}">` +
     (b.eb ? `<div class="eyebrow color-bordo">${esc(b.eb)}</div>` : '') +
     (b.phrase ? `<p class="trazo big-phrase">${esc(b.phrase)}</p>` : '') +
     '<div class="faq-lista">';
-  for (const x of b.items || []) h += `<details><summary><span>${esc(x.q)}</span></summary><div class="resp"><p>${esc(x.a)}</p></div></details>`;
-  return h + '</div></section>';
+  (b.items || []).forEach((x, k) => {
+    h += `<details class="col-${colores[k % 3]}"><summary><span class="q">${esc(x.q)}</span>` +
+      (x.dibujo ? `<span class="dib" aria-hidden="true">${ctx.media(x.dibujo, { sizes: '56px', lazy: true })}</span>` : '') +
+      `</summary><div class="resp"><p>${esc(x.a)}</p></div></details>`;
+  });
+  h += '</div>';
+  // "otra": una línea y un botón a WhatsApp para quien se quedó con otra duda.
+  if (b.otra && sitio && sitio.whatsapp) {
+    const wa = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(b.otra.mensaje || '')}`;
+    h += `<div class="faq-otra">${b.otra.texto ? `<p>${esc(b.otra.texto)}</p>` : ''}<div class="acciones"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${icono('wa', 'fl')} ${esc(b.otra.boton || 'Escribinos por WhatsApp')}</a></div></div>`;
+  }
+  return h + '</section>';
 }
 
 /* ---------- recorrido: un recuadro que lleva a la página siguiente ----------
@@ -304,7 +316,7 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
     if (b.type === 'text') h += textBlock(b, id, ctx);
     else if (b.type === 'manif') h += manifBlock(b, id, c, ctx);
     else if (b.type === 'ciclos') h += ciclosBlock(b, id, ctx);
-    else if (b.type === 'faq') h += faqBlock(b, id);
+    else if (b.type === 'faq') h += faqBlock(b, id, sitio, ctx);
     else if (b.type === 'seguir') h += seguirBlock(c, null, ctx);
     else if (b.type === 'sumate') h += sumateBlock(b, sitio, ctx);
     else if (b.type === 'contacto') h += contactoBlock(c, ctx);

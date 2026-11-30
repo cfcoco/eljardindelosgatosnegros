@@ -394,43 +394,80 @@
       "id": "bfaq",
       "type": "faq",
       "eb": "PREGUNTAS FRECUENTES",
-      "phrase": "Lo que seguro te preguntás",
+      "phrase": "Te respondemos todo",
       "items": [
         {
           "q": "¿Cómo es la dinámica? ¿Necesito saber de literatura para participar?",
-          "a": "Para nada. No es una clase ni un taller académico: no venimos a rendir examen ni a demostrar cuánto sabemos, sino a compartir qué nos despertó un libro. La charla tiene orden y profundidad, pero en un clima distendido donde caben tanto el análisis como una impresión personal."
+          "a": "Para nada. No es una clase ni un taller académico: no venimos a rendir examen ni a demostrar cuánto sabemos, sino a compartir qué nos despertó un libro. La charla tiene orden y profundidad, pero en un clima distendido donde caben tanto el análisis como una impresión personal.",
+          "dibujo": {
+            "src": "img/faq/lentes.png",
+            "alt": ""
+          }
         },
         {
           "q": "¿Qué incluye cada encuentro del club?",
-          "a": "Tu inscripción cubre el lugar en la mesa, la coordinación de la charla con dinámicas para romper el hielo, pequeños detalles diseñados especialmente para el club (como señaladores o stickers de cada ciclo) y una merienda básica acordada con el café anfitrión: una infusión a elección y un acompañamiento dulce o salado. Si tenés ganas de pedir algo adicional de la carta, podés hacerlo por tu cuenta directamente en el lugar."
+          "a": "Tu inscripción cubre el lugar en la mesa, la coordinación de la charla con dinámicas para romper el hielo, pequeños detalles diseñados especialmente para el club (como señaladores o stickers de cada ciclo) y una merienda básica acordada con el café anfitrión: una infusión a elección y un acompañamiento dulce o salado. Si tenés ganas de pedir algo adicional de la carta, podés hacerlo por tu cuenta directamente en el lugar.",
+          "dibujo": {
+            "src": "img/faq/tacita.png",
+            "alt": ""
+          }
         },
         {
           "q": "¿Dónde se hacen los encuentros y cuántas personas participan?",
-          "a": "Los encuentros son presenciales, en cafés y espacios elegidos de Villa Allende y alrededores de Sierras Chicas, en Córdoba. Trabajamos con mesas íntimas de entre 5 y 10 personas para que todos puedan escucharse sin apuro y la conversación fluya de verdad."
+          "a": "Los encuentros son presenciales, en cafés y espacios elegidos de Villa Allende y alrededores de Sierras Chicas, en Córdoba. Trabajamos con mesas íntimas de entre 5 y 10 personas para que todos puedan escucharse sin apuro y la conversación fluya de verdad.",
+          "dibujo": {
+            "src": "img/faq/lavanda.png",
+            "alt": ""
+          }
         },
         {
           "q": "¿Puedo ir solo o sola? ¿Y si prefiero escuchar antes que hablar?",
-          "a": "Sí, la mayoría de quienes se suman vienen solos, así que nadie queda afuera. Tampoco hay obligación de opinar sobre cada capítulo: escuchar es una parte fundamental del encuentro. Podés participar activamente en el debate o simplemente acompañar con tu café y sumarte cuando tengas ganas."
+          "a": "Sí, la mayoría de quienes se suman vienen solos, así que nadie queda afuera. Tampoco hay obligación de opinar sobre cada capítulo: escuchar es una parte fundamental del encuentro. Podés participar activamente en el debate o simplemente acompañar con tu café y sumarte cuando tengas ganas.",
+          "dibujo": {
+            "src": "img/faq/chiqueten.png",
+            "alt": ""
+          }
         },
         {
           "q": "¿Qué libros se leen y cómo los consigo?",
-          "a": "Alternamos clásicos y literatura contemporánea a lo largo de tres miradas que rotan mes a mes (Un jardín, Un gato y Una vida), elegidos por su calidad narrativa y fuera de la prisa de las modas editoriales. Cada vez que anunciamos un título, te indicamos en qué librerías de la zona podés conseguirlo —buscando siempre beneficios con espacios amigos— y también podés leerlo en formato digital o prestado."
+          "a": "Alternamos clásicos y literatura contemporánea a lo largo de tres miradas que rotan mes a mes (Un jardín, Un gato y Una vida), elegidos por su calidad narrativa y fuera de la prisa de las modas editoriales. Cada vez que anunciamos un título, te indicamos en qué librerías de la zona podés conseguirlo —buscando siempre beneficios con espacios amigos— y también podés leerlo en formato digital o prestado.",
+          "dibujo": {
+            "src": "img/faq/pila-de-libros.png",
+            "alt": ""
+          }
         },
         {
           "q": "¿Tengo que asistir todos los meses o terminar el libro sí o sí?",
-          "a": "No hace falta comprometerte con el año entero: podés anotarte solo a las lecturas que te interesen o a las fechas que te queden cómodas. Y si por tiempos de la vida no llegaste a leer las últimas páginas, podés venir igual; solo tené en cuenta que en la mesa vamos a hablar del libro completo y habrá spoilers."
+          "a": "No hace falta comprometerte con el año entero: podés anotarte solo a las lecturas que te interesen o a las fechas que te queden cómodas. Y si por tiempos de la vida no llegaste a leer las últimas páginas, podés venir igual; solo tené en cuenta que en la mesa vamos a hablar del libro completo y habrá spoilers.",
+          "dibujo": {
+            "src": "img/faq/cartita.png",
+            "alt": ""
+          }
         },
         {
           "q": "¿Hay un límite de edad?",
-          "a": "La propuesta está pensada para lectores a partir de los 18 años."
+          "a": "La propuesta está pensada para lectores a partir de los 18 años.",
+          "dibujo": {
+            "src": "img/faq/ex-libris.png",
+            "alt": ""
+          }
         },
         {
           "q": "¿Cuánto cuesta y cómo reservo mi lugar?",
-          "a": "El encuentro tiene un valor base de $25.000 (que puede variar levemente según el café anfitrión de ese mes). Como los cupos son reducidos, tu lugar queda confirmado una vez realizada la contribución de reserva por transferencia. Podés consultar las fechas disponibles y anotarte escribiendo por WhatsApp."
+          "a": "El encuentro tiene un valor base de $25.000 (que puede variar levemente según el café anfitrión de ese mes). Como los cupos son reducidos, tu lugar queda confirmado una vez realizada la contribución de reserva por transferencia. Podés consultar las fechas disponibles y anotarte escribiendo por WhatsApp.",
+          "dibujo": {
+            "src": "img/faq/gato-acostado.png",
+            "alt": ""
+          }
         }
       ],
       "pagina": "sobre-el-club",
-      "_ayuda": "Preguntas frecuentes: cada item lleva q (pregunta) y a (respuesta). Se muestran desplegables y además le avisan a Google (FAQPage) para que aparezcan en las búsquedas. Para sumar o mover una pregunta, se edita esta lista."
+      "_ayuda": "Preguntas frecuentes: cada item lleva q (pregunta), a (respuesta) y dibujo (el dibujito del costado). Al tocar una pregunta se abre con el color de un ciclo (verde, frambuesa, bordó) y el dibujo se destaca. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es la línea y el botón de WhatsApp del final.",
+      "otra": {
+        "texto": "¿Te quedó otra duda? Escribinos y te contestamos.",
+        "boton": "Escribinos por WhatsApp",
+        "mensaje": "Hola Luz, tengo una consulta sobre el club de lectura."
+      }
     },
     {
       "id": "bsumate",
