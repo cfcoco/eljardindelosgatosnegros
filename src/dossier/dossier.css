@@ -693,3 +693,16 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .cic-cab .chiq{height:150px;align-self:start;justify-self:center;margin:0 0 18px}
 .cic-cab .eyebrow{margin-bottom:12px}
 .cic-cab .intro{white-space:normal}
+
+/* ---------- Galería de fotos en compu: bloques de 3, de borde a borde, sin márgenes ni líneas (Luz, 30/11/2026) ----------
+   En celu todo queda como estaba. Cada foto ocupa un tercio del ancho (no se estira más allá de su resolución); si sobra una foto
+   suelta, va sola a todo el ancho y en una franja más baja. */
+@media(min-width:860px){
+  .galeria{display:grid;grid-template-columns:repeat(6,1fr);gap:0;margin-top:var(--gap)}
+  .galeria .wrap,.galeria .duo{display:contents}
+  .galeria figure.full,.galeria .duo>*{grid-column:span 2;aspect-ratio:4/5;margin:0;overflow:hidden;position:relative;background:#e6e3db}
+  .galeria figure.full img,.galeria figure.full video,.galeria .duo>* img,.galeria .duo>* video{position:absolute;inset:0;display:block;width:100%!important;height:100%!important;max-width:none;object-fit:cover!important;aspect-ratio:auto!important}
+  .galeria.r1>.wrap:last-child>figure.full,.galeria.r1>.wrap:last-child>.duo>*:last-child{grid-column:span 6;aspect-ratio:21/9}
+  .galeria.sola>.wrap>figure.full{aspect-ratio:16/9}
+  .galeria .cell-c{background:var(--crema)}
+}

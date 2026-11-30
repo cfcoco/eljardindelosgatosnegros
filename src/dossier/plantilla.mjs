@@ -323,9 +323,16 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
   let h = pagina ? cabecera(c, pagina, ctx) : portada(c, ctx);
 
   let k = 0; // posición dentro de la página (para la primera foto y la carga perezosa)
+  // Fotos seguidas (full y duo sin bordes) se agrupan en una galería: en compu quedan en bloques de 3, de borde a borde (Luz, 30/11/2026).
+  let gh = '', galN = 0;
+  const cierraGaleria = () => { const s = `<div class="galeria r${galN % 3}${galN === 1 ? ' sola' : ''}">${gh}</div>\n`; gh = ''; galN = 0; return s; };
   c.blocks.forEach((b, i) => {
     if ((b.pagina || null) !== actual) return;
     const id = idDe.get(i);
+    // Solo las páginas con `galeria: true` en recorrido.paginas (hoy Detalles) agrupan sus fotos en bloques de 3.
+    const esFoto = !!(pagina && pagina.galeria) && ((b.type === 'full' && !b.bleed && !b.chico && !b.hero && !b.banner) || b.type === 'duo');
+    if (!esFoto && gh) h += cierraGaleria();
+    const h0 = h.length;
     if (b.type === 'text') h += textBlock(b, id, ctx);
     else if (b.type === 'manif') h += manifBlock(b, id, c, ctx);
     else if (b.type === 'ciclos') h += ciclosBlock(b, id, ctx);
@@ -338,7 +345,7 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
     else if (b.type === 'full') {
       const m = b.imgs && b.imgs[0];
       // `chico`: la foto o el video se ven enteros y más chicos, centrados (no de borde a borde).
-      h += `<div class="wrap${b.bleed ? ' bleed' : ''}"><figure class="full${b.flush ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}${b.banner ? ' banner' : ''}${b.hero ? ' hero' : ''}"${b.pos ? ` style="--pos:${esc(b.pos)}"` : ''}>` +
+      h += `<div class="wrap${b.bleed ? ' bleed' : ''}"><figure class="full${b.flush ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}${b.retrato ? ' retrato' : ''}${b.banner ? ' banner' : ''}${b.hero ? ' hero' : ''}"${b.pos ? ` style="--pos:${esc(b.pos)}"` : ''}>` +
         ctx.media(m, { sizes: b.chico ? '(min-width:760px) 760px, 100vw' : b.bleed ? SIZES.bleed : SIZES.full, lazy: k > 1, prioridad: k === 0 }) + '</figure></div>';
     } else if (b.type === 'duo') {
       h += `<div class="wrap"><div class="duo ${b.r === 'sq' ? 'sq' : 'tall'} rv">`;
@@ -348,9 +355,11 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
       }
       h += '</div></div>';
     }
+    if (esFoto) { gh += h.slice(h0); h = h.slice(0, h0); galN += b.type === 'duo' ? 2 : 1; }
     h += '\n';
     k++;
   });
+  if (gh) h += cierraGaleria();
 
   if (pagina) h += seguirBlock(c, pagina, ctx) + '\n';
   const pags = paginasDossier(c);

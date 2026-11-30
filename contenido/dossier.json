@@ -30,7 +30,8 @@
         "seo": {
           "titulo": "Detalles del jardín · El Jardín de los Gatos Negros",
           "descripcion": "Señaladores, stickers, libretas, bolsas y sorteos con la estética del club de lectura de Villa Allende, para que la experiencia siga en tu casa."
-        }
+        },
+        "galeria": true
       },
       {
         "slug": "alianzas",
@@ -538,28 +539,29 @@
       "pagina": "detalles"
     },
     {
-      "id": "bmerch",
-      "type": "duo",
-      "r": "sq",
-      "imgs": [
-        {
-          "src": "img/posavasos.jpg",
-          "alt": "Posavasos con gatos sobre una mesa al sol"
-        },
-        {
-          "src": "img/libretas.jpg",
-          "alt": "Libretas bordó, rosa y verde con el gato del club"
-        }
-      ],
-      "pagina": "detalles"
-    },
-    {
       "id": "b16",
       "type": "full",
       "imgs": [
         {
           "src": "img/remera-v2.jpg",
           "alt": "Remera bordó del club colgada entre cactus"
+        }
+      ],
+      "pagina": "detalles",
+      "retrato": true
+    },
+    {
+      "id": "bmerch",
+      "type": "duo",
+      "r": "tall",
+      "imgs": [
+        {
+          "src": "img/libretas-barra.jpg",
+          "alt": "Tres libretas con el gato negro sobre una barra de madera, junto a un vaso de cerveza y una mano"
+        },
+        {
+          "src": "img/posavasos.jpg",
+          "alt": "Posavasos con gatos sobre una mesa al sol"
         }
       ],
       "pagina": "detalles"
