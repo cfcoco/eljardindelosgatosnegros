@@ -394,7 +394,7 @@
       "id": "bfaq",
       "type": "faq",
       "eb": "PREGUNTAS FRECUENTES",
-      "phrase": "Te respondemos todo",
+      "phrase": "Te respondemos\ntodo",
       "items": [
         {
           "q": "¿Cómo es la dinámica? ¿Necesito saber de literatura para participar?",
@@ -435,6 +435,11 @@
         "texto": "¿Te quedó otra duda? Escribinos y te contestamos.",
         "boton": "Escribinos por WhatsApp",
         "mensaje": "Hola Luz, tengo una consulta sobre el club de lectura."
+      },
+      "sticker": {
+        "src": "img/faq/chancho-anim.webp",
+        "alt": "",
+        "ancho": 150
       }
     },
     {
