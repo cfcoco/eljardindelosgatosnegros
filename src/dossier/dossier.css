@@ -688,3 +688,8 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 /* Preguntas más gruesas (Gabarito 800) en verde; la respuesta en negro (Luz, 30/11/2026). */
 .faq summary{font-weight:800}
 .faq .resp{color:var(--negro)}
+/* Ciclos: el sticker de Chiquetén va arriba de "Ciclos de lectura", centrado y del mismo tamaño en celu y en compu (Luz, 30/11/2026). */
+.cic-cab{grid-template-columns:minmax(0,1fr);grid-template-areas:"stk" "eb" "t" "p";justify-content:stretch;align-items:start}
+.cic-cab .chiq{height:150px;align-self:start;justify-self:center;margin:0 0 18px}
+.cic-cab .eyebrow{margin-bottom:12px}
+.cic-cab .intro{white-space:normal}
