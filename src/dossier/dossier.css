@@ -706,3 +706,8 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
   .galeria.sola>.wrap>figure.full{aspect-ratio:16/9}
   .galeria .cell-c{background:var(--crema)}
 }
+/* Preguntas frecuentes en frambuesa (#953651): título, preguntas, bordes y línea de la respuesta (Luz, 30/11/2026). */
+.faq h2{color:var(--frambuesa)}
+.faq details{color:var(--frambuesa);border-color:var(--frambuesa)}
+.faq summary:focus-visible{outline-color:var(--frambuesa)}
+.faq .resp{border-top-color:var(--frambuesa)}
