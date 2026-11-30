@@ -469,23 +469,26 @@
         }
       ],
       "pagina": "preguntas-frecuentes",
-      "_ayuda": "Preguntas frecuentes (página /preguntas-frecuentes/): el título \"Preguntas frecuentes\" va sobre la foto de portada (bloque bbannerfaq). Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es el recuadro centrado del final con el botón a WhatsApp.",
+      "_ayuda": "Preguntas frecuentes (página /preguntas-frecuentes/): el título \"Preguntas frecuentes\" va sobre la foto de portada (bloque bbannerfaq). Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es el recuadro del final: el texto con el botón a WhatsApp de un lado y una foto de un libro al lado.",
       "otra": {
         "titulo": "¿Tenés más dudas?",
         "texto": "Escribinos por WhatsApp y te respondemos.",
         "boton": "Escribinos por WhatsApp",
-        "mensaje": "Hola Luz, tengo una consulta sobre el club de lectura."
+        "mensaje": "Hola Luz, tengo una consulta sobre el club de lectura.",
+        "foto": {
+          "src": "img/senalador-libro.jpg",
+          "alt": "Un señalador del club entre las hojas de un libro abierto"
+        },
+        "_ayuda": "foto: la foto del libro que va al lado del recuadro (por ahora una de prueba; se cambia por la que elija Luz)."
       }
     },
     {
       "id": "bsumate2",
       "type": "sumate",
       "_ayuda": "Segundo formulario \"Quiero enterarme primero\" (igual al de Sobre el club), en negro y de borde a borde de la pantalla (completo).",
-      "eb": "Antes de irte",
-      "h2": "¿Ya no te quedan dudas?",
-      "texto": "Entonces anotate y te avisamos con anticipación todo sobre el primer encuentro en Villa Allende.",
-      "cupos": "¡Cupos limitados!",
-      "boton": "Quiero inscribirme",
+      "h2": "Sumate",
+      "texto": "Anotate y te avisamos todo sobre el primer encuentro en Villa Allende.",
+      "boton": "Quiero saber más",
       "pagina": "preguntas-frecuentes",
       "theme": "negro",
       "completo": true

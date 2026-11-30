@@ -26,6 +26,7 @@ export function mediosDossier(c) {
     if (b.imgs) lista.push(...b.imgs);
     if (b.side) lista.push(b.side);
     if (b.foto) lista.push(b.foto);
+    if (b.type === 'faq' && b.otra && b.otra.foto) lista.push(b.otra.foto);
     if (b.type === 'ciclos') {
       if (b.chiqueten) lista.push(b.chiqueten);
       for (const z of b.ciclos || []) { if (z.sticker) lista.push(z.sticker); for (const l of z.libros || []) if (l.img) lista.push(l.img); }
@@ -163,7 +164,7 @@ function faqBlock(b, id, sitio, ctx) {
   // "otra": una línea y un botón a WhatsApp para quien se quedó con otra duda.
   if (b.otra && sitio && sitio.whatsapp) {
     const wa = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(b.otra.mensaje || '')}`;
-    h += `<div class="faq-otra">${b.otra.titulo ? `<h3>${esc(b.otra.titulo)}</h3>` : ''}${b.otra.texto ? `<p>${esc(b.otra.texto)}</p>` : ''}<div class="acciones"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${icono('wa', 'fl')} ${esc(b.otra.boton || 'Escribinos por WhatsApp')}</a></div></div>`;
+    h += `<div class="faq-otra"><div class="fo-texto">${b.otra.titulo ? `<h3>${esc(b.otra.titulo)}</h3>` : ''}${b.otra.texto ? `<p>${esc(b.otra.texto)}</p>` : ''}<div class="acciones"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${icono('wa', 'fl')} ${esc(b.otra.boton || 'Escribinos por WhatsApp')}</a></div></div>${b.otra.foto ? `<figure class="fo-foto">${ctx.media(b.otra.foto, { sizes: '(min-width:860px) 490px, 100vw', lazy: true })}</figure>` : ''}</div>`;
   }
   return h + '</section>';
 }
