@@ -159,7 +159,7 @@ function faqBlock(b, id, sitio, ctx) {
     (b.phrase ? `<p class="trazo big-phrase">${esc(b.phrase).split(String.fromCharCode(10)).join('<br>')}</p>` : '') +
     (b.sticker ? `<span class="stk-faq" aria-hidden="true">${ctx.media(b.sticker, { sizes: '110px', lazy: true })}</span>` : '') +
     '</div><div class="faq-lista">';
-  // El isologo va en un círculo crema (sobre fondo oscuro, como pide la marca).
+  // Recuadros crema con borde bordó: el isologo va negro, sin círculo.
   for (const x of b.items || []) {
     h += `<details><summary><span class="q">${esc(x.q)}</span><span class="dib" aria-hidden="true"><img src="${ctx.url.isologo}" alt="" width="24" height="16"></span></summary><div class="resp"><p>${esc(x.a)}</p></div></details>`;
   }
