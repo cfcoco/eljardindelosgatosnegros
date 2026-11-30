@@ -187,27 +187,197 @@
     },
     {
       "id": "b894456",
-      "type": "text",
-      "theme": "crema",
+      "type": "ciclos",
       "eb": "CICLOS DE LECTURA",
-      "phrase": "Las flores que encontraremos",
-      "lead": "Cada trimestre elegimos tres lecturas (nuestras flores), una por mes, bajo estas tres miradas:",
-      "steps": [
+      "phrase": "Las flores que\nencontraremos",
+      "intro": "Un trimestre, un libro por mes, bajo una curaduría de 3 miradas.",
+      "chiqueten": {
+        "src": "img/ciclos/chiqueten-anim.webp",
+        "alt": "",
+        "ancho": 240
+      },
+      "ciclos": [
         {
-          "t": "Un jardín",
-          "d": "Historias donde la naturaleza toma vida como paisaje, refugio o personaje."
+          "n": "Un jardín",
+          "color": "verde",
+          "d": "Relatos donde lo natural no es simplemente un escenario, sino que acompaña y moviliza, de cierta forma, a los personajes. Puede ser abrigo y ternura, pero también extrañeza, misterio o desconcierto.",
+          "sticker": {
+            "src": "img/ciclos/sticker-lavanda.png",
+            "alt": "Una lavanda"
+          },
+          "libros": [
+            {
+              "t": "Jardín",
+              "a": "Pablo Simonetti",
+              "img": {
+                "src": "img/ciclos/tapas/jardin.webp",
+                "alt": "Tapa de «Jardín», de Pablo Simonetti"
+              }
+            },
+            {
+              "t": "Si sintieras bajo los pies las estructuras mayores",
+              "a": "Roberto Chuit Roganovich",
+              "img": {
+                "src": "img/ciclos/tapas/si-sintieras-bajo-los-pies-las-estructuras-mayores.webp",
+                "alt": "Tapa de «Si sintieras bajo los pies las estructuras mayores», de Roberto Chuit Roganovich"
+              }
+            },
+            {
+              "t": "Budín del cielo",
+              "a": "María Luque",
+              "img": {
+                "src": "img/ciclos/tapas/budin-del-cielo.webp",
+                "alt": "Tapa de «Budín del cielo», de María Luque"
+              }
+            },
+            {
+              "t": "Jardín junto al mar",
+              "a": "Mercè Rodoreda",
+              "img": {
+                "src": "img/ciclos/tapas/jardin-junto-al-mar.jpg",
+                "alt": "Tapa de «Jardín junto al mar», de Mercè Rodoreda"
+              }
+            },
+            {
+              "t": "El jardinero y la muerte",
+              "a": "Gueorgui Gospodínov",
+              "img": {
+                "src": "img/ciclos/tapas/el-jardinero-y-la-muerte.jpg",
+                "alt": "Tapa de «El jardinero y la muerte», de Gueorgui Gospodínov"
+              }
+            },
+            {
+              "t": "El jardín dormido",
+              "a": "Carla Gracia",
+              "img": {
+                "src": "img/ciclos/tapas/el-jardin-dormido.jpg",
+                "alt": "Tapa de «El jardín dormido», de Carla Gracia"
+              }
+            }
+          ]
         },
         {
-          "t": "Un gato",
-          "d": "Obras donde un felino es el centro del relato o una pieza clave de la trama."
+          "n": "Un gato",
+          "color": "frambuesa",
+          "d": "Libros donde un felino aparece en escena, ya sea como protagonista absoluto o como una presencia secundaria que entra y sale de la trama. No importa cuánto espacio ocupe en las páginas: el solo hecho de que ande rondando ya despierta nuestra curiosidad y le suma una chispa distinta a la historia.",
+          "sticker": {
+            "src": "img/ciclos/sticker-ex-libris.png",
+            "alt": "Un ex libris de gato negro"
+          },
+          "libros": [
+            {
+              "t": "Soy un gato",
+              "a": "Natsume Sōseki",
+              "img": {
+                "src": "img/ciclos/tapas/soy-un-gato.webp",
+                "alt": "Tapa de «Soy un gato», de Natsume Sōseki"
+              }
+            },
+            {
+              "t": "Crónicas del gato viajero",
+              "a": "Hiro Arikawa",
+              "img": {
+                "src": "img/ciclos/tapas/cronicas-del-gato-viajero.webp",
+                "alt": "Tapa de «Crónicas del gato viajero», de Hiro Arikawa"
+              }
+            },
+            {
+              "t": "La gata",
+              "a": "Colette",
+              "img": {
+                "src": "img/ciclos/tapas/la-gata.webp",
+                "alt": "Tapa de «La gata», de Colette"
+              }
+            },
+            {
+              "t": "El gato",
+              "a": "Georges Simenon",
+              "img": {
+                "src": "img/ciclos/tapas/el-gato.jpg",
+                "alt": "Tapa de «El gato», de Georges Simenon"
+              }
+            },
+            {
+              "t": "El señor peludo",
+              "a": "May Sarton",
+              "img": {
+                "src": "img/ciclos/tapas/el-senor-peludo.webp",
+                "alt": "Tapa de «El señor peludo», de May Sarton"
+              }
+            },
+            {
+              "t": "Poeta chileno",
+              "a": "Alejandro Zambra",
+              "img": {
+                "src": "img/ciclos/tapas/poeta-chileno.webp",
+                "alt": "Tapa de «Poeta chileno», de Alejandro Zambra"
+              }
+            }
+          ]
         },
         {
-          "t": "Una vida",
-          "d": "Lecturas profundas y existenciales que nos interpelan y nos representan, con nuestra parte gatuna incluida."
+          "n": "Una vida",
+          "color": "bordo",
+          "d": "Lecturas que nos interpelan y nos devuelven nuevos matices para mirar nuestra propia existencia. Es nuestro ciclo más libre en estilos y géneros —puede ir de lo contemplativo y emocional a lo fantástico o lo cómico—, siempre enfocado en historias que nos sacan de la rutina y nos invitan a habitar el tiempo a nuestra manera.",
+          "sticker": {
+            "src": "img/ciclos/sticker-tacita.png",
+            "alt": "Una tacita de café"
+          },
+          "libros": [
+            {
+              "t": "Las malas",
+              "a": "Camila Sosa Villada",
+              "img": {
+                "src": "img/ciclos/tapas/las-malas.webp",
+                "alt": "Tapa de «Las malas», de Camila Sosa Villada"
+              }
+            },
+            {
+              "t": "Boquitas pintadas",
+              "a": "Manuel Puig",
+              "img": {
+                "src": "img/ciclos/tapas/boquitas-pintadas.webp",
+                "alt": "Tapa de «Boquitas pintadas», de Manuel Puig"
+              }
+            },
+            {
+              "t": "La reina del baile",
+              "a": "Camila Fabbri",
+              "img": {
+                "src": "img/ciclos/tapas/la-reina-del-baile.jpg",
+                "alt": "Tapa de «La reina del baile», de Camila Fabbri"
+              }
+            },
+            {
+              "t": "Dorayaki",
+              "a": "Durian Sukegawa",
+              "img": {
+                "src": "img/ciclos/tapas/dorayaki.webp",
+                "alt": "Tapa de «Dorayaki», de Durian Sukegawa"
+              },
+              "ajuste": "estirar"
+            },
+            {
+              "t": "Fosca",
+              "a": "Inma Pelegrín",
+              "img": {
+                "src": "img/ciclos/tapas/fosca.webp",
+                "alt": "Tapa de «Fosca», de Inma Pelegrín"
+              }
+            },
+            {
+              "t": "Los hermanos Karamázov",
+              "a": "Fiódor M. Dostoievski",
+              "img": {
+                "src": "img/ciclos/tapas/los-hermanos-karamazov.webp",
+                "alt": "Tapa de «Los hermanos Karamázov», de Fiódor M. Dostoievski"
+              }
+            }
+          ]
         }
       ],
-      "mk": "punto",
-      "pagina": "sobre-el-club"
+      "pagina": "sobre-el-club",
+      "_ayuda": "Ciclos de lectura: tres recuadros (Un jardín, Un gato, Una vida). Cada uno abre con su explicación y las tapas de sus libros, que pasan solas y al tocar. Para sumar un libro: agregá una tapa en contenido/img/ciclos/tapas/ y un item en \"libros\" con t (título), a (autor) e img. color: verde, frambuesa o bordo."
     },
     {
       "id": "b15",

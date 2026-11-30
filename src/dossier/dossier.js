@@ -188,11 +188,62 @@ import { iniciarAnotate } from '../links/anotate.js';
   addEventListener('resize', ajustarCreditos);
   if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(ajustarCreditos);
 
+  /* ---------- Ciclos de lectura ----------
+     Un recuadro abierto a la vez. Dentro, las tapas pasan solas cada 4,2 s (solo con el recuadro abierto y a la vista),
+     al tocar el borde derecho aparece la siguiente y al tocar el izquierdo la anterior; también se desliza el dedo.
+     Mientras se mantiene apretado, el pase automático se frena. Con "reducir movimiento" no pasan solas. */
+  function iniciarCiclos() {
+    var sec = app.querySelector('.cic');
+    if (!sec) return;
+    var lista = [].slice.call(sec.querySelectorAll('.ciclo'));
+    var DUR = 4200, abierto = -1, retenido = false, ultimo = 0;
+    var est = lista.map(function (el) {
+      return { el: el, si: 0, prog: 0, vis: false, slides: [].slice.call(el.querySelectorAll('.slide')), dash: [].slice.call(el.querySelectorAll('.puntos i')), btn: el.querySelector('.cabeza'), marco: el.querySelector('.marco') };
+    });
+    function pinta(e) {
+      for (var k = 0; k < e.slides.length; k++) {
+        e.slides[k].classList.toggle('on', k === e.si);
+        if (e.dash[k]) { e.dash[k].classList.toggle('on', k === e.si); e.dash[k].classList.toggle('hecho', k < e.si); e.dash[k].firstChild.style.width = (k === e.si ? Math.min(100, e.prog * 100) : 0) + '%'; }
+      }
+    }
+    function ir(e, d) { var n = e.slides.length; e.si = (e.si + d + n) % n; e.prog = 0; pinta(e); }
+    function abrir(i) {
+      abierto = abierto === i ? -1 : i;
+      est.forEach(function (e, k) { var on = k === abierto; e.el.classList.toggle('abierto', on); e.btn.setAttribute('aria-expanded', on ? 'true' : 'false'); });
+      if (abierto > -1) { est[abierto].prog = 0; pinta(est[abierto]); }
+    }
+    est.forEach(function (e, i) {
+      pinta(e);
+      e.btn.addEventListener('click', function () { abrir(i); });
+      var t0 = 0, x0 = 0;
+      [].forEach.call(e.marco.querySelectorAll('.zona'), function (z) {
+        z.addEventListener('pointerdown', function (ev) { t0 = Date.now(); x0 = ev.clientX; retenido = true; });
+        z.addEventListener('pointerup', function (ev) { retenido = false; var dx = ev.clientX - x0; if (Math.abs(dx) > 40) ir(e, dx < 0 ? 1 : -1); else if (Date.now() - t0 < 280) ir(e, +z.getAttribute('data-d')); });
+        z.addEventListener('pointerleave', function () { retenido = false; });
+        z.addEventListener('pointercancel', function () { retenido = false; });
+      });
+      [].forEach.call(e.el.querySelectorAll('button.sr'), function (b) { b.addEventListener('click', function () { ir(e, +b.getAttribute('data-d')); }); });
+      if (hasIO) new IntersectionObserver(function (es) { es.forEach(function (x) { e.vis = x.isIntersecting; }); }, { threshold: 0.4 }).observe(e.marco); else e.vis = true;
+    });
+    doc.addEventListener('keydown', function (ev) { if (abierto < 0) return; if (ev.key === 'ArrowRight') ir(est[abierto], 1); if (ev.key === 'ArrowLeft') ir(est[abierto], -1); });
+    function paso(t) {
+      if (!ultimo) ultimo = t;
+      var dt = t - ultimo; ultimo = t;
+      if (!reduce && abierto > -1 && !retenido && !doc.hidden) {
+        var e = est[abierto];
+        if (e.vis) { e.prog += dt / DUR; if (e.prog >= 1) ir(e, 1); else pinta(e); }
+      }
+      requestAnimationFrame(paso);
+    }
+    requestAnimationFrame(paso);
+  }
+
   /* ---------- arranque ---------- */
   reveal();
   vigilarToques();
   iniciarAnotate();
   iniciarMensaje();
+  iniciarCiclos();
   ajustarCreditos();
   vigilarVideos();
   logo.escribir();

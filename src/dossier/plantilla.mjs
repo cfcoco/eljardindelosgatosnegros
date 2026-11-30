@@ -26,6 +26,10 @@ export function mediosDossier(c) {
     if (b.imgs) lista.push(...b.imgs);
     if (b.side) lista.push(b.side);
     if (b.foto) lista.push(b.foto);
+    if (b.type === 'ciclos') {
+      if (b.chiqueten) lista.push(b.chiqueten);
+      for (const z of b.ciclos || []) { if (z.sticker) lista.push(z.sticker); for (const l of z.libros || []) if (l.img) lista.push(l.img); }
+    }
   }
   return lista;
 }
@@ -116,6 +120,32 @@ function manifBlock(b, id, c, ctx) {
     `<blockquote${b.cita ? ' class="trazo"' : ''}>${texto}${b.qa ? ` <em>${esc(b.qa)}</em>` : ''}</blockquote>${firma}`;
   const foto = conFoto ? `<figure class="foto-autora rv">${ctx.media(b.foto, { sizes: '(min-width:760px) 300px, 40vw', lazy: true })}</figure>` : '';
   return `<section class="${cls}${conFoto ? ' con-foto' : ''}"${idAttr}><div class="text">${conFoto ? `<div class="cuerpo">${cuerpo}</div>` : cuerpo}${foto}</div></section>`;
+}
+
+/* ---------- Ciclos de lectura (tipo `ciclos`) ----------
+   Tres recuadros apilados (Un jardín, Un gato, Una vida). Cada uno se abre con su explicación y un cuadro donde pasan
+   las tapas de sus libros, solas y al tocar (el movimiento está en dossier.js). Sin JavaScript todo queda abierto
+   y a la vista. Cada tapa lleva en el alt el título y el autor, para que Google las encuentre. */
+function ciclosBlock(b, id, ctx) {
+  const frase = esc(b.phrase || '').split(/\n/).join('<br>');
+  let h = `<section class="cic" id="${id || 'ciclos'}"><div class="cic-cab rv">` +
+    (b.eb ? `<div class="eyebrow color-bordo">${esc(b.eb)}</div>` : '') +
+    (frase ? `<h2 class="trazo">${frase}</h2>` : '') +
+    (b.chiqueten ? `<span class="chiq" aria-hidden="true">${ctx.media(b.chiqueten, { sizes: '(min-width:860px) 170px, 120px', lazy: true })}</span>` : '') +
+    (b.intro ? `<p class="intro">${esc(b.intro)}</p>` : '') + '</div><div class="cic-lista rv">';
+  for (const z of b.ciclos || []) {
+    const cid = 'ciclo-' + slug(z.n);
+    const libros = z.libros || [];
+    h += `<article class="ciclo col-${esc(z.color || 'verde')}" id="${cid}">` +
+      `<h3 class="cab-h"><button class="cabeza" type="button" id="${cid}-b" aria-expanded="false" aria-controls="${cid}-p"><span class="t trazo">${esc(z.n)}</span>` +
+      (z.sticker ? `<span class="stk" aria-hidden="true">${ctx.media(z.sticker, { sizes: '96px', lazy: true })}</span>` : '') + '</button></h3>' +
+      `<div class="panel" id="${cid}-p" role="region" aria-labelledby="${cid}-b"><p class="desc">${esc(z.d)}</p><div class="col"><div class="marco">` +
+      libros.map((l, k) => `<div class="slide${k === 0 ? ' on' : ''}${l.ajuste === 'estirar' ? ' estirar' : ''}">${ctx.media(l.img, { sizes: '(min-width:860px) 250px, 308px', lazy: true })}</div>`).join('') +
+      '<div class="zona izq" data-d="-1" aria-hidden="true"></div><div class="zona der" data-d="1" aria-hidden="true"></div></div>' +
+      `<div class="puntos" aria-hidden="true">${libros.map(() => '<i><b></b></i>').join('')}</div>` +
+      '<button class="sr" type="button" data-d="-1">Libro anterior</button><button class="sr" type="button" data-d="1">Libro siguiente</button></div></div></article>';
+  }
+  return h + '</div></section>';
 }
 
 /* ---------- recorrido: un recuadro que lleva a la página siguiente ----------
@@ -261,6 +291,7 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
     const id = idDe.get(i);
     if (b.type === 'text') h += textBlock(b, id, ctx);
     else if (b.type === 'manif') h += manifBlock(b, id, c, ctx);
+    else if (b.type === 'ciclos') h += ciclosBlock(b, id, ctx);
     else if (b.type === 'seguir') h += seguirBlock(c, null, ctx);
     else if (b.type === 'sumate') h += sumateBlock(b, sitio, ctx);
     else if (b.type === 'contacto') h += contactoBlock(c, ctx);
@@ -325,6 +356,9 @@ export function renderDossier(c, sitio, ctx, pagina = null) {
     areaServed: { '@type': 'Place', name: `${sitio.lugar.localidad}, ${sitio.lugar.provincia}`, address: { '@type': 'PostalAddress', addressLocality: sitio.lugar.localidad, addressRegion: sitio.lugar.provincia, addressCountry: sitio.lugar.pais } },
     founder: sitio.autora ? { '@type': 'Person', name: sitio.autora.nombre } : undefined,
   };
+  // Libros de los ciclos de esta página: lista de libros para los buscadores (Google puede encontrar la web por el título).
+  const librosLd = c.blocks.filter((b) => b.type === 'ciclos' && (b.pagina || null) === (pagina ? pagina.slug : null)).flatMap((b) => (b.ciclos || []).flatMap((z) => (z.libros || []).map((l) => ({ '@type': 'Book', name: l.t, author: { '@type': 'Person', name: l.a }, inLanguage: 'es' }))));
+  const ldLibros = librosLd.length ? { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Ciclos de lectura', itemListElement: librosLd.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })) } : null;
   const og = abs(ctx.url.og) || null;
   return `<!DOCTYPE html>
 <html lang="${sitio.lang}">
@@ -354,7 +388,8 @@ ${ctx.head.iconos}
 <style>${ctx.css}</style>
 <script>${ctx.scriptInicial}</script>
 <script defer src="${ctx.url.js}"></script>
-<script type="application/ld+json">${JSON.stringify(ld)}</script>
+<script type="application/ld+json">${JSON.stringify(ld)}</script>${ldLibros ? `
+<script type="application/ld+json">${JSON.stringify(ldLibros)}</script>` : ''}
 </head>
 <body>
 <main id="app" data-cat='${JSON.stringify({ intro: ctx.url.catIntro, anim: ctx.url.catAnim })}'>

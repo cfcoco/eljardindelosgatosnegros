@@ -44,6 +44,8 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .color-bordo{color:var(--bordo)}
 .text .honest{margin-top:34px;font-size:19px;line-height:1.55}
 .text .note{font-size:15px;color:#6b655f;margin-top:22px}
+/* textos corridos justificados en todas las páginas (pedido de Luz, 30/11/2026); las frases en Trazo y los títulos no */
+.text p:not(.trazo):not(.note.cursiva),.steps span,.encuentro .d,.card .d{text-align:justify;text-align-last:left;hyphens:none}
 
 /* ---------- manifiesto (cita bordó) ---------- */
 .manif{background:var(--bordo);color:var(--crema);margin-top:var(--gap)}
@@ -383,3 +385,62 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
   .card:hover,.contact a:hover,.card:hover .fl,.contact a:hover .fl{transform:none}
   .card.rv2 .mk-gato{opacity:1;transform:none;transition:none}
 }
+
+/* ---------- Ciclos de lectura (bloque `ciclos`, en Sobre el club) ----------
+   Tres recuadros apilados, cada uno con su color. Cerrados: título a la izquierda y dibujo a la derecha. Abiertos: el dibujo
+   queda pegado al título (del alto del título), después la explicación y un cuadro donde pasan las tapas. Aprobado por Luz el 30/11/2026. */
+.cic{padding:64px 0 56px}
+.cic-cab{--fs:clamp(30px,8.4vw,56px);max-width:1000px;margin:0 auto;padding:0 max(24px,env(safe-area-inset-right,0px)) 28px max(24px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"eb eb" "t stk" "p p";column-gap:10px;align-items:end;justify-content:start}
+.cic-cab .eyebrow{grid-area:eb;align-self:start;margin-bottom:14px}
+.cic-cab h2{grid-area:t;font-size:var(--fs);line-height:1.05;color:var(--bordo);margin:0}
+.cic-cab .chiq{grid-area:stk;display:block;height:calc(2*1.05*var(--fs));align-self:end;justify-self:start}
+.cic-cab .chiq img{width:auto;height:100%}
+.cic-cab .intro{grid-area:p;margin:12px 0 0;font-size:clamp(19px,5vw,24px);max-width:620px;text-align:justify;hyphens:none}
+.cic-lista{max-width:1000px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:grid;gap:10px}
+.ciclo{--g:24px;--t:clamp(40px,11.5vw,66px);--c:var(--verde);border-radius:14px;border:1.5px solid var(--c);color:var(--c);background:transparent;transition:background-color .4s ease,color .4s ease}
+.ciclo.col-frambuesa{--c:var(--frambuesa)}
+.ciclo.col-bordo{--c:var(--bordo)}
+.ciclo.abierto{background:var(--c);color:var(--crema)}
+.cic .cab-h{margin:0;font:inherit}
+.cic .cabeza{appearance:none;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px 14px 24px;background:none;border:0;text-align:left;cursor:pointer;color:inherit;font:inherit}
+.cic .cabeza:focus-visible{outline:3px solid var(--negro);outline-offset:-4px;border-radius:14px}
+.cic .cabeza .t{font-size:var(--t);line-height:1;padding:6px 0}
+.cic .stk{display:block;width:62px;height:62px;flex:none;border-radius:18px;background:var(--crema);overflow:hidden;padding:9px;transition:transform .6s cubic-bezier(.34,1.45,.64,1),box-shadow .4s}
+.cic .stk img{width:100%;height:100%;object-fit:contain}
+.ciclo.abierto .cabeza{justify-content:flex-start;gap:clamp(12px,3.4vw,22px);padding-top:var(--g);padding-bottom:0}
+.ciclo.abierto .stk{width:calc(var(--t)*1.1);height:calc(var(--t)*1.1);border-radius:calc(var(--t)*.28);padding:calc(var(--t)*.12);transform:scale(1.06);box-shadow:0 6px 18px rgba(1,1,1,.22)}
+.cic .panel{padding:var(--g) 24px var(--g);gap:var(--g)}
+.js .cic .panel{display:none}
+.js .ciclo.abierto .panel{display:grid;animation:abre .5s cubic-bezier(.16,1,.3,1)}
+@keyframes abre{from{opacity:0;transform:translateY(10px)}}
+.cic .desc{margin:0;font-size:clamp(16.5px,4.5vw,20px);line-height:1.45;max-width:560px;text-align:justify;hyphens:none}
+/* El cuadro de las tapas: rectángulo limpio, la tapa lo llena entera. Las rayitas de avance van debajo, nunca encima de la tapa. */
+.cic .marco{position:relative;width:min(100%,340px);margin:0 auto;aspect-ratio:20/31;border-radius:6px;overflow:hidden;background:var(--crema);user-select:none;-webkit-user-select:none;touch-action:pan-y;-webkit-tap-highlight-color:transparent}
+.cic .slide{position:absolute;inset:0;opacity:0;transform:scale(1.04);transition:opacity .9s cubic-bezier(.4,0,.2,1),transform 1.4s cubic-bezier(.16,1,.3,1)}
+.cic .slide.on{opacity:1;transform:none}
+.cic .slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* tapa casi de la misma proporción que el cuadro (diferencia de unos puntos): se estira apenas en vez de recortar el texto de los bordes */
+.cic .slide.estirar img{object-fit:fill}
+.cic .puntos{display:flex;gap:6px;margin-top:14px}
+.cic .puntos i{flex:1;height:3px;border-radius:4px;background:var(--crema);opacity:.4;overflow:hidden;position:relative}
+.cic .puntos i b{position:absolute;inset:0;width:0;background:var(--crema)}
+.cic .puntos i.on,.cic .puntos i.hecho{opacity:1}
+.cic .zona{position:absolute;top:0;bottom:0;z-index:2;cursor:pointer}
+.cic .zona.izq{left:0;width:36%}.cic .zona.der{right:0;width:64%}
+.cic .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.cic .sr:focus-visible{width:auto;height:auto;margin:6px 0 0;padding:6px 10px;clip:auto;position:static;background:var(--crema);color:var(--negro)}
+@media(min-width:860px){
+ .ciclo{--g:32px;--t:60px}
+ .cic-cab,.cic-lista{max-width:860px}
+ .cic .cabeza{padding:30px 32px 30px 40px}
+ .cic .stk{width:72px;height:72px;padding:11px;border-radius:20px}
+ .js .ciclo.abierto{display:grid;grid-template-columns:minmax(0,1fr) calc(250px + var(--g));grid-template-rows:1fr auto auto 1fr}
+ .js .ciclo.abierto .cabeza{grid-column:1;grid-row:2;padding:var(--g) 24px 0 40px}
+ .js .ciclo.abierto .panel{display:contents}
+ .js .ciclo.abierto .desc{grid-column:1;grid-row:3;align-self:start;padding:var(--g) 24px var(--g) 40px;font-size:24px;line-height:1.5;max-width:480px;animation:abre .5s cubic-bezier(.16,1,.3,1)}
+ .js .ciclo.abierto .col{grid-column:2;grid-row:1/5;align-self:center;padding:var(--g) var(--g) var(--g) 0;animation:abre .5s cubic-bezier(.16,1,.3,1)}
+ .cic .marco{width:100%;margin:0}
+ .cic-cab{column-gap:24px}
+ .cic-cab .intro{font-size:24px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){.cic .slide,.cic .stk,.ciclo{transition:none}.js .ciclo.abierto .panel,.js .ciclo.abierto .desc,.js .ciclo.abierto .col{animation:none}}
