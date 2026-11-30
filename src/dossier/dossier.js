@@ -5,6 +5,7 @@
    ========================================================================== */
 import { escritorDeLogo } from '../compartido/js/escribir-logo.js';
 import { iniciarAnotate } from '../links/anotate.js';
+import { iniciarMedicion } from '../compartido/js/medicion.js';
 
 (function () {
   'use strict';
@@ -244,6 +245,7 @@ import { iniciarAnotate } from '../links/anotate.js';
   iniciarAnotate();
   iniciarMensaje();
   iniciarCiclos();
+  iniciarMedicion(app.getAttribute('data-med'));
   ajustarCreditos();
   vigilarVideos();
   logo.escribir();

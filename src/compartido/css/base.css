@@ -49,3 +49,12 @@ img,video{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){
   .rv,.rv2{opacity:1!important;transform:none!important;transition:none!important}
 }
+
+/* Aviso de cookies (medición de visitas). Aparece abajo, sobre el pie, hasta que la persona responde. */
+.cookies{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:80;max-width:520px;margin:0 auto;padding:16px 18px;border-radius:16px;background:var(--negro);color:var(--crema);box-shadow:0 8px 30px rgba(1,1,1,.35);font-size:14.5px;line-height:1.45}
+.cookies p{margin:0 0 12px}
+.cookies div{display:flex;gap:10px}
+.cookies button{flex:1;font:inherit;font-weight:500;font-size:13px;letter-spacing:.08em;text-transform:uppercase;padding:12px 10px;border-radius:999px;cursor:pointer;border:1px solid var(--rosa);transition:transform .2s}
+.cookies .si{background:var(--rosa);color:var(--negro)}
+.cookies .no{background:transparent;color:var(--rosa)}
+.cookies button:active{transform:translateX(4px)}

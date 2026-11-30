@@ -368,6 +368,8 @@ export function renderDossier(c, sitio, ctx, pagina = null) {
 <title>${esc(seo.titulo)}</title>
 <meta name="description" content="${esc(seo.descripcion)}">
 <link rel="canonical" href="${canonical}">
+${sitio.googleSiteVerification && !pagina ? `<meta name="google-site-verification" content="${esc(sitio.googleSiteVerification)}">
+` : ''}
 <meta name="theme-color" content="${sitio.colorTema}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="${esc(sitio.nombre)}">
@@ -392,7 +394,7 @@ ${ctx.head.iconos}
 <script type="application/ld+json">${JSON.stringify(ldLibros)}</script>` : ''}
 </head>
 <body>
-<main id="app" data-cat='${JSON.stringify({ intro: ctx.url.catIntro, anim: ctx.url.catAnim })}'>
+<main id="app" data-cat='${JSON.stringify({ intro: ctx.url.catIntro, anim: ctx.url.catAnim })}'${sitio.medicion && sitio.medicion.id ? ` data-med="${esc(sitio.medicion.id)}"` : ''}>
 ${cuerpo}
 </main>
 ${nav}

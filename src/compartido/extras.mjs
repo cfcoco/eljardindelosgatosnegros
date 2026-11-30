@@ -72,14 +72,16 @@ export function webmanifest(sitio, iconos) {
  * - cabeceras de seguridad con una CSP acotada a lo que el sitio usa
  */
 export function htaccess(sitio, { host, hashesScript = [], conservarRuta = true }) {
+  // Con medición (Google Analytics) se abre la CSP solo para los dominios de Google; sin medición queda cerrada.
+  const med = !!(sitio.medicion && sitio.medicion.id);
   const csp = [
     "default-src 'self'",
-    `script-src 'self' ${hashesScript.map((h) => `'${h}'`).join(' ')}`.trim(),
+    `script-src 'self' ${hashesScript.map((h) => `'${h}'`).join(' ')}${med ? ' https://www.googletagmanager.com' : ''}`.trim(),
     "style-src 'self' 'unsafe-inline'",
-    "img-src 'self' data: blob:",
+    "img-src 'self' data: blob:" + (med ? ' https://www.google-analytics.com https://*.google-analytics.com https://www.googletagmanager.com' : ''),
     "media-src 'self' blob:",
     "font-src 'self'",
-    "connect-src 'self'",
+    "connect-src 'self'" + (med ? ' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com' : ''),
     "frame-ancestors 'self'",
     "base-uri 'self'",
     "form-action 'self' https://wa.me",

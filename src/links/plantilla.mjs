@@ -128,7 +128,7 @@ ${ctx.head.iconos}
 <script defer src="${ctx.url.js}"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
-<body data-cat='${JSON.stringify({ intro: ctx.url.catIntro, anim: ctx.url.catAnim })}'>
+<body data-cat='${JSON.stringify({ intro: ctx.url.catIntro, anim: ctx.url.catAnim })}'${sitio.medicion && sitio.medicion.id ? ` data-med="${esc(sitio.medicion.id)}"` : ''}>
 <header class="cab${cab.video ? ' con-video' : ''}">
   ${cab.eb ? `<p class="eyebrow">${esc(cab.eb)}</p>` : ''}
   ${cab.video ? `<div class="intro">${ctx.media(cab.video, { loop: false, preload: 'auto', clase: 'intro-video', autoplay: true })}</div>` : `<div class="mark" title="Tocá para verlo escribirse de nuevo">

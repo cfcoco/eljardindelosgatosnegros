@@ -29,5 +29,10 @@
       "descripcion": "Próximo encuentro del club de lectura de Villa Allende, WhatsApp, email y cómo colaborar con el club."
     }
   },
-  "tiktok": "eljardindelosgatosnegros"
+  "tiktok": "eljardindelosgatosnegros",
+  "medicion": {
+    "_ayuda": "Google Analytics 4. El ID de medición (G-…) sale de analytics.google.com. Si se deja vacío, el sitio no mide nada ni muestra el aviso de cookies.",
+    "id": "G-QH8XYPJSPT"
+  },
+  "googleSiteVerification": ""
 }

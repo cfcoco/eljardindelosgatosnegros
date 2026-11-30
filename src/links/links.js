@@ -6,10 +6,12 @@
    ========================================================================== */
 import { escritorDeLogo } from '../compartido/js/escribir-logo.js';
 import { iniciarAnotate } from './anotate.js';
+import { iniciarMedicion } from '../compartido/js/medicion.js';
 
 (function () {
   'use strict';
   var doc = document;
+  iniciarMedicion(doc.body.getAttribute('data-med'));
   try { iniciarAnotate(); } catch (e) { /* el bloque sigue mostrando el botón; el noscript lleva a WhatsApp */ }
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mark = doc.querySelector('.mark');
