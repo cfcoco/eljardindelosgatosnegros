@@ -22,12 +22,12 @@ export const rutaPagina = (slugPag) => (slugPag ? `/${slugPag}/` : '/');
 /** Lista de fotos y videos que el build tiene que procesar antes de renderizar. */
 export function mediosDossier(c) {
   const lista = [];
+  for (const p of (c.recorrido && c.recorrido.paginas) || []) if (p.sticker) lista.push(p.sticker);
   for (const b of c.blocks) {
     if (b.imgs) lista.push(...b.imgs);
     if (b.side) lista.push(b.side);
     if (b.foto) lista.push(b.foto);
     if (b.type === 'faq' && b.otra && b.otra.foto) lista.push(b.otra.foto);
-    if (b.type === 'faq' && b.otra && b.otra.sticker) lista.push(b.otra.sticker);
     if (b.type === 'sumate' && b.sticker) lista.push(b.sticker);
     if (b.type === 'ciclos') {
       if (b.chiqueten) lista.push(b.chiqueten);
@@ -166,7 +166,7 @@ function faqBlock(b, id, sitio, ctx) {
   // "otra": una línea y un botón a WhatsApp para quien se quedó con otra duda.
   if (b.otra && sitio && sitio.whatsapp) {
     const wa = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(b.otra.mensaje || '')}`;
-    h += `<div class="faq-otra"><div class="fo-texto">${b.otra.sticker ? `<span class="fo-stk" aria-hidden="true">${ctx.media(b.otra.sticker, { sizes: '110px', lazy: true })}</span>` : ''}${b.otra.titulo ? `<h3>${esc(b.otra.titulo)}</h3>` : ''}${b.otra.texto ? `<p>${esc(b.otra.texto)}</p>` : ''}<div class="acciones"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${icono('wa', 'fl')} ${esc(b.otra.boton || 'Escribinos por WhatsApp')}</a></div></div>${b.otra.foto ? `<figure class="fo-foto">${ctx.media(b.otra.foto, { sizes: '(min-width:860px) 490px, 100vw', lazy: true })}</figure>` : ''}</div>`;
+    h += `<div class="faq-otra"><div class="fo-texto">${b.otra.titulo ? `<h3>${esc(b.otra.titulo)}</h3>` : ''}${b.otra.texto ? `<p>${esc(b.otra.texto)}</p>` : ''}<div class="acciones"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${icono('wa', 'fl')} ${esc(b.otra.boton || 'Escribinos por WhatsApp')}</a></div></div>${b.otra.foto ? `<figure class="fo-foto">${ctx.media(b.otra.foto, { sizes: '(min-width:860px) 490px, 100vw', lazy: true })}</figure>` : ''}</div>`;
   }
   return h + '</section>';
 }
@@ -177,7 +177,8 @@ function faqBlock(b, id, sitio, ctx) {
 function recuadro(p, ctx) {
   const th = p.theme || 'crema';
   const gato = p.mk === 'gato' ? `<span class="n mk-gato"><img src="${ctx.url.isologo}" alt="" width="20" height="13"></span>` : '';
-  return `<a class="card c-${th}" href="${rutaPagina(p.slug)}">${gato}` +
+  const stk = p.sticker ? `<span class="card-stk" aria-hidden="true">${ctx.media(p.sticker, { sizes: '110px', lazy: true })}</span>` : '';
+  return `<a class="card c-${th}${p.sticker ? ' con-stk' : ''}" href="${rutaPagina(p.slug)}">${stk}${gato}` +
     (p.eb ? `<span class="eyebrow">${esc(p.eb)}</span>` : '') +
     (p.phrase ? `<span class="trazo">${esc(p.phrase)}</span>` : '') +
     (p.body ? `<span class="d">${esc(p.body)}</span>` : '') +

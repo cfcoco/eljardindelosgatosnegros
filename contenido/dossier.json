@@ -57,6 +57,11 @@
         "seo": {
           "titulo": "Preguntas frecuentes · Club de lectura en Villa Allende · El Jardín de los Gatos Negros",
           "descripcion": "Respuestas a las dudas más comunes sobre el club de lectura de Villa Allende, Córdoba: qué incluye cada encuentro, si hace falta saber de literatura, cuánto cuesta, cómo reservar y cómo conseguir los libros."
+        },
+        "sticker": {
+          "src": "img/faq/chancho-anim.webp",
+          "alt": "",
+          "ancho": 150
         }
       }
     ]
@@ -468,7 +473,7 @@
         }
       ],
       "pagina": "preguntas-frecuentes",
-      "_ayuda": "Preguntas frecuentes (página /preguntas-frecuentes/): el título \"Preguntas frecuentes\" (h2) va en Gabarito grueso, centrado, entre la foto de portada (bbannerfaq) y la primera pregunta, con la misma distancia arriba y abajo. Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó, forma recta con una esquina redondeada, y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es el recuadro del final: texto con botón a WhatsApp, una foto al lado y a Chancho colgado del borde.",
+      "_ayuda": "Preguntas frecuentes (página /preguntas-frecuentes/): el título \"Preguntas frecuentes\" (h2) va en Gabarito grueso, centrado, entre la foto de portada (bbannerfaq) y la primera pregunta, con la misma distancia arriba y abajo. Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó, forma recta con una esquina redondeada, y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es el recuadro del final: texto con botón a WhatsApp y una foto al lado.",
       "otra": {
         "titulo": "¿Tenés más dudas?",
         "texto": "Escribinos por WhatsApp y te respondemos.",
@@ -478,21 +483,15 @@
           "src": "img/preguntas-dudas.jpg",
           "alt": "Una laptop con la web de El Jardín de los Gatos Negros, un vaso de café con el gato del club y una merienda sobre la mesa"
         },
-        "_ayuda": "foto: la foto al lado del recuadro de dudas (elegida por Luz). sticker: Chancho (el gato colgado del libro) apoyado en el borde de arriba del recuadro.",
-        "sticker": {
-          "src": "img/faq/chancho-anim.webp",
-          "alt": "",
-          "ancho": 150
-        }
+        "_ayuda": "foto: la foto al lado del recuadro de dudas (elegida por Luz)."
       },
       "h2": "Preguntas frecuentes"
     },
     {
       "id": "bsumate2",
       "type": "sumate",
-      "_ayuda": "Segundo formulario \"Quiero enterarme primero\" (igual al de Sobre el club), en negro y de borde a borde de la pantalla (completo).",
-      "h2": "¿Querés ser parte del club de lectura?",
-      "texto": "Anotate y te enviamos toda la información del primer encuentro en Villa Allende, Córdoba.",
+      "_ayuda": "Segundo formulario \"Quiero enterarme primero\" (igual al de Sobre el club pero con un texto distinto), en negro y de borde a borde (completo), con Tábata con lentes en un cuadrito crema.",
+      "h2": "Anotate para el primer encuentro del jardín",
       "boton": "Quiero saber más",
       "pagina": "preguntas-frecuentes",
       "theme": "negro",
