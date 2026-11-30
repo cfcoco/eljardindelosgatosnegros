@@ -148,6 +148,18 @@ function ciclosBlock(b, id, ctx) {
   return h + '</div></section>';
 }
 
+/* ---------- Preguntas frecuentes (tipo `faq`) ----------
+   Lista de preguntas desplegables (<details>, sin JavaScript). Las mismas preguntas y respuestas van como FAQPage
+   en los datos para buscadores (ver renderDossier), así Google puede mostrarlas. */
+function faqBlock(b, id) {
+  let h = `<section class="text faq" id="${id || 'preguntas-frecuentes'}">` +
+    (b.eb ? `<div class="eyebrow color-bordo">${esc(b.eb)}</div>` : '') +
+    (b.phrase ? `<p class="trazo big-phrase">${esc(b.phrase)}</p>` : '') +
+    '<div class="faq-lista">';
+  for (const x of b.items || []) h += `<details><summary><span>${esc(x.q)}</span></summary><div class="resp"><p>${esc(x.a)}</p></div></details>`;
+  return h + '</div></section>';
+}
+
 /* ---------- recorrido: un recuadro que lleva a la página siguiente ----------
    Recuadro crema con borde, bordó o negro, con rótulo, frase en Trazo, dos líneas y
    un botón con flecha. Al tocarlo se corre 8 px a la derecha, como los links de la bio. */
@@ -292,6 +304,7 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
     if (b.type === 'text') h += textBlock(b, id, ctx);
     else if (b.type === 'manif') h += manifBlock(b, id, c, ctx);
     else if (b.type === 'ciclos') h += ciclosBlock(b, id, ctx);
+    else if (b.type === 'faq') h += faqBlock(b, id);
     else if (b.type === 'seguir') h += seguirBlock(c, null, ctx);
     else if (b.type === 'sumate') h += sumateBlock(b, sitio, ctx);
     else if (b.type === 'contacto') h += contactoBlock(c, ctx);
@@ -359,6 +372,8 @@ export function renderDossier(c, sitio, ctx, pagina = null) {
   // Libros de los ciclos de esta página: lista de libros para los buscadores (Google puede encontrar la web por el título).
   const librosLd = c.blocks.filter((b) => b.type === 'ciclos' && (b.pagina || null) === (pagina ? pagina.slug : null)).flatMap((b) => (b.ciclos || []).flatMap((z) => (z.libros || []).map((l) => ({ '@type': 'Book', name: l.t, author: { '@type': 'Person', name: l.a }, inLanguage: 'es' }))));
   const ldLibros = librosLd.length ? { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Ciclos de lectura', itemListElement: librosLd.map((item, i) => ({ '@type': 'ListItem', position: i + 1, item })) } : null;
+  const preguntas = c.blocks.filter((b) => b.type === 'faq' && (b.pagina || null) === (pagina ? pagina.slug : null)).flatMap((b) => b.items || []);
+  const ldFaq = preguntas.length ? { '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: sitio.lang, mainEntity: preguntas.map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) } : null;
   const og = abs(ctx.url.og) || null;
   return `<!DOCTYPE html>
 <html lang="${sitio.lang}">
@@ -391,7 +406,8 @@ ${ctx.head.iconos}
 <script>${ctx.scriptInicial}</script>
 <script defer src="${ctx.url.js}"></script>
 <script type="application/ld+json">${JSON.stringify(ld)}</script>${ldLibros ? `
-<script type="application/ld+json">${JSON.stringify(ldLibros)}</script>` : ''}
+<script type="application/ld+json">${JSON.stringify(ldLibros)}</script>` : ''}${ldFaq ? `
+<script type="application/ld+json">${JSON.stringify(ldFaq)}</script>` : ''}
 </head>
 <body>
 <main id="app" data-cat='${JSON.stringify({ intro: ctx.url.catIntro, anim: ctx.url.catAnim })}'${sitio.medicion && sitio.medicion.id ? ` data-med="${esc(sitio.medicion.id)}"` : ''}>

@@ -45,7 +45,7 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .text .honest{margin-top:34px;font-size:19px;line-height:1.55}
 .text .note{font-size:15px;color:#6b655f;margin-top:22px}
 /* textos corridos justificados en todas las páginas (pedido de Luz, 30/11/2026); las frases en Trazo y los títulos no */
-.text p:not(.trazo):not(.note.cursiva),.steps span,.encuentro .d,.card .d{text-align:justify;text-align-last:left;hyphens:none}
+.text p:not(.trazo):not(.note.cursiva),.steps span,.encuentro .d,.card .d,.faq .resp p{text-align:justify;text-align-last:left;hyphens:none}
 
 /* ---------- manifiesto (cita bordó) ---------- */
 .manif{background:var(--bordo);color:var(--crema);margin-top:var(--gap)}
@@ -444,3 +444,17 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
  .cic-cab .intro{font-size:24px;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){.cic .slide,.cic .stk,.ciclo{transition:none}.js .ciclo.abierto .panel,.js .ciclo.abierto .desc,.js .ciclo.abierto .col{animation:none}}
+
+/* ---------- Preguntas frecuentes (bloque `faq`) ----------
+   Mismo aspecto que las listas del dossier: líneas finas entre preguntas, la pregunta en negrita y un "+" bordó que pasa a "−". */
+.faq-lista{margin-top:28px;border-top:1px solid rgba(1,1,1,.14)}
+.faq details{border-bottom:1px solid rgba(1,1,1,.14)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;padding:19px 0;font-weight:700;font-size:19px;line-height:1.35}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;color:var(--bordo);font-weight:500;font-size:26px;line-height:.9}
+.faq details[open] summary::after{content:"−"}
+.faq summary:focus-visible{outline:2px solid var(--bordo);outline-offset:3px;border-radius:4px}
+.faq .resp{padding:0 0 22px}
+.faq .resp p{margin:0;color:#3d3a37}
+@media (hover:hover){.faq summary:hover{color:var(--bordo)}}
+.faq .big-phrase{font-size:clamp(34px,8.5vw,48px);margin-bottom:6px}
