@@ -463,9 +463,9 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 /* Cierre de las preguntas: el texto con el botón de WhatsApp de un lado y la foto de un libro al lado.
    Forma de las plantillas de carrusel de Luz: todo recto y una sola esquina redondeada. */
 .faq .faq-otra{margin-top:40px;display:grid;color:var(--crema)}
-.faq .fo-texto{position:relative;background:var(--verde);display:flex;flex-direction:column;justify-content:center;padding:34px 26px 36px}
+.faq .fo-texto{position:relative;background:var(--frambuesa);display:flex;flex-direction:column;justify-content:center;padding:34px 26px 36px}
 .faq .faq-otra h3{margin:0 0 8px;font-weight:800;font-size:clamp(26px,6.4vw,34px);line-height:1.1;color:var(--crema)}
-.faq .faq-otra .btn{background:var(--crema);color:var(--verde)}
+.faq .faq-otra .btn{background:var(--crema);color:var(--frambuesa)}
 .faq .faq-otra p{margin:0;font-weight:400;font-size:19px;text-align:left!important;text-align-last:left!important}
 .faq .faq-otra .acciones{margin-top:22px;justify-content:flex-start}
 .faq .faq-otra .btn svg{width:22px;height:22px}
@@ -494,9 +494,3 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .sum-stk{margin:0;flex:none;order:-1;width:clamp(150px,44vw,200px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:18px;background:var(--crema);border-radius:0 0 36px 0}
 .sum-stk img{width:100%;height:auto}
 @media(min-width:760px){.sum-stk{order:2;width:210px}}
-
-/* Recuadro con sticker (el que lleva a Preguntas frecuentes): Chancho apoya el lomo de su libro en el borde de arriba y cuelga sobre el recuadro */
-.card.con-stk{--hh:clamp(88px,24vw,108px)}
-.card .card-stk{position:absolute;right:26px;top:calc(var(--hh) * -.15);display:block;height:var(--hh);pointer-events:none}
-.card .card-stk img{width:auto;height:100%}
-.card.con-stk .eyebrow,.card.con-stk .trazo{padding-right:calc(var(--hh) * .8)}

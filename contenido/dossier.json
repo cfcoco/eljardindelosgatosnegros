@@ -49,20 +49,12 @@
       {
         "slug": "preguntas-frecuentes",
         "nombre": "Preguntas frecuentes",
-        "theme": "crema",
-        "eb": "¿Te quedó alguna duda?",
-        "phrase": "Respondemos todo",
-        "body": "Qué incluye cada encuentro, cuánto cuesta y cómo reservar tu lugar.",
-        "boton": "Ver las preguntas",
         "seo": {
           "titulo": "Preguntas frecuentes · Club de lectura en Villa Allende · El Jardín de los Gatos Negros",
           "descripcion": "Respuestas a las dudas más comunes sobre el club de lectura de Villa Allende, Córdoba: qué incluye cada encuentro, si hace falta saber de literatura, cuánto cuesta, cómo reservar y cómo conseguir los libros."
         },
-        "sticker": {
-          "src": "img/faq/chancho-anim.webp",
-          "alt": "",
-          "ancho": 150
-        }
+        "sinRecuadro": true,
+        "_ayuda": "Esta página no lleva recuadro al final de Alianzas: se llega por el menú de tres puntitos."
       }
     ]
   },

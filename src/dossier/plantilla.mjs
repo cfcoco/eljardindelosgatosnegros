@@ -192,7 +192,8 @@ function seguirBlock(c, pagina, ctx) {
   const r = c.recorrido || {};
   const pags = paginasDossier(c);
   const k = pagina ? pags.findIndex((p) => p.slug === pagina.slug) : -1;
-  const sig = pags[k + 1];
+  const sigP = pags[k + 1];
+  const sig = sigP && sigP.sinRecuadro ? null : sigP; // una página con sinRecuadro no tiene recuadro que lleve hacia ella (se llega por el menú)
   // Sin página siguiente no va nada: en el inicio no corresponde y en la última (Alianzas) la foto
   // tiene que quedar pegada al pie, sin la franja de "Volver al inicio" (pedido de Coco).
   if (!sig) return '';
