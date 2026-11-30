@@ -45,7 +45,8 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
       });
     };
     var entra = new IntersectionObserver(alEntrar, { rootMargin: '0px 0px -16% 0px' });
-    /* El pie queda pegado al final de la página: en el celular nunca llegaría a subir hasta el 84 % de la
+    /* La cita con la foto de Luz (.manif) también aparece apenas se ve: va pegada a la foto de la gata y, con el margen del -16 %, tardaba en salir (pedido de Luz, 30/11/2026).
+       El pie queda pegado al final de la página: en el celular nunca llegaría a subir hasta el 84 % de la
        pantalla, así que sus elementos aparecen apenas se ven (sin el margen del -16 %). */
     var entraPie = new IntersectionObserver(alEntrar, { rootMargin: '0px' });
     var sale = new IntersectionObserver(function (es) {
@@ -59,7 +60,7 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
       });
     }, { rootMargin: '0px' });
     fotos.forEach(function (e) { entra.observe(e); sale.observe(e); });
-    textos.forEach(function (e) { (e.closest('.pie') ? entraPie : entra).observe(e); sale.observe(e); });
+    textos.forEach(function (e) { (e.closest('.pie') || e.closest('.manif') ? entraPie : entra).observe(e); sale.observe(e); });
   }
 
   /* ---------- logotipo de la portada ----------

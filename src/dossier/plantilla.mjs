@@ -28,7 +28,7 @@ export function mediosDossier(c) {
     if (b.side) lista.push(b.side);
     if (b.foto) lista.push(b.foto);
     if (b.type === 'faq' && b.otra && b.otra.foto) lista.push(b.otra.foto);
-    if (b.type === 'sumate' && b.sticker) lista.push(b.sticker);
+    if ((b.type === 'sumate' || b.type === 'text') && b.sticker) lista.push(b.sticker);
     if (b.type === 'ciclos') {
       if (b.chiqueten) lista.push(b.chiqueten);
       for (const z of b.ciclos || []) { if (z.sticker) lista.push(z.sticker); for (const l of z.libros || []) if (l.img) lista.push(l.img); }
@@ -62,9 +62,9 @@ function anclas(c) {
 }
 
 const SIZES = {
-  full: '(min-width:1180px) 1180px, 100vw',
+  full: '100vw',
   bleed: '100vw',
-  duo: '(min-width:1180px) 590px, 50vw',
+  duo: '50vw',
   side: '(min-width:860px) 50vw, 100vw',
 };
 
@@ -72,7 +72,9 @@ function textBlock(b, id, ctx) {
   const th = b.theme || 'crema';
   let h = '';
   if (b.eb) h += `<div class="eyebrow${th === 'crema' ? ' color-bordo' : ''}">${esc(b.eb)}</div>`;
-  if (b.phrase) h += `<p class="trazo big-phrase">${esc(b.phrase)}</p>`;
+  // `sticker`: dibujo chico parado sobre el borde de abajo de la frase en Trazo, a la derecha.
+  const stkT = b.sticker ? `<span class="frase-stk" aria-hidden="true">${ctx.media(b.sticker, { sizes: '160px', lazy: true })}</span>` : '';
+  if (b.phrase) h += b.sticker ? `<div class="frase-st"><p class="trazo big-phrase">${esc(b.phrase)}</p>${stkT}</div>` : `<p class="trazo big-phrase">${esc(b.phrase)}</p>`;
   if (b.h2) h += `<h2>${esc(b.h2)}</h2>`;
   if (b.lead) h += `<p class="lead">${esc(b.lead)}</p>`;
   h += parrafos(b.body).map((p) => `<p>${esc(p)}</p>`).join('');
@@ -130,7 +132,7 @@ function manifBlock(b, id, c, ctx) {
    las tapas de sus libros, solas y al tocar (el movimiento está en dossier.js). Sin JavaScript todo queda abierto
    y a la vista. Cada tapa lleva en el alt el título y el autor, para que Google las encuentre. */
 function ciclosBlock(b, id, ctx) {
-  const frase = esc(b.phrase || '').split(/\n/).join('<br>');
+  const frase = esc(b.phrase || '').split(/\n/).join(' <br>');
   let h = `<section class="cic" id="${id || 'ciclos'}"><div class="cic-cab rv">` +
     (b.eb ? `<div class="eyebrow color-bordo">${esc(b.eb)}</div>` : '') +
     (frase ? `<h2 class="trazo">${frase}</h2>` : '') +
@@ -148,7 +150,7 @@ function ciclosBlock(b, id, ctx) {
       `<div class="puntos" aria-hidden="true">${libros.map(() => '<i><b></b></i>').join('')}</div>` +
       '<button class="sr" type="button" data-d="-1">Libro anterior</button><button class="sr" type="button" data-d="1">Libro siguiente</button></div></div></article>';
   }
-  return h + '</div></section>';
+  return h + '</div>' + (b.nota ? `<p class="cic-nota">${esc(b.nota)}</p>` : '') + '</section>';
 }
 
 /* ---------- Preguntas frecuentes (tipo `faq`) ----------
@@ -247,15 +249,17 @@ function sumateBlock(b, sitio, ctx) {
     foto: f.foto ? ctx.media(f.foto, { lazy: true }) : '',
   }).replace(/</g, '\\u003c');
   const waUrl = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(b.waMensaje || 'Hola Luz, quiero enterarme primero del próximo encuentro del club.')}`;
-  return `<section class="sumate rv${b.theme === 'negro' ? ' negro' : ''}${b.completo ? ' completo' : ''}" id="sumate"><div class="encuentro" aria-label="${esc(b.eb || 'Sumate al club')}"><div class="caja" id="anotate">` +
+  return `<section class="sumate rv${b.theme === 'negro' ? ' negro' : b.theme === 'frambuesa' ? ' frambuesa' : ''}${b.completo ? ' completo' : ''}${b.foto ? ' con-foto' : ''}" id="sumate"><div class="encuentro" aria-label="${esc(b.eb || 'Sumate al club')}"><div class="caja" id="anotate">` +
     (b.eb ? `<div class="eyebrow">${esc(b.eb)}</div>` : '') +
     (b.h2 ? `<h2>${esc(b.h2)}</h2>` : '') +
+    (b.sticker ? `<figure class="sum-stk" aria-hidden="true">${ctx.media(b.sticker, { sizes: '200px', lazy: true })}</figure>` : '') +
     (b.texto ? `<p class="d">${esc(b.texto)}</p>` : '') +
     (b.cupos ? `<p class="cupos">${esc(b.cupos)}</p>` : '') +
     `<button class="cta" type="button" id="abrir-anotate">${esc(b.boton || 'Quiero enterarme primero')}</button>` +
     `<noscript><a class="cta" href="${esc(waUrl)}" target="_blank" rel="noopener">${esc(b.boton || 'Quiero enterarme primero')}</a></noscript>` +
-    `</div>${b.sticker ? `<figure class="sum-stk" aria-hidden="true">${ctx.media(b.sticker, { sizes: '200px', lazy: true })}</figure>` : ''}<input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">` +
-    `<script type="application/json" id="anotate-cfg">${cfg}</script></div></section>`;
+    `</div><input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">` +
+    `<script type="application/json" id="anotate-cfg">${cfg}</script></div>` +
+    (b.foto ? `<figure class="sum-foto">${ctx.media(b.foto, { sizes: '(min-width:760px) 50vw, 100vw', lazy: true })}</figure>` : '') + '</section>';
 }
 
 /* Bloque de contacto (tipo `contacto`, en Alianzas, en negro, entre la marquesina y la foto de la web):
@@ -326,7 +330,7 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
     else if (b.type === 'full') {
       const m = b.imgs && b.imgs[0];
       // `chico`: la foto o el video se ven enteros y más chicos, centrados (no de borde a borde).
-      h += `<div class="wrap${b.bleed ? ' bleed' : ''}"><figure class="full${b.flush ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}${b.banner ? ' banner' : ''}${b.hero ? ' hero' : ''}"${(b.banner || b.hero) && b.pos ? ` style="--pos:${esc(b.pos)}"` : ''}>` +
+      h += `<div class="wrap${b.bleed ? ' bleed' : ''}"><figure class="full${b.flush ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}${b.banner ? ' banner' : ''}${b.hero ? ' hero' : ''}"${b.pos ? ` style="--pos:${esc(b.pos)}"` : ''}>` +
         ctx.media(m, { sizes: b.chico ? '(min-width:760px) 760px, 100vw' : b.bleed ? SIZES.bleed : SIZES.full, lazy: k > 1, prioridad: k === 0 }) + '</figure></div>';
     } else if (b.type === 'duo') {
       h += `<div class="wrap"><div class="duo ${b.r === 'sq' ? 'sq' : 'tall'} rv">`;

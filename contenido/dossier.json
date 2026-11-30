@@ -200,7 +200,7 @@
       "type": "ciclos",
       "eb": "CICLOS DE LECTURA",
       "phrase": "Las flores que\nencontraremos",
-      "intro": "Un trimestre, un libro por mes, bajo una curaduría de 3 miradas.",
+      "intro": "Un trimestre, un libro por mes, bajo una curaduría de 3 miradas.*",
       "chiqueten": {
         "src": "img/ciclos/chiqueten-anim.webp",
         "alt": "",
@@ -387,7 +387,8 @@
         }
       ],
       "pagina": "sobre-el-club",
-      "_ayuda": "Ciclos de lectura: tres recuadros (Un jardín, Un gato, Una vida). Cada uno abre con su explicación y las tapas de sus libros, que pasan solas y al tocar. Para sumar un libro: agregá una tapa en contenido/img/ciclos/tapas/ y un item en \"libros\" con t (título), a (autor) e img. color: verde, frambuesa o bordo."
+      "_ayuda": "Ciclos de lectura: tres recuadros (Un jardín, Un gato, Una vida). Cada uno abre con su explicación y las tapas de sus libros, que pasan solas y al tocar. Para sumar un libro: agregá una tapa en contenido/img/ciclos/tapas/ y un item en \"libros\" con t (título), a (autor) e img. color: verde, frambuesa o bordo.",
+      "nota": "* Los libros que ves son algunos de los títulos posibles. Pueden variar por votación o disponibilidad de stock."
     },
     {
       "id": "b15",
@@ -466,32 +467,21 @@
       ],
       "pagina": "preguntas-frecuentes",
       "_ayuda": "Preguntas frecuentes (página /preguntas-frecuentes/): el título \"Preguntas frecuentes\" (h2) va en Gabarito grueso, centrado, entre la foto de portada (bbannerfaq) y la primera pregunta, con la misma distancia arriba y abajo. Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó, forma recta con una esquina redondeada, y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es el recuadro del final: texto con botón a WhatsApp y una foto al lado.",
-      "otra": {
-        "titulo": "¿Tenés más dudas?",
-        "texto": "Escribinos por WhatsApp y te respondemos.",
-        "boton": "Escribinos por WhatsApp",
-        "mensaje": "Hola Luz, tengo una consulta sobre el club de lectura.",
-        "foto": {
-          "src": "img/preguntas-dudas.jpg",
-          "alt": "Una laptop con la web de El Jardín de los Gatos Negros, un vaso de café con el gato del club y una merienda sobre la mesa"
-        },
-        "_ayuda": "foto: la foto al lado del recuadro de dudas (elegida por Luz)."
-      },
       "h2": "Preguntas frecuentes"
     },
     {
       "id": "bsumate2",
       "type": "sumate",
-      "_ayuda": "Segundo formulario \"Quiero enterarme primero\" (igual al de Sobre el club pero con un texto distinto), en negro y de borde a borde (completo), con Tábata con lentes en un cuadrito crema.",
-      "h2": "Anotate para el primer encuentro del jardín",
-      "boton": "Quiero saber más",
+      "_ayuda": "Cierre de Preguntas frecuentes: el formulario \"Quiero enterarme primero\" en negro, de borde a borde, con la foto de la laptop al costado (la misma del antiguo recuadro de dudas, que se eliminó).",
+      "h2": "¿Querés sumarte al club?",
+      "boton": "¡Me inscribo!",
       "pagina": "preguntas-frecuentes",
       "theme": "negro",
       "completo": true,
-      "sticker": {
-        "src": "img/faq/tabata-lentes.webp",
-        "alt": "",
-        "ancho": 170
+      "texto": "Completá el formulario para ser parte del primer encuentro.",
+      "foto": {
+        "src": "img/preguntas-dudas.jpg",
+        "alt": "Una laptop con la web de El Jardín de los Gatos Negros, un vaso de café con el gato del club y una merienda sobre la mesa"
       }
     },
     {
@@ -619,17 +609,6 @@
       "type": "contacto",
       "pagina": "alianzas",
       "_ayuda": "La pregunta para aliados y el formulario de mensaje (textos en close). En negro, entre la marquesina y la foto de la web."
-    },
-    {
-      "id": "bweb",
-      "type": "full",
-      "imgs": [
-        {
-          "src": "img/web-etiqueta.jpg",
-          "alt": "Web del club en una notebook sobre una silla de esterilla"
-        }
-      ],
-      "pagina": "alianzas"
     }
   ],
   "close": {
