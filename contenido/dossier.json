@@ -407,16 +407,17 @@
       "id": "bbannerfaq",
       "type": "full",
       "bleed": true,
-      "banner": true,
-      "pos": "50% 82%",
+      "hero": true,
+      "titulo": "Preguntas frecuentes",
+      "pos": "50% 50%",
       "imgs": [
         {
-          "src": "img/preguntas-banner.jpg",
-          "alt": "Un gato negro sobre una manta junto a una laptop con los stickers del club y algunos libros"
+          "src": "img/preguntas-fondo.jpg",
+          "alt": "Etiqueta rosa de El Jardín de los Gatos Negros, con el gato sobre un libro, entre hojas de palmera"
         }
       ],
       "pagina": "preguntas-frecuentes",
-      "_ayuda": "Banner de la página de preguntas: una foto de mockup recortada en horizontal. \"pos\" dice qué parte de la foto se ve (50% 82% = más abajo)."
+      "_ayuda": "Portada de la página de preguntas: la foto de mockup (la etiqueta rosa entre hojas verdes) de fondo completo, con el título \"Preguntas frecuentes\" encima en letra clara. \"pos\" dice qué parte de la foto se ve."
     },
     {
       "id": "bfaq",
@@ -468,14 +469,13 @@
         }
       ],
       "pagina": "preguntas-frecuentes",
-      "_ayuda": "Preguntas frecuentes (página /preguntas-frecuentes/): el título (h2) va en Gabarito grueso, sin recuadro. Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es el recuadro centrado del final con el botón a WhatsApp.",
+      "_ayuda": "Preguntas frecuentes (página /preguntas-frecuentes/): el título \"Preguntas frecuentes\" va sobre la foto de portada (bloque bbannerfaq). Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es el recuadro centrado del final con el botón a WhatsApp.",
       "otra": {
         "titulo": "¿Tenés más dudas?",
         "texto": "Escribinos por WhatsApp y te respondemos.",
         "boton": "Escribinos por WhatsApp",
         "mensaje": "Hola Luz, tengo una consulta sobre el club de lectura."
-      },
-      "h2": "Preguntas frecuentes"
+      }
     },
     {
       "id": "bsumate2",

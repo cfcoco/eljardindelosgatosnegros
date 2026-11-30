@@ -476,3 +476,11 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .sumate.completo .caja{max-width:560px;margin:0 auto}
 .faq .faq-otra p{text-align:center!important;text-align-last:center!important}
 .faq .faq-otra .btn{letter-spacing:.06em;padding-left:20px;padding-right:22px}
+
+/* Portada de la página de preguntas: foto de fondo completo con el título encima, en letra clara (bloque full con hero y titulo) */
+.full.hero{position:relative;overflow:hidden}
+.full.hero img{aspect-ratio:1/1.15;object-fit:cover;object-position:var(--pos,50% 50%)}
+@media(min-width:760px){.full.hero img{aspect-ratio:2/1}}
+.full.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(to top,rgba(1,1,1,.68),rgba(1,1,1,0));pointer-events:none}
+.hero-tit{position:absolute;z-index:2;left:0;right:0;bottom:0;margin:0;padding:0 max(24px,5vw) 26px;color:var(--crema);font-weight:800;font-size:clamp(32px,8.4vw,64px);line-height:1.05;letter-spacing:-.01em}
+@media(min-width:760px){.hero-tit{right:auto;width:31%;padding:0 0 34px max(24px,5vw);font-size:clamp(40px,4.6vw,64px)}}

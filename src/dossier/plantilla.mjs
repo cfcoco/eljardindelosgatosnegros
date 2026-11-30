@@ -321,8 +321,8 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
     else if (b.type === 'full') {
       const m = b.imgs && b.imgs[0];
       // `chico`: la foto o el video se ven enteros y más chicos, centrados (no de borde a borde).
-      h += `<div class="wrap${b.bleed ? ' bleed' : ''}"><figure class="full${b.flush ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}${b.banner ? ' banner' : ''}"${b.banner && b.pos ? ` style="--pos:${esc(b.pos)}"` : ''}>` +
-        ctx.media(m, { sizes: b.chico ? '(min-width:760px) 760px, 100vw' : b.bleed ? SIZES.bleed : SIZES.full, lazy: k > 1, prioridad: k === 0 }) + '</figure></div>';
+      h += `<div class="wrap${b.bleed ? ' bleed' : ''}"><figure class="full${b.flush ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}${b.banner ? ' banner' : ''}${b.hero ? ' hero' : ''}"${(b.banner || b.hero) && b.pos ? ` style="--pos:${esc(b.pos)}"` : ''}>` +
+        ctx.media(m, { sizes: b.chico ? '(min-width:760px) 760px, 100vw' : b.bleed ? SIZES.bleed : SIZES.full, lazy: k > 1, prioridad: k === 0 }) + (b.titulo ? `<h1 class="hero-tit">${esc(b.titulo)}</h1>` : '') + '</figure></div>';
     } else if (b.type === 'duo') {
       h += `<div class="wrap"><div class="duo ${b.r === 'sq' ? 'sq' : 'tall'} rv">`;
       for (let j = 0; j < 2; j++) {
