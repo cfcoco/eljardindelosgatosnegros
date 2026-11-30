@@ -393,7 +393,6 @@
     {
       "id": "bfaq",
       "type": "faq",
-      "eb": "PREGUNTAS FRECUENTES",
       "items": [
         {
           "q": "¿Qué incluye cada encuentro?",
@@ -441,17 +440,13 @@
         }
       ],
       "pagina": "sobre-el-club",
-      "_ayuda": "Preguntas frecuentes: una pregunta y una respuesta por recuadro (cada item lleva q y a). Cerrados son claros con borde y letra bordó, con el isologo y una flechita hacia abajo; al tocarlos se abren en bordó con letra clara. Arriba, Chancho (el gato colgado del libro) apoya su libro en las últimas letras de \"Preguntas frecuentes\". Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es la línea y el botón de WhatsApp del final.",
+      "_ayuda": "Preguntas frecuentes: el título (h2) va en Gabarito grueso, sin recuadro. Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es la línea y el botón de WhatsApp del final.",
       "otra": {
         "texto": "¿Te quedó otra duda? Escribinos y te contestamos.",
         "boton": "Escribinos por WhatsApp",
         "mensaje": "Hola Luz, tengo una consulta sobre el club de lectura."
       },
-      "sticker": {
-        "src": "img/faq/chancho-anim.webp",
-        "alt": "",
-        "ancho": 150
-      }
+      "h2": "Preguntas frecuentes"
     },
     {
       "id": "bsumate",

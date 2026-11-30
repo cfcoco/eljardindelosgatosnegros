@@ -26,7 +26,6 @@ export function mediosDossier(c) {
     if (b.imgs) lista.push(...b.imgs);
     if (b.side) lista.push(b.side);
     if (b.foto) lista.push(b.foto);
-    if (b.type === 'faq' && b.sticker) lista.push(b.sticker);
     if (b.type === 'ciclos') {
       if (b.chiqueten) lista.push(b.chiqueten);
       for (const z of b.ciclos || []) { if (z.sticker) lista.push(z.sticker); for (const l of z.libros || []) if (l.img) lista.push(l.img); }
@@ -154,10 +153,8 @@ function ciclosBlock(b, id, ctx) {
    en los datos para buscadores (ver renderDossier), así Google puede mostrarlas. */
 function faqBlock(b, id, sitio, ctx) {
   let h = `<section class="text faq" id="${id || 'preguntas-frecuentes'}">` +
-    `<div class="faq-cab">` +
-    (b.eb ? `<div class="eyebrow">${esc(b.eb)}${b.sticker ? `<span class="stk-faq" aria-hidden="true">${ctx.media(b.sticker, { sizes: '110px', lazy: true })}</span>` : ''}</div>` : '') +
-    (b.phrase ? `<p class="trazo big-phrase">${esc(b.phrase).split(String.fromCharCode(10)).join('<br>')}</p>` : '') +
-    '</div><div class="faq-lista">';
+    (b.h2 ? `<h2>${esc(b.h2)}</h2>` : '') +
+    '<div class="faq-lista">';
   // Pregunta clara con una flechita a la derecha; la respuesta se abre en un panel rosa suave.
   for (const x of b.items || []) {
     h += `<details><summary><span class="q">${esc(x.q)}</span><i class="flecha" aria-hidden="true"></i></summary><div class="resp"><p>${esc(x.a)}</p></div></details>`;
