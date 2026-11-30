@@ -27,6 +27,8 @@ export function mediosDossier(c) {
     if (b.side) lista.push(b.side);
     if (b.foto) lista.push(b.foto);
     if (b.type === 'faq' && b.otra && b.otra.foto) lista.push(b.otra.foto);
+    if (b.type === 'faq' && b.otra && b.otra.sticker) lista.push(b.otra.sticker);
+    if (b.type === 'sumate' && b.sticker) lista.push(b.sticker);
     if (b.type === 'ciclos') {
       if (b.chiqueten) lista.push(b.chiqueten);
       for (const z of b.ciclos || []) { if (z.sticker) lista.push(z.sticker); for (const l of z.libros || []) if (l.img) lista.push(l.img); }
@@ -164,7 +166,7 @@ function faqBlock(b, id, sitio, ctx) {
   // "otra": una línea y un botón a WhatsApp para quien se quedó con otra duda.
   if (b.otra && sitio && sitio.whatsapp) {
     const wa = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(b.otra.mensaje || '')}`;
-    h += `<div class="faq-otra"><div class="fo-texto">${b.otra.titulo ? `<h3>${esc(b.otra.titulo)}</h3>` : ''}${b.otra.texto ? `<p>${esc(b.otra.texto)}</p>` : ''}<div class="acciones"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${icono('wa', 'fl')} ${esc(b.otra.boton || 'Escribinos por WhatsApp')}</a></div></div>${b.otra.foto ? `<figure class="fo-foto">${ctx.media(b.otra.foto, { sizes: '(min-width:860px) 490px, 100vw', lazy: true })}</figure>` : ''}</div>`;
+    h += `<div class="faq-otra"><div class="fo-texto">${b.otra.sticker ? `<span class="fo-stk" aria-hidden="true">${ctx.media(b.otra.sticker, { sizes: '110px', lazy: true })}</span>` : ''}${b.otra.titulo ? `<h3>${esc(b.otra.titulo)}</h3>` : ''}${b.otra.texto ? `<p>${esc(b.otra.texto)}</p>` : ''}<div class="acciones"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${icono('wa', 'fl')} ${esc(b.otra.boton || 'Escribinos por WhatsApp')}</a></div></div>${b.otra.foto ? `<figure class="fo-foto">${ctx.media(b.otra.foto, { sizes: '(min-width:860px) 490px, 100vw', lazy: true })}</figure>` : ''}</div>`;
   }
   return h + '</section>';
 }
@@ -250,7 +252,7 @@ function sumateBlock(b, sitio, ctx) {
     (b.cupos ? `<p class="cupos">${esc(b.cupos)}</p>` : '') +
     `<button class="cta" type="button" id="abrir-anotate">${esc(b.boton || 'Quiero enterarme primero')}</button>` +
     `<noscript><a class="cta" href="${esc(waUrl)}" target="_blank" rel="noopener">${esc(b.boton || 'Quiero enterarme primero')}</a></noscript>` +
-    `</div><input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">` +
+    `</div>${b.sticker ? `<figure class="sum-stk" aria-hidden="true">${ctx.media(b.sticker, { sizes: '200px', lazy: true })}</figure>` : ''}<input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">` +
     `<script type="application/json" id="anotate-cfg">${cfg}</script></div></section>`;
 }
 
@@ -323,7 +325,7 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
       const m = b.imgs && b.imgs[0];
       // `chico`: la foto o el video se ven enteros y más chicos, centrados (no de borde a borde).
       h += `<div class="wrap${b.bleed ? ' bleed' : ''}"><figure class="full${b.flush ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}${b.banner ? ' banner' : ''}${b.hero ? ' hero' : ''}"${(b.banner || b.hero) && b.pos ? ` style="--pos:${esc(b.pos)}"` : ''}>` +
-        ctx.media(m, { sizes: b.chico ? '(min-width:760px) 760px, 100vw' : b.bleed ? SIZES.bleed : SIZES.full, lazy: k > 1, prioridad: k === 0 }) + (b.titulo ? `<h1 class="hero-tit">${esc(b.titulo)}</h1>` : '') + '</figure></div>';
+        ctx.media(m, { sizes: b.chico ? '(min-width:760px) 760px, 100vw' : b.bleed ? SIZES.bleed : SIZES.full, lazy: k > 1, prioridad: k === 0 }) + '</figure></div>';
     } else if (b.type === 'duo') {
       h += `<div class="wrap"><div class="duo ${b.r === 'sq' ? 'sq' : 'tall'} rv">`;
       for (let j = 0; j < 2; j++) {

@@ -408,7 +408,6 @@
       "type": "full",
       "bleed": true,
       "hero": true,
-      "titulo": "Preguntas frecuentes",
       "pos": "50% 50%",
       "imgs": [
         {
@@ -417,7 +416,7 @@
         }
       ],
       "pagina": "preguntas-frecuentes",
-      "_ayuda": "Portada de la página de preguntas: la foto de mockup (la etiqueta rosa entre hojas verdes) de fondo completo, con el título \"Preguntas frecuentes\" encima en letra clara. \"pos\" dice qué parte de la foto se ve."
+      "_ayuda": "Portada de la página de preguntas: la foto de mockup (la etiqueta rosa entre hojas verdes) de fondo completo. \"pos\" dice qué parte de la foto se ve."
     },
     {
       "id": "bfaq",
@@ -469,7 +468,7 @@
         }
       ],
       "pagina": "preguntas-frecuentes",
-      "_ayuda": "Preguntas frecuentes (página /preguntas-frecuentes/): el título \"Preguntas frecuentes\" va sobre la foto de portada (bloque bbannerfaq). Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es el recuadro del final: el texto con el botón a WhatsApp de un lado y una foto de un libro al lado.",
+      "_ayuda": "Preguntas frecuentes (página /preguntas-frecuentes/): el título \"Preguntas frecuentes\" (h2) va en Gabarito grueso, centrado, entre la foto de portada (bbannerfaq) y la primera pregunta, con la misma distancia arriba y abajo. Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó, forma recta con una esquina redondeada, y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es el recuadro del final: texto con botón a WhatsApp, una foto al lado y a Chancho colgado del borde.",
       "otra": {
         "titulo": "¿Tenés más dudas?",
         "texto": "Escribinos por WhatsApp y te respondemos.",
@@ -479,19 +478,30 @@
           "src": "img/preguntas-dudas.jpg",
           "alt": "Una laptop con la web de El Jardín de los Gatos Negros, un vaso de café con el gato del club y una merienda sobre la mesa"
         },
-        "_ayuda": "foto: la foto que va al lado del recuadro de dudas (elegida por Luz)."
-      }
+        "_ayuda": "foto: la foto al lado del recuadro de dudas (elegida por Luz). sticker: Chancho (el gato colgado del libro) apoyado en el borde de arriba del recuadro.",
+        "sticker": {
+          "src": "img/faq/chancho-anim.webp",
+          "alt": "",
+          "ancho": 150
+        }
+      },
+      "h2": "Preguntas frecuentes"
     },
     {
       "id": "bsumate2",
       "type": "sumate",
       "_ayuda": "Segundo formulario \"Quiero enterarme primero\" (igual al de Sobre el club), en negro y de borde a borde de la pantalla (completo).",
-      "h2": "Sumate",
-      "texto": "Anotate y te avisamos todo sobre el primer encuentro en Villa Allende.",
+      "h2": "¿Querés ser parte del club de lectura?",
+      "texto": "Anotate y te enviamos toda la información del primer encuentro en Villa Allende, Córdoba.",
       "boton": "Quiero saber más",
       "pagina": "preguntas-frecuentes",
       "theme": "negro",
-      "completo": true
+      "completo": true,
+      "sticker": {
+        "src": "img/faq/tabata-lentes.webp",
+        "alt": "",
+        "ancho": 170
+      }
     },
     {
       "id": "bsumate",
