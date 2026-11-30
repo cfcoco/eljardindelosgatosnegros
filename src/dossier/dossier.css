@@ -711,3 +711,8 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .faq details{color:var(--frambuesa);border-color:var(--frambuesa)}
 .faq summary:focus-visible{outline-color:var(--frambuesa)}
 .faq .resp{border-top-color:var(--frambuesa)}
+/* Pregunta abierta: el recuadro de la pregunta se pone frambuesa con la letra crema (Luz, 30/11/2026). */
+.faq details[open] summary{background:var(--frambuesa);color:var(--crema)}
+.faq details[open] summary:focus-visible{outline-color:var(--crema)}
+.faq summary{transition:background-color .25s ease,color .25s ease}
+@media(prefers-reduced-motion:reduce){.faq summary{transition:none}}
