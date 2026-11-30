@@ -61,23 +61,28 @@ export function renderLinks(c, sitio, ctx) {
 
 
   const botones = [
-    b.whatsapp && sitio.whatsapp ? `
-    <a class="bloque bordo link sube" style="--d:1000ms" href="${esc(wa(sitio.whatsapp, b.whatsapp.mensaje))}" target="_blank" rel="noopener">
-      ${icono('wa', 'ico')}
-      <span class="txt"><span class="t">${esc(b.whatsapp.titulo || 'Contacto')}</span>${b.whatsapp.bajada ? `<span class="s">${esc(b.whatsapp.bajada)}</span>` : ''}</span>
-      ${icono('fl', 'fl')}</a>` : '',
-    b.email && sitio.email ? `
-    <a class="bloque bordo link sube" style="--d:1100ms" href="mailto:${esc(sitio.email)}?subject=${encodeURIComponent(b.email.asunto || '')}">
-      ${icono('carta', 'ico')}
-      <span class="txt"><span class="t">${esc(b.email.titulo || 'Email')}</span><span class="s fit">${esc(sitio.email)}</span></span>
+    b.web ? `
+    <a class="bloque bordo link sube" style="--d:1000ms" href="${dossierUrl}">
+      ${icono('web', 'ico')}
+      <span class="txt"><span class="t">${esc(b.web.titulo || 'Web')}</span><span class="s fit">${esc(sitio.dominio)}</span></span>
       ${icono('fl', 'fl')}</a>` : '',
     b.tiktok && sitio.tiktok ? `
-    <a class="bloque bordo link sube" style="--d:1200ms" href="https://www.tiktok.com/@${esc(sitio.tiktok)}" target="_blank" rel="noopener">
+    <a class="bloque bordo link sube" style="--d:1100ms" href="https://www.tiktok.com/@${esc(sitio.tiktok)}" target="_blank" rel="noopener">
       ${icono('tt', 'ico')}
       <span class="txt"><span class="t">${esc(b.tiktok.titulo || 'TikTok')}</span><span class="s fit">@${esc(sitio.tiktok)}</span></span>
       ${icono('fl', 'fl')}</a>` : '',
+    b.email && sitio.email ? `
+    <a class="bloque bordo link sube" style="--d:1200ms" href="mailto:${esc(sitio.email)}?subject=${encodeURIComponent(b.email.asunto || '')}">
+      ${icono('carta', 'ico')}
+      <span class="txt"><span class="t">${esc(b.email.titulo || 'Email')}</span><span class="s fit">${esc(sitio.email)}</span></span>
+      ${icono('fl', 'fl')}</a>` : '',
+    b.whatsapp && sitio.whatsapp ? `
+    <a class="bloque bordo link sube" style="--d:1300ms" href="${esc(wa(sitio.whatsapp, b.whatsapp.mensaje))}" target="_blank" rel="noopener">
+      ${icono('wa', 'ico')}
+      <span class="txt"><span class="t">${esc(b.whatsapp.titulo || 'Contacto')}</span>${b.whatsapp.bajada ? `<span class="s">${esc(b.whatsapp.bajada)}</span>` : ''}</span>
+      ${icono('fl', 'fl')}</a>` : '',
     b.dossier ? `
-    <a class="bloque bordo link sube" style="--d:1300ms" href="${dossierUrl}">
+    <a class="bloque bordo link sube" style="--d:1400ms" href="${dossierUrl}alianzas/">
       ${icono('libro', 'ico')}
       <span class="txt"><span class="t">${esc(b.dossier.titulo || 'Colaborá con el club')}</span>${b.dossier.bajada ? `<span class="s">${esc(b.dossier.bajada)}</span>` : ''}</span>
       ${icono('fl', 'fl')}</a>` : '',
@@ -136,7 +141,7 @@ ${ctx.head.iconos}
   <div class="bloques">${encuentro}${botones}
   </div>
 </main>
-<footer><div class="pie sube" style="--d:1400ms">
+<footer><div class="pie sube" style="--d:1500ms">
   <div class="chau">${pie.frase ? `<p class="fit">${esc(pie.frase).replace(/\n/g, ' ')}</p>` : ''}${pie.foto ? ctx.media(pie.foto, { lazy: true }) : ''}</div>
   ${pie.firma ? `<p class="credit"><span class="por">${esc(pie.firma)}</span>${pie.rol ? ` · <span>${esc(pie.rol)}</span>` : ''}</p>` : ''}
 </div></footer>

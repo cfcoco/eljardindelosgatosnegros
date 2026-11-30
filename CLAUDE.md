@@ -112,6 +112,8 @@ Ya está: `lang="es-AR"`, title/description/canonical por página, Open Graph y 
 - En local no hay PHP: `tools/dev.mjs` responde `{ok:true}` de mentira a `POST /links/api/anotate.php` para poder probar el formulario.
 - Para probar el backend antes de publicar la página se usó la rama `deploy-prueba` (solo `api/` y `admin/`) desplegada en `public_html/bios-prueba/`; se puede borrar desde hPanel.
 
+- **Botones de la bio** (30/11/2026, pedido de Luz): orden Web · TikTok · Email · Contacto (WhatsApp) · Colaborá con el club. La tarjeta **Web** (`links.json` → `botones.web`, ícono de globo) muestra y lleva a `sitio.json` → `dominio` (eljardindelosgatosnegros.com.ar); **Colaborá con el club** lleva directo a `/alianzas/` del dossier.
+
 ## Futuro (dejá el terreno preparado, no lo construyas todavía)
 
 - `/api/` en PHP + MySQL (Hostinger: host `127.0.0.1`, puerto 3306) para inscripciones con cupos, lista de interesados y un panel `/admin` con usuario y contraseña donde Luz edite `contenido/*.json`, el próximo encuentro y las fotos desde el celu.

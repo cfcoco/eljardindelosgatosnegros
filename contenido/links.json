@@ -74,7 +74,10 @@
     }
   },
   "botones": {
-    "_ayuda": "Orden de las tarjetas: Contacto (WhatsApp), Email, TikTok y Colaborá. La arroba de TikTok sale de sitio.json → tiktok.",
+    "_ayuda": "Orden de las tarjetas: Web, TikTok, Email, Contacto (WhatsApp) y Colaborá. La dirección de la Web sale de sitio.json → dominio. \"Colaborá con el club\" lleva directo a la página de Alianzas del sitio. Para cambiar el orden hay que tocar la lista `botones` en src/links/plantilla.mjs.",
+    "web": {
+      "titulo": "Web"
+    },
     "whatsapp": {
       "titulo": "Contacto",
       "bajada": "Consultas y novedades del club",
