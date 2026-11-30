@@ -155,7 +155,7 @@ function ciclosBlock(b, id, ctx) {
 function faqBlock(b, id, sitio, ctx) {
   let h = `<section class="text faq" id="${id || 'preguntas-frecuentes'}">` +
     `<div class="faq-cab">` +
-    (b.eb ? `<div class="eyebrow color-bordo">${esc(b.eb)}${b.sticker ? `<span class="stk-faq" aria-hidden="true">${ctx.media(b.sticker, { sizes: '110px', lazy: true })}</span>` : ''}</div>` : '') +
+    (b.eb ? `<div class="eyebrow">${esc(b.eb)}${b.sticker ? `<span class="stk-faq" aria-hidden="true">${ctx.media(b.sticker, { sizes: '110px', lazy: true })}</span>` : ''}</div>` : '') +
     (b.phrase ? `<p class="trazo big-phrase">${esc(b.phrase).split(String.fromCharCode(10)).join('<br>')}</p>` : '') +
     '</div><div class="faq-lista">';
   // Pregunta clara con el isologo adelante y una flechita a la derecha; la respuesta se abre en un panel bordó.
