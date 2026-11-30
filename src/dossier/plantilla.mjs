@@ -155,13 +155,12 @@ function ciclosBlock(b, id, ctx) {
 function faqBlock(b, id, sitio, ctx) {
   let h = `<section class="text faq" id="${id || 'preguntas-frecuentes'}">` +
     `<div class="faq-cab">` +
-    (b.eb ? `<div class="eyebrow color-bordo">${esc(b.eb)}</div>` : '') +
+    (b.eb ? `<div class="eyebrow color-bordo">${esc(b.eb)}${b.sticker ? `<span class="stk-faq" aria-hidden="true">${ctx.media(b.sticker, { sizes: '110px', lazy: true })}</span>` : ''}</div>` : '') +
     (b.phrase ? `<p class="trazo big-phrase">${esc(b.phrase).split(String.fromCharCode(10)).join('<br>')}</p>` : '') +
-    (b.sticker ? `<span class="stk-faq" aria-hidden="true">${ctx.media(b.sticker, { sizes: '110px', lazy: true })}</span>` : '') +
     '</div><div class="faq-lista">';
   // Recuadros crema con borde bordó: el isologo va negro, sin círculo.
   for (const x of b.items || []) {
-    h += `<details><summary><span class="q">${esc(x.q)}</span><span class="dib" aria-hidden="true"><img src="${ctx.url.isologo}" alt="" width="24" height="16"></span></summary><div class="resp"><p>${esc(x.a)}</p></div></details>`;
+    h += `<details><summary><span class="q">${esc(x.q)}</span><span class="dib" aria-hidden="true"><img src="${ctx.url.isologo}" alt="" width="24" height="16"><i class="flecha"></i></span></summary><div class="resp"><p>${esc(x.a)}</p></div></details>`;
   }
   h += '</div>';
   // "otra": una línea y un botón a WhatsApp para quien se quedó con otra duda.

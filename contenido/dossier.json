@@ -396,40 +396,52 @@
       "eb": "PREGUNTAS FRECUENTES",
       "items": [
         {
-          "q": "¿Cómo es la dinámica? ¿Necesito saber de literatura para participar?",
-          "a": "Para nada. No es una clase ni un taller académico: no venimos a rendir examen ni a demostrar cuánto sabemos, sino a compartir qué nos despertó un libro. La charla tiene orden y profundidad, pero en un clima distendido donde caben tanto el análisis como una impresión personal."
+          "q": "¿Qué incluye cada encuentro?",
+          "a": "Tu inscripción asegura tu lugar dentro del cupo reducido y cubre el trabajo de curaduría y la coordinación del encuentro por parte de la creadora. Tendremos dinámicas pensadas para debatir, reflexionar y divertirnos en grupo, detalles literarios diseñados especialmente para cada ciclo (como señaladores, stickers o sorteos) y una propuesta de desayuno o merienda acordada con el café anfitrión, que incluye una infusión a elección y un acompañamiento dulce o salado. Si tenés ganas de pedir algo más de la carta, podés hacerlo por tu cuenta directamente en el lugar."
         },
         {
-          "q": "¿Qué incluye cada encuentro del club?",
-          "a": "Tu inscripción cubre el lugar en la mesa, la coordinación de la charla con dinámicas para romper el hielo, pequeños detalles diseñados especialmente para el club (como señaladores o stickers de cada ciclo) y una merienda básica acordada con el café anfitrión: una infusión a elección y un acompañamiento dulce o salado. Si tenés ganas de pedir algo adicional de la carta, podés hacerlo por tu cuenta directamente en el lugar."
+          "q": "¿Necesito saber de literatura para participar?",
+          "a": "No, solo necesitás amor por los libros y ganas de hablar sobre ellos. La idea no es demostrar cuánto se leyó ni el nivel académico de nadie, sino conversar sobre lo que nos generó una historia. Aunque algunos libros inviten a ir más profundo, buscamos hacernos preguntas juntos en un clima distendido donde valen tanto una impresión personal como un análisis literario."
         },
         {
-          "q": "¿Dónde se hacen los encuentros y cuántas personas participan?",
-          "a": "Los encuentros son presenciales, en cafés y espacios elegidos de Villa Allende y alrededores de Sierras Chicas, en Córdoba. Trabajamos con mesas íntimas de entre 5 y 10 personas para que todos puedan escucharse sin apuro y la conversación fluya de verdad."
-        },
-        {
-          "q": "¿Puedo ir solo o sola? ¿Y si prefiero escuchar antes que hablar?",
-          "a": "Sí, la mayoría de quienes se suman vienen solos, así que nadie queda afuera. Tampoco hay obligación de opinar sobre cada capítulo: escuchar es una parte fundamental del encuentro. Podés participar activamente en el debate o simplemente acompañar con tu café y sumarte cuando tengas ganas."
-        },
-        {
-          "q": "¿Qué libros se leen y cómo los consigo?",
-          "a": "Alternamos clásicos y literatura contemporánea a lo largo de tres miradas que rotan mes a mes (Un jardín, Un gato y Una vida), elegidos por su calidad narrativa y fuera de la prisa de las modas editoriales. Cada vez que anunciamos un título, te indicamos en qué librerías de la zona podés conseguirlo —buscando siempre beneficios con espacios amigos— y también podés leerlo en formato digital o prestado."
-        },
-        {
-          "q": "¿Tengo que asistir todos los meses o terminar el libro sí o sí?",
-          "a": "No hace falta comprometerte con el año entero: podés anotarte solo a las lecturas que te interesen o a las fechas que te queden cómodas. Y si por tiempos de la vida no llegaste a leer las últimas páginas, podés venir igual; solo tené en cuenta que en la mesa vamos a hablar del libro completo y habrá spoilers."
+          "q": "¿Dónde nos juntamos?",
+          "a": "Nos reunimos de manera presencial en cafés o espacios gastronómicos seleccionados de Villa Allende, próximamente en otros puntos de Sierras Chicas. Al elegir cada lugar cuidamos siempre la accesibilidad y el ambiente, y armamos mesas íntimas de entre 5 y 10 personas para que todos nos sintamos cómodos."
         },
         {
           "q": "¿Hay un límite de edad?",
-          "a": "La propuesta está pensada para lectores a partir de los 18 años."
+          "a": "La propuesta está pensada para personas a partir de los 18 años, y desde ahí la edad nunca es un impedimento. Al contrario, nos encanta que en una misma mesa convivan generaciones distintas, porque un mismo libro se enriquece cuando lo cruzan miradas y experiencias variadas."
         },
         {
-          "q": "¿Cuánto cuesta y cómo reservo mi lugar?",
-          "a": "El encuentro tiene un valor base de $25.000 (que puede variar levemente según el café anfitrión de ese mes). Como los cupos son reducidos, tu lugar queda confirmado una vez realizada la contribución de reserva por transferencia. Podés consultar las fechas disponibles y anotarte escribiendo por WhatsApp."
+          "q": "¿Puedo ir solo o sola?",
+          "a": "Por supuesto. Leer suele ser un hábito solitario y es natural sentir un poco de pudor antes de sentarse con desconocidos —en el fondo, todos tenemos algo de ese instinto arisco de los gatos antes de animarse a saltar el muro—. Justamente la propuesta del club es animarnos a transformar ese hábito solitario en un encuentro compartido."
+        },
+        {
+          "q": "¿Es obligatorio participar en todas las dinámicas?",
+          "a": "Para nada. Las dinámicas están pensadas como disparadores para acompañar la charla y disfrutar en grupo, nunca como una exigencia. Cada persona participa a su ritmo, así que podés sumarte activamente, intervenir cuando algo te resuene o simplemente escuchar con tu café y disfrutar así todo el encuentro. Si preferís no hablar en toda la tarde, no pasa nada."
+        },
+        {
+          "q": "¿Qué tipo de libros elegimos?",
+          "a": "Nos mueve una curaduría de la curiosidad, lejos tanto de la rigurosidad académica como de la prisa de las modas editoriales. Alternamos clásicos y narrativa contemporánea a lo largo de tres miradas que rotan mes a mes (Un jardín, Un gato y Una vida), eligiendo historias que valga la pena habitar y cuidando siempre que sean títulos accesibles para todos."
+        },
+        {
+          "q": "¿Cómo consigo el libro de cada mes?",
+          "a": "Queremos que la lectura nunca sea una tarea. Cada vez que anunciamos un título indicamos en qué librerías o bibliotecas de la zona puede estar disponible. Y por supuesto, podés sumarte con un ejemplar en papel o directamente en formato digital, no hay problema."
+        },
+        {
+          "q": "¿Tengo que asistir todos los meses?",
+          "a": "No hace falta comprometerte con el año entero. Si bien la curaduría cuenta con una propuesta trimestral, los encuentros son independientes mes a mes, así que podés elegir únicamente los libros que te generen curiosidad o las fechas que mejor se acomoden a tu rutina."
+        },
+        {
+          "q": "¿Puedo ir si no terminé el libro?",
+          "a": "Sí. Sabemos que los tiempos de la vida cotidiana no siempre acompañan el ritmo de lectura, así que podés venir igual y disfrutar de la mesa; solo tené en cuenta que vamos a conversar sobre la obra completa y va a haber spoilers."
+        },
+        {
+          "q": "¿Cómo reservo mi lugar?",
+          "a": "La entrada al encuentro tiene un valor base de $25.000, que puede variar levemente según el café anfitrión de ese mes. Como los cupos son reducidos para cuidar la intimidad de la mesa, tu lugar queda confirmado al realizar la transferencia de reserva."
         }
       ],
       "pagina": "sobre-el-club",
-      "_ayuda": "Preguntas frecuentes: cada item lleva q (pregunta) y a (respuesta). Son recuadros claros con borde bordó; al tocarlos se abren y el isologo del costado se agranda un poco. Arriba, Chancho (el gato colgado del libro) cuelga sobre la primera pregunta. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es la línea y el botón de WhatsApp del final.",
+      "_ayuda": "Preguntas frecuentes: una pregunta y una respuesta por recuadro (cada item lleva q y a). Cerrados son claros con borde y letra bordó, con el isologo y una flechita hacia abajo; al tocarlos se abren en bordó con letra clara. Arriba, Chancho (el gato colgado del libro) apoya su libro en las últimas letras de \"Preguntas frecuentes\". Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es la línea y el botón de WhatsApp del final.",
       "otra": {
         "texto": "¿Te quedó otra duda? Escribinos y te contestamos.",
         "boton": "Escribinos por WhatsApp",
