@@ -218,6 +218,9 @@ export async function construirDossier() {
     head: { iconos: headIconos(comp.iconos, sitio, '/') },
     formulario,
   };
+  // Archivos de verificación de Google Search Console (googleXXXX.html): se publican tal cual en la raíz del sitio.
+  const dirVerif = path.join(CONTENIDO, 'verificacion');
+  for (const f of await fs.readdir(dirVerif).catch(() => [])) if (/^google[a-z0-9]+.html$/i.test(f)) await salida.fijo(f, await leer(path.join(dirVerif, f)));
   await salida.fijo('index.html', Buffer.from(renderDossier(c, sitio, ctx)));
   const paginas = paginasDossier(c);
   for (const p of paginas) {
