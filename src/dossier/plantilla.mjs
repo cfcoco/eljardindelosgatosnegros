@@ -158,9 +158,9 @@ function faqBlock(b, id, sitio, ctx) {
     (b.eb ? `<div class="eyebrow color-bordo">${esc(b.eb)}${b.sticker ? `<span class="stk-faq" aria-hidden="true">${ctx.media(b.sticker, { sizes: '110px', lazy: true })}</span>` : ''}</div>` : '') +
     (b.phrase ? `<p class="trazo big-phrase">${esc(b.phrase).split(String.fromCharCode(10)).join('<br>')}</p>` : '') +
     '</div><div class="faq-lista">';
-  // Recuadros crema con borde bordó: el isologo va negro, sin círculo.
+  // Pregunta clara con el isologo adelante y una flechita a la derecha; la respuesta se abre en un panel bordó.
   for (const x of b.items || []) {
-    h += `<details><summary><span class="q">${esc(x.q)}</span><span class="dib" aria-hidden="true"><img src="${ctx.url.isologo}" alt="" width="24" height="16"><i class="flecha"></i></span></summary><div class="resp"><p>${esc(x.a)}</p></div></details>`;
+    h += `<details><summary><img class="mk" src="${ctx.url.isologo}" alt="" width="24" height="16"><span class="q">${esc(x.q)}</span><i class="flecha" aria-hidden="true"></i></summary><div class="resp"><p>${esc(x.a)}</p></div></details>`;
   }
   h += '</div>';
   // "otra": una línea y un botón a WhatsApp para quien se quedó con otra duda.

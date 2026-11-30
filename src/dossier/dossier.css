@@ -446,22 +446,22 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 @media(prefers-reduced-motion:reduce){.cic .slide,.cic .stk,.ciclo{transition:none}.js .ciclo.abierto .panel,.js .ciclo.abierto .desc,.js .ciclo.abierto .col{animation:none}}
 
 /* ---------- Preguntas frecuentes (bloque `faq`) ----------
-   Cada pregunta cerrada es un recuadro claro con borde y letra bordó (como los recuadros cerrados de los ciclos); al tocarla se abre
-   en bordó con letra crema y el isologo pasa a un círculo crema que se agranda un poco. Pedido de Luz, 30/11/2026. */
-.faq-lista{margin-top:26px;display:grid;gap:8px}
-.faq details{background:transparent;color:var(--bordo);border:1.5px solid var(--bordo);border-radius:14px;padding:0 18px;transition:background-color .35s ease,color .35s ease}
-.faq details[open]{background:var(--bordo);color:var(--crema)}
-.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;font-weight:700;font-size:19px;line-height:1.35;-webkit-tap-highlight-color:transparent}
+   La pregunta siempre queda clara (borde y letra bordó), con el isologo adelante y una flechita a la derecha que invita a tocar.
+   Al abrirla, solo la respuesta va en un panel bordó con letra crema. En la compu el bloque es más ancho. Pedido de Luz, 30/11/2026. */
+.text.faq{max-width:980px}
+.faq-lista{margin-top:26px;display:grid;gap:10px}
+.faq details{background:transparent;color:var(--bordo);border:1.5px solid var(--bordo);border-radius:14px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 18px;font-weight:700;font-size:19px;line-height:1.35;-webkit-tap-highlight-color:transparent}
 .faq summary::-webkit-details-marker{display:none}
-.faq .dib{flex:none;display:flex;align-items:center;justify-content:center;gap:10px;height:48px;transition:transform .55s cubic-bezier(.34,1.45,.64,1)}
-.faq .dib img{width:42px;height:auto}
-.faq .flecha{display:block;flex:none;width:10px;height:10px;margin:-4px 5px 0 0;border-style:solid;border-color:currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .35s ease}
-.faq details[open] .flecha{transform:rotate(-135deg);margin-top:3px}
-.faq summary:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:8px}
-.faq details[open] .dib img{width:44px;height:44px;object-fit:contain;background:var(--crema);border-radius:50%;padding:9px;box-shadow:0 4px 12px rgba(1,1,1,.3)}
-.faq .resp{padding:16px 0 22px;border-top:1px solid rgba(241,240,235,.25);animation:abre .45s cubic-bezier(.16,1,.3,1)}
-.faq .resp p{margin:0;color:inherit}
-@media (hover:hover){.faq details:not([open]) summary:hover .dib{transform:scale(1.1)}}
+.faq .mk{flex:none;width:42px;height:auto}
+.faq .q{flex:1;min-width:0}
+.faq .flecha{display:block;flex:none;width:10px;height:10px;margin:-4px 6px 0 6px;border-style:solid;border-color:currentColor;border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .35s ease,margin .35s ease}
+.faq details[open] .flecha{transform:rotate(-135deg);margin-top:4px}
+.faq summary:focus-visible{outline:2px solid var(--bordo);outline-offset:-4px;border-radius:12px}
+.faq .resp{background:var(--bordo);color:var(--crema);padding:18px 22px 22px;animation:abre .45s cubic-bezier(.16,1,.3,1)}
+.faq .resp p{margin:0;color:inherit;max-width:820px}
+@media (hover:hover){.faq details:not([open]) summary:hover .mk{transform:scale(1.1)}}
+.faq .mk{transition:transform .4s cubic-bezier(.34,1.45,.64,1)}
 .faq-cab{--h:clamp(92px,26vw,108px);padding-bottom:calc(var(--h) - 8px)}
 .faq-cab .eyebrow{position:relative;display:inline-block;margin:0}
 /* Chancho: el lomo de su libro se apoya sobre las últimas letras del rótulo y el gato cuelga libre, sin tocar los recuadros */
@@ -472,4 +472,4 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .faq .faq-otra p{margin:0 0 4px;font-weight:500;font-size:19px}
 .faq .faq-otra .acciones{margin-top:16px}
 .faq .faq-otra .btn svg{width:22px;height:22px}
-@media(prefers-reduced-motion:reduce){.faq .dib{transition:none}.faq .resp{animation:none}}
+@media(prefers-reduced-motion:reduce){.faq .flecha,.faq .mk{transition:none}.faq .resp{animation:none}}
