@@ -45,6 +45,19 @@
           "titulo": "Alianzas y colaboraciones · El Jardín de los Gatos Negros",
           "descripcion": "Escritores, editoriales, librerías y cafés de Villa Allende y Sierras Chicas: cómo colaborar con el club de lectura El Jardín de los Gatos Negros."
         }
+      },
+      {
+        "slug": "preguntas-frecuentes",
+        "nombre": "Preguntas frecuentes",
+        "theme": "crema",
+        "eb": "¿Te quedó alguna duda?",
+        "phrase": "Respondemos todo",
+        "body": "Qué incluye cada encuentro, cuánto cuesta y cómo reservar tu lugar.",
+        "boton": "Ver las preguntas",
+        "seo": {
+          "titulo": "Preguntas frecuentes · Club de lectura en Villa Allende · El Jardín de los Gatos Negros",
+          "descripcion": "Respuestas a las dudas más comunes sobre el club de lectura de Villa Allende, Córdoba: qué incluye cada encuentro, si hace falta saber de literatura, cuánto cuesta, cómo reservar y cómo conseguir los libros."
+        }
       }
     ]
   },
@@ -391,6 +404,21 @@
       "pagina": "sobre-el-club"
     },
     {
+      "id": "bbannerfaq",
+      "type": "full",
+      "bleed": true,
+      "banner": true,
+      "pos": "50% 82%",
+      "imgs": [
+        {
+          "src": "img/preguntas-banner.jpg",
+          "alt": "Un gato negro sobre una manta junto a una laptop con los stickers del club y algunos libros"
+        }
+      ],
+      "pagina": "preguntas-frecuentes",
+      "_ayuda": "Banner de la página de preguntas: una foto de mockup recortada en horizontal. \"pos\" dice qué parte de la foto se ve (50% 82% = más abajo)."
+    },
+    {
       "id": "bfaq",
       "type": "faq",
       "items": [
@@ -439,14 +467,28 @@
           "a": "La entrada al encuentro tiene un valor base de $25.000, que puede variar levemente según el café anfitrión de ese mes. Como los cupos son reducidos para cuidar la intimidad de la mesa, tu lugar queda confirmado al realizar la transferencia de reserva."
         }
       ],
-      "pagina": "sobre-el-club",
-      "_ayuda": "Preguntas frecuentes: el título (h2) va en Gabarito grueso, sin recuadro. Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es la línea y el botón de WhatsApp del final.",
+      "pagina": "preguntas-frecuentes",
+      "_ayuda": "Preguntas frecuentes (página /preguntas-frecuentes/): el título (h2) va en Gabarito grueso, sin recuadro. Cada item lleva q (pregunta) y a (respuesta): una pregunta y una respuesta por recuadro. Cerradas son claras con borde y letra bordó y una flechita; al tocarlas se abre la respuesta en un panel rosa suave. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es el recuadro centrado del final con el botón a WhatsApp.",
       "otra": {
-        "texto": "¿Te quedó otra duda? Escribinos y te contestamos.",
+        "titulo": "¿Tenés más dudas?",
+        "texto": "Escribinos por WhatsApp y te respondemos.",
         "boton": "Escribinos por WhatsApp",
         "mensaje": "Hola Luz, tengo una consulta sobre el club de lectura."
       },
       "h2": "Preguntas frecuentes"
+    },
+    {
+      "id": "bsumate2",
+      "type": "sumate",
+      "_ayuda": "Segundo formulario \"Quiero enterarme primero\" (igual al de Sobre el club), en negro y de borde a borde de la pantalla (completo).",
+      "eb": "Antes de irte",
+      "h2": "¿Ya no te quedan dudas?",
+      "texto": "Entonces anotate y te avisamos con anticipación todo sobre el primer encuentro en Villa Allende.",
+      "cupos": "¡Cupos limitados!",
+      "boton": "Quiero inscribirme",
+      "pagina": "preguntas-frecuentes",
+      "theme": "negro",
+      "completo": true
     },
     {
       "id": "bsumate",

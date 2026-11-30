@@ -163,7 +163,7 @@ function faqBlock(b, id, sitio, ctx) {
   // "otra": una línea y un botón a WhatsApp para quien se quedó con otra duda.
   if (b.otra && sitio && sitio.whatsapp) {
     const wa = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(b.otra.mensaje || '')}`;
-    h += `<div class="faq-otra">${b.otra.texto ? `<p>${esc(b.otra.texto)}</p>` : ''}<div class="acciones"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${icono('wa', 'fl')} ${esc(b.otra.boton || 'Escribinos por WhatsApp')}</a></div></div>`;
+    h += `<div class="faq-otra">${b.otra.titulo ? `<h3>${esc(b.otra.titulo)}</h3>` : ''}${b.otra.texto ? `<p>${esc(b.otra.texto)}</p>` : ''}<div class="acciones"><a class="btn" href="${esc(wa)}" target="_blank" rel="noopener">${icono('wa', 'fl')} ${esc(b.otra.boton || 'Escribinos por WhatsApp')}</a></div></div>`;
   }
   return h + '</section>';
 }
@@ -242,7 +242,7 @@ function sumateBlock(b, sitio, ctx) {
     foto: f.foto ? ctx.media(f.foto, { lazy: true }) : '',
   }).replace(/</g, '\\u003c');
   const waUrl = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(b.waMensaje || 'Hola Luz, quiero enterarme primero del próximo encuentro del club.')}`;
-  return `<section class="sumate rv${b.theme === 'negro' ? ' negro' : ''}" id="sumate"><div class="encuentro" aria-label="${esc(b.eb || 'Sumate al club')}"><div class="caja" id="anotate">` +
+  return `<section class="sumate rv${b.theme === 'negro' ? ' negro' : ''}${b.completo ? ' completo' : ''}" id="sumate"><div class="encuentro" aria-label="${esc(b.eb || 'Sumate al club')}"><div class="caja" id="anotate">` +
     (b.eb ? `<div class="eyebrow">${esc(b.eb)}</div>` : '') +
     (b.h2 ? `<h2>${esc(b.h2)}</h2>` : '') +
     (b.texto ? `<p class="d">${esc(b.texto)}</p>` : '') +
@@ -321,7 +321,7 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
     else if (b.type === 'full') {
       const m = b.imgs && b.imgs[0];
       // `chico`: la foto o el video se ven enteros y más chicos, centrados (no de borde a borde).
-      h += `<div class="wrap${b.bleed ? ' bleed' : ''}"><figure class="full${b.flush ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}">` +
+      h += `<div class="wrap${b.bleed ? ' bleed' : ''}"><figure class="full${b.flush ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}${b.banner ? ' banner' : ''}"${b.banner && b.pos ? ` style="--pos:${esc(b.pos)}"` : ''}>` +
         ctx.media(m, { sizes: b.chico ? '(min-width:760px) 760px, 100vw' : b.bleed ? SIZES.bleed : SIZES.full, lazy: k > 1, prioridad: k === 0 }) + '</figure></div>';
     } else if (b.type === 'duo') {
       h += `<div class="wrap"><div class="duo ${b.r === 'sq' ? 'sq' : 'tall'} rv">`;
