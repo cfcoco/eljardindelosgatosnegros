@@ -591,3 +591,62 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
   .sumate.con-foto .caja .d{font-size:21px}
   .sumate.con-foto .sum-foto{aspect-ratio:auto;min-height:420px}
 }
+
+/* ---------- Alianzas: el formulario de mensaje en crema o en verde, para que no sea todo negro (pedido de Luz, 30/11/2026) ---------- */
+.contacto.crema{background:var(--crema);color:var(--negro)}
+.contacto.crema .cta{color:var(--bordo)}
+.contacto.crema .cta-sub{color:var(--frambuesa)}
+.contacto.crema .mensaje input,.contacto.crema .mensaje textarea{background:rgba(112,41,60,.06);border-color:rgba(112,41,60,.4);color:var(--negro)}
+.contacto.crema .mensaje input:focus,.contacto.crema .mensaje textarea:focus{border-color:var(--bordo);background:rgba(112,41,60,.1)}
+.contacto.crema .mensaje input::placeholder,.contacto.crema .mensaje textarea::placeholder{color:#8f7f84}
+.contacto.crema .mensaje .enviar{background:var(--bordo);color:var(--crema)}
+.contacto.crema .mensaje .err,.contacto.crema .mensaje .priv,.contacto.crema .mensaje .gracias{color:var(--bordo)}
+.contacto.crema .mensaje .enviar:focus-visible,.contacto.crema .mensaje input:focus-visible,.contacto.crema .mensaje textarea:focus-visible{outline-color:var(--bordo)}
+.contacto.verde{background:var(--verde);color:var(--crema)}
+.contacto.verde .cta,.contacto.verde .cta-sub{color:var(--crema)}
+.contacto.verde .mensaje .enviar{background:var(--crema);color:var(--verde)}
+.contacto.verde .mensaje .err,.contacto.verde .mensaje .priv{color:var(--crema)}
+.contacto.verde .mensaje .enviar:focus-visible,.contacto.verde .mensaje input:focus-visible,.contacto.verde .mensaje textarea:focus-visible{outline-color:var(--crema)}
+/* ---------- Texto con fondo rosa y letra negra (Sobre el club) ---------- */
+.trosa{background:var(--rosa);color:var(--negro);margin-top:var(--gap)}
+.trosa .eyebrow{color:var(--bordo)}
+.trosa .steps li{border-color:rgba(1,1,1,.22)}
+.trosa .steps span,.trosa .text .note{color:#1d1b1a}
+.trosa .steps .n{color:var(--bordo)}
+.manif+.trosa{margin-top:0}
+/* ---------- Texto con fondo verde y letra crema (Sobre el club) ---------- */
+.tverde{background:var(--verde);color:var(--crema);margin-top:var(--gap)}
+.tverde .eyebrow,.tverde .big-phrase{color:var(--crema)}
+.tverde .steps li{border-color:rgba(241,240,235,.28)}
+.tverde .steps .n{color:var(--crema)}
+.tverde .steps span,.tverde .text .note{color:#e9f1ef}
+.manif+.tverde,.offer+.tverde{margin-top:0}
+.offer .text .note.cursiva,.tverde .text .note.cursiva{color:var(--rosa)}
+/* "Nuestros encuentros en el jardín" (verde): cada punto de la lista es un recuadro que se pone blanco (crema) al pasar el mouse o al tocarlo (pedido de Luz, 30/11/2026). */
+.tverde .steps{display:grid;gap:12px;margin-top:26px}
+@media(min-width:860px){.tverde .steps{grid-template-columns:1fr 1fr;gap:14px 18px}}
+.tverde .steps li,.tverde .steps li:last-child,.tverde .steps li:nth-child(odd):nth-last-child(2){border:1.5px solid rgba(241,240,235,.65);border-radius:14px;padding:18px 20px;cursor:pointer;transition:background-color .3s ease,color .3s ease,border-color .3s ease;-webkit-tap-highlight-color:transparent}
+.tverde .steps li.blanco,.tverde .steps li:active{background:var(--crema);border-color:var(--crema);color:var(--verde)}
+@media(hover:hover){.tverde .steps li:hover{background:var(--crema);border-color:var(--crema);color:var(--verde)}}
+.tverde .steps li.blanco .n,.tverde .steps li:active .n{color:var(--verde)}
+.tverde .steps li.blanco span,.tverde .steps li:active span{color:#0b4f52}
+@media(hover:hover){.tverde .steps li:hover .n{color:var(--verde)}.tverde .steps li:hover span{color:#0b4f52}}
+.tverde .steps li:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.tverde .steps li{transition:none}}
+/* ---------- Forma de todos los recuadros: rectos, con una sola esquina redondeada (abajo a la derecha), como el isologo y las preguntas frecuentes (pedido de Luz, 30/11/2026) ---------- */
+.ciclo,.cic .cabeza:focus-visible{border-radius:0 0 26px 0}
+.cic .stk,.ciclo.abierto .stk{border-radius:0 0 22px 0}
+.cic .marco{border-radius:0 0 20px 0}
+.tverde .steps li,.tverde .steps li:last-child,.tverde .steps li:nth-child(odd):nth-last-child(2){border-radius:0 0 24px 0}
+.encuentro input,.encuentro textarea,.contacto .mensaje input,.contacto .mensaje textarea{border-radius:0 0 16px 0}
+.sumate .ok .end img,.sumate .ok .end video{border-radius:0 0 22px 0}
+/* Todos los textos corridos justificados (los títulos, frases en Trazo, rótulos y botones no) */
+.cic-nota,.sumate.con-foto .caja .d{text-align:justify;text-align-last:left;hyphens:none}
+/* El texto de las listas está dentro de un div: el justificado tiene que ir ahí (en el span, que es de línea, no se aplicaba). */
+.steps li>div,.note.cursiva{text-align:justify;text-align-last:left;hyphens:none}
+/* Botón chico "Preguntas frecuentes" debajo del formulario de mensaje de Alianzas */
+.contacto .faq-link{display:flex;align-items:center;justify-content:center;gap:10px;width:max-content;max-width:100%;margin:26px auto 0;padding:12px 20px 12px 22px;border:1px solid rgba(241,240,235,.5);border-radius:999px;color:var(--crema);text-decoration:none;font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;line-height:1.2;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+.contacto .faq-link .fl{width:18px;height:18px;flex:none}
+.contacto.crema .faq-link{color:var(--bordo);border-color:rgba(112,41,60,.5)}
+.contacto .faq-link:active,.contacto .faq-link.tocada{transform:translateX(6px)}
+.contacto .faq-link:focus-visible{outline:3px solid currentColor;outline-offset:3px}

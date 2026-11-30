@@ -105,6 +105,10 @@ function textBlock(b, id, ctx) {
   if (th === 'negro') return `<section class="offer${cls}"${idAttr}><div class="text">${h}</div>${side}</section>`;
   // frambuesa: mismo bloque que el bordó pero en #953651, para que contraste con el pie bordó.
   if (th === 'bordo' || th === 'frambuesa') return `<section class="tbordo${th === 'frambuesa' ? ' fram' : ''}${cls}"${idAttr}><div class="text">${h}</div>${side}</section>`;
+  // rosa: bloque con fondo rosa viejo y letra negra, para cortar tanto crema (pedido de Luz, 30/11/2026).
+  // verde: fondo verde petróleo y letra crema (Luz, 30/11/2026).
+  if (th === 'verde') return `<section class="tverde${cls}"${idAttr}><div class="text">${h}</div>${side}</section>`;
+  if (th === 'rosa') return `<section class="trosa${cls}"${idAttr}><div class="text">${h}</div>${side}</section>`;
   if (side) return `<section class="tcrema${cls}"${idAttr}><div class="text">${h}</div>${side}</section>`;
   return `<section class="text"${idAttr}>${h}</section>`;
 }
@@ -270,7 +274,7 @@ function contactoBlock(c, ctx) {
     endpoint: '/api/mensaje.php',
     textos: { enviando: m.enviando || '', ok: m.ok || '', error: m.error || '', limite: m.limite || '', errores: m.errores || {} },
   }).replace(/</g, '\\u003c');
-  return `<section class="contacto" id="contacto">` +
+  return `<section class="contacto${z.tema === 'crema' || z.tema === 'verde' ? ' ' + z.tema : ''}" id="contacto">` +
     (z.q ? `<p class="cta">${esc(z.q)}</p>` : '') + (z.qs ? `<p class="cta-sub">${esc(z.qs)}</p>` : '') +
     `<form class="mensaje" id="mensaje" novalidate>` +
     `<input name="nombre" autocomplete="name" maxlength="80" placeholder="${esc(m.nombre || 'Tu nombre')}" aria-label="${esc(m.nombre || 'Tu nombre')}">` +
@@ -280,7 +284,10 @@ function contactoBlock(c, ctx) {
     `<button class="enviar" type="submit">${esc(m.boton || 'Enviar mensaje')}</button>` +
     `<p class="err" aria-live="polite"></p>` +
     (m.privacidad ? `<p class="priv">${esc(m.privacidad)}</p>` : '') +
-    `</form><script type="application/json" id="mensaje-cfg">${cfg}</script></section>\n`;
+    `</form>` +
+    // Botón chico para ir a Preguntas frecuentes (Luz, 30/11/2026): `close.faqBoton` cambia el texto.
+    `<a class="faq-link" href="${rutaPagina('preguntas-frecuentes')}">${esc(z.faqBoton || 'Preguntas frecuentes')} ${icono('fl', 'fl')}</a>` +
+    `<script type="application/json" id="mensaje-cfg">${cfg}</script></section>\n`;
 }
 
 /* Pie fijo de todas las páginas (bordó, como el cierre original): WhatsApp · Instagram · TikTok · Email,

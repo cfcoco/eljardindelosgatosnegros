@@ -24,7 +24,11 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
      todo de la pantalla, así vuelve a moverse al pasar de nuevo. */
   function reveal() {
     var fotos = app.querySelectorAll('.rv');
+    /* La cita con la foto de Luz (.manif) va pegada a la foto de la gata: se ve de entrada, sin animación (si no, a veces tardaba en salir). */
+    app.querySelectorAll('.manif .rv').forEach(function (e) { e.classList.add('in'); });
+    fotos = Array.prototype.filter.call(fotos, function (e) { return !e.closest('.manif'); });
     var textos = app.querySelectorAll('.text > *:not(.steps), .text .steps > li, .seguir .card, .seguir .volver, .contacto .cta, .contacto .cta-sub, .contacto .mensaje, .pie .contact > *, .pie .phrase');
+    textos = Array.prototype.filter.call(textos, function (e) { return !e.closest('.manif'); });
     if (reduce || !hasIO) {
       fotos.forEach(function (e) { e.classList.add('in'); });
       return;
@@ -138,7 +142,7 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
      mientras el dedo está apoyado, como en la página de links. Un solo oyente para todo, así también vale
      para los botones que arma el formulario después. Las preguntas y los ciclos mueven todo el recuadro. */
   function vigilarToques() {
-    var TOCABLES = '.card, .contact a, .btn, .encuentro .cta, .encuentro button, .contacto .enviar, .menu-btn, .menu a, .seguir .volver, .top .home, .faq summary, .cic .cabeza, .cookies button, .pie .contact a';
+    var TOCABLES = '.card, .contact a, .btn, .encuentro .cta, .encuentro button, .contacto .enviar, .contacto .faq-link, .menu-btn, .menu a, .seguir .volver, .top .home, .faq summary, .cic .cabeza, .cookies button, .pie .contact a';
     var activo = null;
     function soltar() {
       var el = activo; activo = null;
@@ -253,9 +257,20 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
     requestAnimationFrame(paso);
   }
 
+  /* ---------- recuadros que se ponen blancos al tocarlos (bloque verde de Sobre el club) ---------- */
+  function iniciarRecuadros() {
+    app.querySelectorAll('.tverde .steps li').forEach(function (li) {
+      li.setAttribute('tabindex', '0');
+      var alternar = function () { li.classList.toggle('blanco'); };
+      li.addEventListener('click', alternar);
+      li.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(); } });
+    });
+  }
+
   /* ---------- arranque ---------- */
   reveal();
   vigilarToques();
+  iniciarRecuadros();
   iniciarAnotate();
   iniciarMensaje();
   iniciarCiclos();

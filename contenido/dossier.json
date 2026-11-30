@@ -113,7 +113,7 @@
     {
       "id": "b685641",
       "type": "text",
-      "theme": "crema",
+      "theme": "negro",
       "eb": "NUESTRO MANIFIESTO",
       "phrase": "Una invitación a saltar el muro",
       "after": "Creemos que nos parecemos mucho a los gatos negros: celosos de nuestra soledad y, muchas veces, incomprendidos. Pero el instinto siempre nos empuja a saltar el muro y encontrarnos en un jardín nuevo, entre flores que no son otra cosa que las lecturas que elegimos para sentirnos menos solos.",
@@ -635,6 +635,7 @@
         "mensaje": "Contanos un poco más en el mensaje."
       },
       "privacidad": "Usamos tus datos solo para responderte."
-    }
+    },
+    "tema": "crema"
   }
 }
