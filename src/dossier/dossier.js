@@ -132,14 +132,27 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
 
   /* ---------- recuadros y botones: se corren a la derecha mientras se tocan ----------
      En el celular no hay hover, así que la clase .tocada reproduce el gesto (igual que en la bio). */
+  /* ---------- botones que se corren apenas al tocarlos ----------
+     Todo lo que se toca (recuadros, botones, íconos, preguntas, ciclos, menú, "volver") se corre unos píxeles a la derecha
+     mientras el dedo está apoyado, como en la página de links. Un solo oyente para todo, así también vale
+     para los botones que arma el formulario después. Las preguntas y los ciclos mueven todo el recuadro. */
   function vigilarToques() {
-    app.querySelectorAll('.card, .contact a, .text .btn').forEach(function (a) {
-      var soltar = function () { setTimeout(function () { a.classList.remove('tocada'); }, 180); };
-      a.addEventListener('pointerdown', function () { a.classList.add('tocada'); });
-      a.addEventListener('pointerup', soltar);
-      a.addEventListener('pointercancel', soltar);
-      a.addEventListener('pointerleave', soltar);
-    });
+    var TOCABLES = '.card, .contact a, .btn, .encuentro .cta, .encuentro button, .contacto .enviar, .menu-btn, .menu a, .seguir .volver, .top .home, .faq summary, .cic .cabeza, .cookies button, .pie .contact a';
+    var activo = null;
+    function soltar() {
+      var el = activo; activo = null;
+      if (el) setTimeout(function () { el.classList.remove('tocada'); }, 180);
+    }
+    doc.addEventListener('pointerdown', function (e) {
+      var t = e.target.closest && e.target.closest(TOCABLES);
+      if (!t) return;
+      if (t.matches('.faq summary')) t = t.parentNode;
+      else if (t.matches('.cic .cabeza')) t = t.closest('.ciclo');
+      if (!t) return;
+      if (activo && activo !== t) soltar();
+      activo = t; t.classList.add('tocada');
+    }, { passive: true });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (n) { doc.addEventListener(n, soltar, { passive: true }); });
   }
 
   /* ---------- formulario de mensaje del cierre (Alianzas) ----------

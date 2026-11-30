@@ -449,9 +449,9 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
    La pregunta siempre queda clara (borde y letra bordó), con el isologo adelante y una flechita a la derecha que invita a tocar.
    Al abrirla, solo la respuesta va en un panel bordó con letra crema. En la compu el bloque es más ancho. Pedido de Luz, 30/11/2026. */
 .text.faq{max-width:980px;padding-top:0}
-.faq h2{--sp:clamp(36px,9vw,56px);margin:var(--sp) 0;font-size:clamp(30px,7.4vw,44px);line-height:1;color:var(--bordo);font-weight:800;text-align:center}
+.faq h2{--sp:clamp(36px,9vw,56px);margin:var(--sp) 0;font-family:Trazo,Gabarito,serif;font-size:clamp(40px,11vw,64px);line-height:1;color:var(--bordo);font-weight:400;letter-spacing:0;text-align:center}
 .faq-lista{margin-top:0;display:grid;gap:10px}
-.faq details{background:transparent;color:var(--bordo);border:1.5px solid var(--bordo);border-radius:0 0 26px 0;overflow:hidden}
+.faq details{background:transparent;color:var(--bordo);border:1.5px solid var(--bordo);border-radius:0 0 26px 0;overflow:hidden;transition:transform .22s cubic-bezier(.2,.7,.2,1)}
 .faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:14px 18px;font-weight:500;font-size:19px;line-height:1.35;-webkit-tap-highlight-color:transparent}
 .faq summary::-webkit-details-marker{display:none}
 .faq .q{flex:1;min-width:0}
@@ -494,3 +494,8 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .sum-stk{margin:0;flex:none;order:-1;width:clamp(150px,44vw,200px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;padding:18px;background:var(--crema);border-radius:0 0 36px 0}
 .sum-stk img{width:100%;height:auto}
 @media(min-width:760px){.sum-stk{order:2;width:210px}}
+
+/* Todo lo que se toca se corre apenas a la derecha mientras el dedo está apoyado (el JS le pone .tocada); igual que en la bio */
+.btn,.encuentro .cta,.encuentro button,.contacto .enviar,.menu-btn,.menu a,.seguir .volver,.top .home,.cookies button,.ciclo{transition:transform .22s cubic-bezier(.2,.7,.2,1)}
+.ciclo{transition:background-color .4s ease,color .4s ease,transform .22s cubic-bezier(.2,.7,.2,1)}
+.btn.tocada,.encuentro .cta.tocada,.encuentro button.tocada,.contacto .enviar.tocada,.menu-btn.tocada,.menu a.tocada,.seguir .volver.tocada,.top .home.tocada,.cookies button.tocada,.faq details.tocada,.ciclo.tocada{transform:translateX(6px)}
