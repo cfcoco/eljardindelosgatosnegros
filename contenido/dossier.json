@@ -145,7 +145,7 @@
       "type": "text",
       "theme": "crema",
       "eb": "LA EXPERIENCIA",
-      "phrase": "Nuestros encuentros en el jardín",
+      "phrase": "Nos encontramos en el jardín",
       "lead": "Una propuesta para lectores a partir de 18 años. El plan perfecto para tener una tarde agradable, conversar sobre libros y autores, y conocer gente nueva.",
       "steps": [
         {
@@ -199,7 +199,7 @@
       "id": "b894456",
       "type": "ciclos",
       "eb": "CICLOS DE LECTURA",
-      "phrase": "Las flores que\nencontraremos",
+      "phrase": "Las flores del club",
       "intro": "Un trimestre, un libro por mes, bajo una curaduría de 3 miradas.*",
       "chiqueten": {
         "src": "img/ciclos/chiqueten-anim.webp",

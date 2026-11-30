@@ -92,7 +92,7 @@ function textBlock(b, id, ctx) {
     h += '</ul>';
   }
   h += parrafos(b.after).map((p) => `<p class="honest">${esc(p)}</p>`).join('');
-  if (b.note) h += b.noteCursiva ? `<p class="note cursiva"><span>${esc(b.note)}</span></p>` : `<p class="note">${esc(b.note)}</p>`;
+  if (b.note) h += b.noteCursiva ? `<p class="note cursiva">${esc(b.note).split(' ').map((w, i) => `<span class="w" style="--i:${i}">${w}</span>`).join(' ')}</p>` : `<p class="note">${esc(b.note)}</p>`;
   /* Botones de web dentro del bloque (`botones`: [{ t, href, estilo: 'linea' }]): llevan a otra página o sección. */
   if (Array.isArray(b.botones) && b.botones.length) {
     h += `<div class="acciones">${b.botones.map((x) => `<a class="btn${x.estilo === 'linea' ? ' linea' : ''}" href="${esc(x.href || '#')}">${esc(x.t || '')} ${icono('fl', 'fl')}</a>`).join('')}</div>`;
@@ -294,7 +294,7 @@ function contactoBlock(c, ctx) {
    "Nos vemos entre las flores" y la franja de créditos. En las páginas comunes los links van en una sola
    fila de íconos (en compu, con el nombre al lado); en la última (con el gato animado y el logotipo)
    se ven completos, con usuario y flecha. */
-function pie(c, sitio, ctx, { conMarca = false } = {}) {
+function pie(c, sitio, ctx, { conMarca = false, conCreditos = true } = {}) {
   const z = c.close;
   const ig = sitio.instagram, wa = sitio.whatsapp, tt = sitio.tiktok, mail = sitio.email;
   const waUrl = `https://wa.me/${wa}?text=${encodeURIComponent(z.waMensaje || '')}`;
@@ -310,7 +310,8 @@ function pie(c, sitio, ctx, { conMarca = false } = {}) {
     (mail ? boton(`mailto:${esc(mail)}?subject=${encodeURIComponent(z.mailAsunto || 'Vi el dossier de El Jardín de los Gatos Negros')}`, 'carta', 'Email', mail, false) : '') +
     // "Nos vemos entre las flores" va solo en el pie de la última página (Alianzas), para no repetirla en todas.
     `</div>` + (conMarca && z.phrase ? `<p class="trazo phrase">${esc(z.phrase)}</p>` : '') + `</footer>\n`;
-  h += `<div class="credit"><p>${z.name ? '<span class="por">Por </span>' : ''}<b class="who">${esc(z.name)}</b>${z.name && z.role ? '<span> · </span>' : ''}<span class="what">${esc(z.role)}</span></p></div>`;
+  // La firma "Por Luz A. Zapata…" va solo en el inicio y en la última página (pedido de Luz, 30/11/2026).
+  if (conCreditos) h += `<div class="credit"><p>${z.name ? '<span class="por">Por </span>' : ''}<b class="who">${esc(z.name)}</b>${z.name && z.role ? '<span> · </span>' : ''}<span class="what">${esc(z.role)}</span></p></div>`;
   return h;
 }
 
@@ -354,7 +355,7 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
   if (pagina) h += seguirBlock(c, pagina, ctx) + '\n';
   const pags = paginasDossier(c);
   const esUltima = pagina ? pags.length && pags[pags.length - 1].slug === pagina.slug : !pags.length;
-  h += pie(c, sitio, ctx, { conMarca: !!esUltima });
+  h += pie(c, sitio, ctx, { conMarca: !!esUltima, conCreditos: !pagina || !!esUltima });
 
   // Menú: la página actual se enlaza con ancla al principio (#inicio); las demás, por su ruta.
   const href = (m) => (m.pagina === actual ? `#${m.id}` : rutaPagina(m.pagina));

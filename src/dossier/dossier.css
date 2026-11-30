@@ -656,3 +656,35 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
   .wrap.bleed .full.first video{width:min(100%,860px);height:auto;aspect-ratio:1920/360;object-fit:fill;margin:0 auto -2px;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
 }
 
+/* ---------- Títulos parejos y frase en Trazo que se escribe (Luz, 30/11/2026) ---------- */
+:root{--tit:clamp(36px,10.2vw,56px)}
+.big-phrase{font-size:var(--tit);text-wrap:balance}
+.faq h2{font-size:var(--tit)}
+/* La frase del manifiesto va en Trazo, más grande, y sus palabras aparecen una tras otra al entrar en pantalla. */
+.text .note.cursiva{font-family:Trazo,Gabarito,serif;font-weight:400;font-size:clamp(25px,7vw,32px);line-height:1.25;margin-top:30px;text-align:left;text-align-last:left;hyphens:none;color:var(--rosa)}
+.note.cursiva span{display:inline;transform:none}
+.js .note.cursiva .w{display:inline-block;opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .8s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*130ms + 250ms)}
+.js .note.cursiva.in .w{opacity:1;transform:none}
+.js .note.cursiva:not(.in) .w{transition-delay:0ms}
+@media(prefers-reduced-motion:reduce){.js .note.cursiva .w{opacity:1;transform:none;transition:none}}
+/* Ciclos: en celu, primero el sticker grande y debajo "Las flores del club" con el mismo tamaño que los demás títulos; los títulos de cada ciclo y la bajada, más chicos. */
+@media(max-width:859px){
+  .cic-cab{--fs:min(var(--tit),calc((100vw - 48px)/8.6));grid-template-columns:minmax(0,1fr);grid-template-areas:"eb" "stk" "t" "p";justify-content:stretch}
+  .cic-cab .chiq{height:clamp(120px,36vw,170px);align-self:start;justify-self:center;margin:4px 0 16px}
+  .cic-cab .eyebrow{margin-bottom:8px}
+  .cic-cab .intro{font-size:clamp(16px,4.4vw,19px);margin-top:10px}
+  .ciclo{--t:clamp(28px,8.6vw,48px)}
+}
+/* Preguntas frecuentes (Luz, 30/11/2026): letra y borde en verde, respuesta sobre un verde apagado, y el título con más aire entre renglones (en celu la "g" tocaba la "c" de abajo). */
+.faq h2{line-height:1.22}
+.faq details{color:var(--verde);border-color:var(--verde)}
+.faq summary:focus-visible{outline-color:var(--verde)}
+.faq .resp{background:rgba(1,109,113,.17);color:#2a3a39}
+/* "Nos vemos entre las flores": siempre en una sola línea; en celu se achica para que entre (en compu mide 44 px). */
+.pie .phrase{white-space:nowrap;font-size:min(44px,calc((100vw - 56px)/10.4))}
+.faq h2{color:var(--verde)}
+/* Respuesta: sin fondo de color; fondo blanco normal (el de la página), letra verde y una línea verde que la separa de la pregunta. */
+.faq .resp{background:transparent;color:var(--verde);border-top:1.5px solid var(--verde)}
+/* Preguntas más gruesas (Gabarito 800) en verde; la respuesta en negro (Luz, 30/11/2026). */
+.faq summary{font-weight:800}
+.faq .resp{color:var(--negro)}
