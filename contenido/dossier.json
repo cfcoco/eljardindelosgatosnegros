@@ -394,7 +394,6 @@
       "id": "bfaq",
       "type": "faq",
       "eb": "PREGUNTAS FRECUENTES",
-      "phrase": "Te respondemos\ntodo",
       "items": [
         {
           "q": "¿Cómo es la dinámica? ¿Necesito saber de literatura para participar?",
@@ -430,7 +429,7 @@
         }
       ],
       "pagina": "sobre-el-club",
-      "_ayuda": "Preguntas frecuentes: cada item lleva q (pregunta) y a (respuesta). Son recuadros bordó con letra clara; al tocarlos se abren y el isologo del costado se agranda un poco. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es la línea y el botón de WhatsApp del final.",
+      "_ayuda": "Preguntas frecuentes: cada item lleva q (pregunta) y a (respuesta). Son recuadros claros con borde bordó; al tocarlos se abren y el isologo del costado se agranda un poco. Arriba, Chancho (el gato colgado del libro) cuelga sobre la primera pregunta. Las mismas preguntas le avisan a Google (FAQPage). \"otra\" es la línea y el botón de WhatsApp del final.",
       "otra": {
         "texto": "¿Te quedó otra duda? Escribinos y te contestamos.",
         "boton": "Escribinos por WhatsApp",
