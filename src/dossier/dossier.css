@@ -650,3 +650,9 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .contacto.crema .faq-link{color:var(--bordo);border-color:rgba(112,41,60,.5)}
 .contacto .faq-link:active,.contacto .faq-link.tocada{transform:translateX(6px)}
 .contacto .faq-link:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+/* Compu: la marquesina de Alianzas es un banner chico y centrado (no de borde a borde), con los costados difuminados sobre el mismo bordó (Luz, 30/11/2026). */
+@media(min-width:860px){
+  .wrap.bleed .full.first{background:#753039}
+  .wrap.bleed .full.first video{width:min(100%,860px);height:auto;aspect-ratio:1920/360;object-fit:fill;margin:0 auto -2px;-webkit-mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)}
+}
+

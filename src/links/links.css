@@ -28,10 +28,13 @@ main{width:100%;max-width:440px;margin:0 auto;padding:40px 16px 0;display:flex;f
 .bienvenida{font-weight:800;color:var(--bordo);font-size:clamp(18px,6.2vw,26px);line-height:1.15;letter-spacing:-.01em;text-align:center;margin-top:26px}
 
 /* Cabecera con video (gato + logotipo animados sobre bordó): va de borde a borde debajo del renglón "Club de lectura". */
-.cab.con-video{padding-bottom:0;background:var(--bordo)}
+.cab.con-video{padding-bottom:0;background:#753039}
+/* #753039 es el bordó con que el navegador pinta el video (el de la paleta, #70293C, se ve apenas distinto): así, cuando el video queda más chico que la pantalla, no se nota el borde. */
 .cab.con-video .eyebrow{color:var(--crema)}
-.cab .intro{width:calc(100% + 32px);margin:22px -16px 0;background:var(--bordo)}
+.cab .intro{width:calc(100% + 32px);margin:22px -16px 0;background:#753039}
 .cab .intro video{display:block;width:100%;height:auto;aspect-ratio:1/1}
+/* En pantallas anchas (notebook) o bajas el video cuadrado no puede ser más alto que la ventana: así las orejas del gato no se cortan arriba. Se achica según el alto disponible (queda centrado sobre el mismo bordó). Pedido de Luz, 30/11/2026. */
+.cab .intro video{width:min(100%,calc(100vh - 92px),560px);width:min(100%,calc(100svh - 92px),560px);margin:0 auto}
 
 /* ---------- bloques de color (próximo encuentro y links) ---------- */
 .bloques{width:100%;display:grid;gap:10px}
