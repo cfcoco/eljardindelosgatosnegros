@@ -16,8 +16,8 @@
         "phrase": "Conocé el club por dentro",
         "boton": "Conocer más sobre el club",
         "seo": {
-          "titulo": "Sobre el club · Club de lectura en Villa Allende · El Jardín de los Gatos Negros",
-          "descripcion": "Cómo es El Jardín de los Gatos Negros, club de lectura presencial en Villa Allende, Córdoba: manifiesto, encuentros en cafés de Sierras Chicas, mesas de 5 a 10 personas y tres miradas para elegir las lecturas de cada trimestre."
+          "titulo": "Sobre el club de lectura en Córdoba · El Jardín de los Gatos Negros",
+          "descripcion": "Cómo es El Jardín de los Gatos Negros, club de lectura presencial en Córdoba con sede en Villa Allende: manifiesto, encuentros en cafés de Sierras Chicas, mesas de 5 a 10 personas y tres miradas para elegir las lecturas de cada trimestre."
         }
       },
       {
@@ -28,8 +28,8 @@
         "phrase": "Mirá lo que te podés llevar",
         "boton": "Quiero ver",
         "seo": {
-          "titulo": "Detalles del jardín · El Jardín de los Gatos Negros",
-          "descripcion": "Señaladores, stickers, libretas, bolsas y sorteos con la estética del club de lectura de Villa Allende, para que la experiencia siga en tu casa."
+          "titulo": "Merch y detalles del club de lectura · El Jardín de los Gatos Negros",
+          "descripcion": "Señaladores, stickers, libretas, bolsas y sorteos con la estética de El Jardín de los Gatos Negros, club de lectura de Córdoba (Villa Allende), para que la experiencia siga en tu casa."
         },
         "galeria": true
       },
@@ -43,16 +43,16 @@
         "body": "¿Tenés una idea o una propuesta para hacer crecer el club? Tenemos un lugar para vos.",
         "boton": "Quiero colaborar",
         "seo": {
-          "titulo": "Alianzas y colaboraciones · El Jardín de los Gatos Negros",
-          "descripcion": "Escritores, editoriales, librerías y cafés de Villa Allende y Sierras Chicas: cómo colaborar con el club de lectura El Jardín de los Gatos Negros."
+          "titulo": "Alianzas y colaboraciones · Club de lectura en Córdoba",
+          "descripcion": "Escritores, editoriales, librerías y cafés de Córdoba, Villa Allende y Sierras Chicas: cómo colaborar con El Jardín de los Gatos Negros, club de lectura presencial."
         }
       },
       {
         "slug": "preguntas-frecuentes",
         "nombre": "Preguntas frecuentes",
         "seo": {
-          "titulo": "Preguntas frecuentes · Club de lectura en Villa Allende · El Jardín de los Gatos Negros",
-          "descripcion": "Respuestas a las dudas más comunes sobre el club de lectura de Villa Allende, Córdoba: qué incluye cada encuentro, si hace falta saber de literatura, cuánto cuesta, cómo reservar y cómo conseguir los libros."
+          "titulo": "Preguntas frecuentes · Club de lectura en Córdoba · Gatos Negros",
+          "descripcion": "Respuestas a las dudas más comunes sobre el club de lectura de Córdoba con sede en Villa Allende: qué incluye cada encuentro, si hace falta saber de literatura, cuánto cuesta, cómo reservar y cómo conseguir los libros."
         },
         "sinRecuadro": true,
         "_ayuda": "Esta página no lleva recuadro al final de Alianzas: se llega por el menú de tres puntitos."

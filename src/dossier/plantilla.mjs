@@ -228,7 +228,7 @@ const FONTS = '<div class="type rv">' +
 /* Portada del inicio: gato + logotipo que se escribe. */
 function portada(c, ctx) {
   return `<header class="cover" id="inicio">` +
-    (c.cover.eb ? `<div class="eyebrow">${esc(c.cover.eb)}</div>` : '') +
+    (c.cover.eb ? `<h1 class="eyebrow">${esc(c.cover.eb)}${c.cover.place ? `<span class="vh"> en ${esc(c.cover.place.replace(' · ', ', '))}</span>` : ''}</h1>` : '') +
     `<div class="mark"><span class="cat-box"><img class="cat" src="${ctx.url.catQuieto}" alt="Gato negro, isologo del club" width="${ctx.cat.width}" height="${ctx.cat.height}" fetchpriority="high"><img class="cat-anim" alt="" aria-hidden="true" width="${ctx.cat.width}" height="${ctx.cat.height}" hidden></span>` +
     `<svg class="name" role="img" aria-label="El jardín de los gatos negros" viewBox="${ctx.logo.viewBox}" fill="currentColor">${ctx.logo.interior}</svg></div>` +
     `<div class="down">${c.cover.place ? `<div class="pl">${esc(c.cover.place)}</div>` : ''}<span aria-hidden="true">↓</span></div></header>\n`;
@@ -238,7 +238,7 @@ function portada(c, ctx) {
 function cabecera(c, pagina, ctx) {
   return `<header class="top" id="inicio"><a class="home" href="/" aria-label="Volver al inicio">` +
     `<img class="cat" src="${ctx.url.catQuieto}" alt="Gato negro, isologo del club" width="${ctx.cat.width}" height="${ctx.cat.height}" fetchpriority="high"></a>` +
-    `<div class="eyebrow">${esc(c.cover.eb || '')}${c.cover.eb && pagina.nombre ? ' · ' : ''}${esc(pagina.nombre || '')}</div></header>\n`;
+    `<h1 class="eyebrow">${esc(c.cover.eb || '')}${c.cover.eb && pagina.nombre ? ' · ' : ''}${esc(pagina.nombre || '')}</h1></header>\n`;
 }
 
 /* ---------- "¿Te gustaría sumarte?": el formulario paso a paso de la bio ----------
@@ -400,7 +400,11 @@ export function renderDossier(c, sitio, ctx, pagina = null) {
     logo: abs(ctx.url.logoPng),
     description: seo.descripcion,
     sameAs: sitio.instagram ? [`https://www.instagram.com/${sitio.instagram}/`] : undefined,
-    areaServed: { '@type': 'Place', name: `${sitio.lugar.localidad}, ${sitio.lugar.provincia}`, address: { '@type': 'PostalAddress', addressLocality: sitio.lugar.localidad, addressRegion: sitio.lugar.provincia, addressCountry: sitio.lugar.pais } },
+    areaServed: [
+      { '@type': 'Place', name: `${sitio.lugar.localidad}, ${sitio.lugar.provincia}`, address: { '@type': 'PostalAddress', addressLocality: sitio.lugar.localidad, addressRegion: sitio.lugar.provincia, addressCountry: sitio.lugar.pais } },
+      { '@type': 'AdministrativeArea', name: 'Sierras Chicas, Córdoba' },
+      { '@type': 'AdministrativeArea', name: `${sitio.lugar.provincia}, Argentina` },
+    ],
     founder: sitio.autora ? { '@type': 'Person', name: sitio.autora.nombre } : undefined,
   };
   // Libros de los ciclos de esta página: lista de libros para los buscadores (Google puede encontrar la web por el título).

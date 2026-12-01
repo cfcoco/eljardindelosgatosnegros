@@ -98,6 +98,8 @@ Objetivo: Lighthouse móvil ≥ 90 en las cuatro categorías, LCP < 2,5 s. En lo
 
 Ya está: `lang="es-AR"`, title/description/canonical por página, Open Graph y Twitter con `og-dossier.jpg` / `og-links.jpg` (1200×630, se generan con `node tools/og.mjs`), favicons (ico, svg, 180, 192, 512) + `site.webmanifest`, JSON-LD `Organization` (dossier) y `WebPage` (links), `sitemap.xml`, `robots.txt`, 404 con la marca. Después de publicar: pasar el link por el depurador de Facebook (Sharing Debugger) y pedirle a Luz que lo mande por WhatsApp.
 
+**SEO por Córdoba (Luz, 1/12/2026):** los títulos arrancan con "Club de lectura en Córdoba" y las descripciones nombran Villa Allende y Sierras Chicas (`sitio.json` → `seo.dossier` y `contenido/dossier.json` → `recorrido.paginas[].seo`); cada página lleva un único `<h1>` (el rótulo "Club de lectura" de la portada, con "en Villa Allende, Córdoba" solo para buscadores, y "Club de lectura · Nombre" en las otras; se ven igual que antes); el JSON-LD `Organization` suma como zonas de servicio Sierras Chicas y Córdoba. Después de publicar: en Search Console, "Inspección de URLs" → "Solicitar indexación" de cada página.
+
 ## Publicación (GitHub → Hostinger)
 
 - `main` es la fuente. Cada push dispara `.github/workflows/deploy.yml`: build, control de rutas prohibidas y publicación de las ramas `deploy-dossier` y `deploy-links` con el contenido listo para servir.
