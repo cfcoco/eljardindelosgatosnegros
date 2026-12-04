@@ -71,7 +71,7 @@ export function webmanifest(sitio, iconos) {
  * - página 404 propia
  * - cabeceras de seguridad con una CSP acotada a lo que el sitio usa
  */
-export function htaccess(sitio, { host, hashesScript = [], conservarRuta = true }) {
+export function htaccess(sitio, { host, hashesScript = [], conservarRuta = true, ocultas = [] }) {
   // Con medición (Google Analytics) se abre la CSP solo para los dominios de Google; sin medición queda cerrada.
   const med = !!(sitio.medicion && sitio.medicion.id);
   const csp = [
@@ -109,6 +109,8 @@ RedirectMatch 404 /\\.(?!well-known/)
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} !^${host}$ [NC]
   RewriteRule ^ https://${host}${conservarRuta ? '%{REQUEST_URI}' : '/'} [L,R=301]
+${ocultas.map((s) => `  # Página oculta por ahora (se puede volver a activar): redirección temporal
+  RewriteRule ^${s}(/.*)?$ /sobre-el-club/ [L,R=302]`).join('\n')}
 </IfModule>
 
 # Página de error propia
@@ -152,13 +154,13 @@ ErrorDocument 404 /404.html
 const raiz = (u) => (u.startsWith('/') ? u : '/' + u);
 
 /** Escribe todos los extras del dossier en su carpeta de salida. `rutas` son las páginas del sitemap. */
-export async function extrasDossier(salida, sitio, { hashScriptInicial, ctx, rutas = ['/'] }) {
+export async function extrasDossier(salida, sitio, { hashScriptInicial, ctx, rutas = ['/'], ocultas = [] }) {
   const base = `https://${sitio.dominio}/`;
   await salida.fijo('404.html', Buffer.from(pagina404(sitio, { base, urlGabarito: raiz(ctx.url.gabarito), urlTrazo: raiz(ctx.url.trazo), urlIsologo: raiz(ctx.url.isologo), volverA: '/' })));
   await salida.fijo('robots.txt', Buffer.from(robots(base)));
   await salida.fijo('sitemap.xml', Buffer.from(sitemap(rutas.map((r) => new URL(r, base).href))));
   await salida.fijo('site.webmanifest', Buffer.from(webmanifest(sitio, iconosDe(salida))));
-  await salida.fijo('.htaccess', Buffer.from(htaccess(sitio, { host: sitio.dominio, hashesScript: [hashScriptInicial] })));
+  await salida.fijo('.htaccess', Buffer.from(htaccess(sitio, { host: sitio.dominio, hashesScript: [hashScriptInicial], ocultas })));
 }
 
 /** Idem para la página de links (subdominio). */

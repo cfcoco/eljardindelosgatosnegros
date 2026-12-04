@@ -1,0 +1,88 @@
+{
+  "_ayuda": "Copia de la página Detalles (merch) tal como estaba publicada, guardada el 4/12/2026 antes de ocultarla.",
+  "pagina": {
+    "slug": "detalles",
+    "nombre": "Detalles",
+    "theme": "bordo",
+    "eb": "Además, tenemos merch",
+    "phrase": "Mirá lo que te podés llevar",
+    "boton": "Quiero ver",
+    "seo": {
+      "titulo": "Merch y detalles del club de lectura · El Jardín de los Gatos Negros",
+      "descripcion": "Señaladores, stickers, libretas, bolsas y sorteos de El Jardín de los Gatos Negros, club de lectura en Villa Allende, Córdoba."
+    },
+    "galeria": true
+  },
+  "bloques": [
+    {
+      "id": "b13",
+      "type": "text",
+      "theme": "bordo",
+      "eb": "DETALLES DEL JARDÍN",
+      "phrase": "Lo que a los gatos negros les gusta",
+      "body": "Señaladores, stickers, libretas y sorteos diseñados con la estética de la marca para acompañar la lectura y para que la experiencia del club siga en tu casa.",
+      "pagina": "detalles"
+    },
+    {
+      "id": "b14",
+      "type": "duo",
+      "r": "tall",
+      "imgs": [
+        {
+          "video": "img/bolsas.mp4",
+          "poster": "img/bolsas-poster.jpg",
+          "alt": "Bolsas de papel del club en kraft, blanco y bordó"
+        },
+        {
+          "src": "img/sobre-sorteo-v2.jpg",
+          "alt": "Sobre del sorteo con stickers y sello del club"
+        }
+      ],
+      "pagina": "detalles"
+    },
+    {
+      "id": "b19",
+      "type": "duo",
+      "r": "tall",
+      "imgs": [
+        {
+          "src": "img/senaladores.jpg",
+          "alt": "Señaladores rosa y negro del club"
+        },
+        {
+          "src": "img/tote.jpg",
+          "alt": "Tote bordó con el logo, en el pasto junto a un gato negro"
+        }
+      ],
+      "pagina": "detalles"
+    },
+    {
+      "id": "b16",
+      "type": "full",
+      "imgs": [
+        {
+          "src": "img/remera-v2.jpg",
+          "alt": "Remera bordó del club colgada entre cactus"
+        }
+      ],
+      "pagina": "detalles",
+      "retrato": true
+    },
+    {
+      "id": "bmerch",
+      "type": "duo",
+      "r": "tall",
+      "imgs": [
+        {
+          "src": "img/libretas-barra.jpg",
+          "alt": "Tres libretas con el gato negro sobre una barra de madera, junto a un vaso de cerveza y una mano"
+        },
+        {
+          "src": "img/posavasos.jpg",
+          "alt": "Posavasos con gatos sobre una mesa al sol"
+        }
+      ],
+      "pagina": "detalles"
+    }
+  ]
+}

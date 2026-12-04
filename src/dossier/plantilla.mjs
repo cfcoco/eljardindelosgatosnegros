@@ -14,8 +14,10 @@ export const slug = (t) => limpio(t).toLowerCase().normalize('NFD').replace(/[̀
 const parrafos = (s) => String(s || '').split(/\n\s*\n/).map((x) => x.trim()).filter(Boolean);
 const pad = (n) => ('0' + n).slice(-2);
 
-/** Páginas del recorrido (además del inicio). */
-export const paginasDossier = (c) => (c.recorrido && c.recorrido.paginas) || [];
+/** Páginas del recorrido (además del inicio). Las que llevan `oculta: true` no se publican ni aparecen en el menú;
+    su contenido queda guardado en dossier.json y vuelven con solo borrar ese campo. */
+export const paginasDossier = (c) => ((c.recorrido && c.recorrido.paginas) || []).filter((p) => !p.oculta);
+export const paginasOcultas = (c) => ((c.recorrido && c.recorrido.paginas) || []).filter((p) => p.oculta);
 /** Ruta de una página: '/' para el inicio, '/slug/' para las demás. */
 export const rutaPagina = (slugPag) => (slugPag ? `/${slugPag}/` : '/');
 
@@ -23,9 +25,15 @@ export const rutaPagina = (slugPag) => (slugPag ? `/${slugPag}/` : '/');
 export function mediosDossier(c) {
   const lista = [];
   for (const p of (c.recorrido && c.recorrido.paginas) || []) if (p.sticker) lista.push(p.sticker);
+  const ocultas = new Set(paginasOcultas(c).map((p) => p.slug));
   for (const b of c.blocks) {
+    if (ocultas.has(b.pagina)) continue;
     if (b.imgs) lista.push(...b.imgs);
     if (b.side) lista.push(b.side);
+    if (b.sideAtras) lista.push(b.sideAtras);
+    if (b.fondo) lista.push(b.fondo);
+    if (b.portada) lista.push(b.portada);
+    if (b.fotos) for (const x of b.steps || []) if (x.foto) lista.push(x.foto);
     if (b.foto) lista.push(b.foto);
     if (b.type === 'faq' && b.otra && b.otra.foto) lista.push(b.otra.foto);
     if ((b.type === 'sumate' || b.type === 'text') && b.sticker) lista.push(b.sticker);
@@ -74,20 +82,43 @@ function textBlock(b, id, ctx) {
   if (b.eb) h += `<div class="eyebrow${th === 'crema' ? ' color-bordo' : ''}">${esc(b.eb)}</div>`;
   // `sticker`: dibujo chico parado sobre el borde de abajo de la frase en Trazo, a la derecha.
   const stkT = b.sticker ? `<span class="frase-stk" aria-hidden="true">${ctx.media(b.sticker, { sizes: '160px', lazy: true })}</span>` : '';
-  if (b.phrase) h += b.sticker ? `<div class="frase-st"><p class="trazo big-phrase">${esc(b.phrase)}</p>${stkT}</div>` : `<p class="trazo big-phrase">${esc(b.phrase)}</p>`;
-  if (b.h2) h += `<h2>${esc(b.h2)}</h2>`;
+  // `escribe`: la frase en Trazo se va escribiendo palabra por palabra, de izquierda a derecha.
+  let espera = 0.2;
+  const escrita = b.escribe ? esc(b.phrase || '').trim().split(/\s+/).map((w) => { const dura = Math.max(0.28, w.length * 0.095); const s = `<span class="pal" style="--d:${espera.toFixed(2)}s;--t:${dura.toFixed(2)}s">${w}</span>`; espera += dura * 0.92; return s; }).join(' ') : '';
+  if (b.phrase && b.escribe) h += `<p class="trazo big-phrase escribe">${escrita}</p>`;
+  else if (b.phrase) h += b.sticker ? `<div class="frase-st"><p class="trazo big-phrase">${esc(b.phrase)}</p>${stkT}</div>` : `<p class="trazo big-phrase">${esc(b.phrase)}</p>`;
+  // con `escribe`, el título aparece después de la frase, subiendo palabra por palabra; la foto, recién después.
+  let finTitulo = espera;
+  if (b.h2 && b.escribe) {
+    h += `<h2 class="suben">${esc(b.h2).split(' ').map((w, i) => `<span class="sube" style="--d:${(espera + 0.15 + i * 0.13).toFixed(2)}s">${w}</span>`).join(' ')}</h2>`;
+    finTitulo = espera + 0.15 + b.h2.split(' ').length * 0.13 + 0.5;
+  } else if (b.h2) h += `<h2>${esc(b.h2)}</h2>`;
+  // `portada`: foto grande debajo del título (en compu, a la izquierda y tan alta como el texto con su recuadro).
+  if (b.portada) h += `<figure class="pase-foto rv">${ctx.media(b.portada, { sizes: '(min-width:1040px) 600px, (min-width:760px) 860px, 100vw', lazy: true })}</figure>`;
   if (b.lead) h += `<p class="lead">${esc(b.lead)}</p>`;
   h += parrafos(b.body).map((p) => `<p>${esc(p)}</p>`).join('');
   const steps = b.steps || [];
-  if (steps.length) {
+  /* `pase`: los puntos de a uno en un mismo recuadro que va pasando (solo, tocando o deslizando). */
+  if (steps.length && b.pase) {
+    h += `<div class="pase"><div class="pase-escena"><ul class="pase-lista">` +
+      steps.map((x, k) => `<li${k ? '' : ' class="on"'}><b>${esc(x.t || '')}</b><p>${esc(x.d || '')}</p></li>`).join('') +
+      `</ul></div><div class="pase-rayas">${steps.map((x, k) => `<button type="button"${k ? '' : ' class="on"'} aria-label="${esc(x.t || String(k + 1))}"><i></i></button>`).join('')}</div></div>`;
+  } else if (steps.length) {
     const mk = b.mk || 'num';
-    h += `<ul class="steps${mk !== 'num' ? ' mk' : ''}">`;
+    // `fotos: 'bento'`: cada punto con `foto` se vuelve una tarjeta con su foto (y `tag` opcional); el primero va grande.
+    h += `<ul class="steps${mk !== 'num' ? ' mk' : ''}${b.fotos ? ' f-' + esc(b.fotos) : ''}">`;
     steps.forEach((x, k) => {
       const n = mk === 'gato' ? `<span class="n mk-gato"><img src="${ctx.url.isologo}" alt="" width="20" height="13"></span>`
         : mk === 'punto' ? '<span class="n mk-punto"></span>'
         : mk === 'cuadro' ? '<span class="n mk-cuadro"></span>'
         : `<span class="n">${pad(k + 1)}</span>`;
-      h += `<li>${n}<div>${x.t ? `<b>${esc(x.t)}</b>` : ''}${x.d ? `<span>${esc(x.d)}</span>` : ''}</div></li>`;
+      const foto = b.fotos && x.foto
+        ? `<figure class="paso-foto"${x.foto.pos ? ` style="--pos:${esc(x.foto.pos)}"` : ''}><span class="paso-marco">${ctx.media(x.foto, { sizes: '(min-width:860px) 50vw, 100vw', lazy: true })}</span>${x.tag ? `<span class="paso-tag">${esc(x.tag)}</span>` : ''}</figure>`
+        : '';
+      // Tarjeta que gira: la foto de un lado y el texto del otro; el título queda siempre a la vista debajo.
+      h += foto
+        ? `<li class="confoto"><div class="giro"><div class="gira">${foto}<div class="dorso">${x.d ? `<p>${esc(x.d)}</p>` : ''}</div></div></div><div>${x.t ? `<b>${esc(x.t)}</b>` : ''}</div></li>`
+        : `<li>${n}<div>${x.t ? `<b>${esc(x.t)}</b>` : ''}${x.d ? `<span>${esc(x.d)}</span>` : ''}</div></li>`;
     });
     h += '</ul>';
   }
@@ -98,10 +129,19 @@ function textBlock(b, id, ctx) {
     h += `<div class="acciones">${b.botones.map((x) => `<a class="btn${x.estilo === 'linea' ? ' linea' : ''}" href="${esc(x.href || '#')}">${esc(x.t || '')} ${icono('fl', 'fl')}</a>`).join('')}</div>`;
   }
   // `sideEntera`: la foto del costado se ve completa y más chica (sin recorte), sobre el fondo del bloque.
-  const side = b.side ? `<figure class="side rv${b.sideEntera ? ' entera' : ''}">${ctx.media(b.side, { sizes: b.sideEntera ? '(min-width:860px) 420px, 100vw' : SIZES.side, lazy: true })}</figure>` : '';
+  const fotoLado = b.side ? ctx.media(b.side, { sizes: b.sideEntera ? '(min-width:860px) 420px, 100vw' : SIZES.side, lazy: true }) : '';
+  // `sideAtras`: segunda foto escondida detrás de la del costado; aparece al tocar (la foto gira).
+  const side = !b.side ? ''
+    : b.sideAtras ? `<figure class="side rv volteo"><div class="vgira"><div class="vcara">${fotoLado}</div><div class="vcara vatras">${ctx.media(b.sideAtras, { sizes: SIZES.side, lazy: true })}</div></div></figure>`
+    // `descubre`: la foto aparece desde el blanco la primera vez que se ve, y ya queda.
+    : `<figure class="side ${b.descubre ? 'descubre' : 'rv'}${b.sideEntera ? ' entera' : ''}"${b.descubre ? ` data-espera="${finTitulo.toFixed(2)}"` : ''}>${fotoLado}</figure>`;
   // `compacto`: frase en una línea arriba y, debajo, el saludo a la izquierda y la foto a la derecha (también en celu).
-  const cls = (side ? ' has-side' : '') + (side && b.compacto ? ' compacto' : '');
+  const cls = (side ? ' has-side' : '') + (side && b.compacto ? ' compacto' : '') + (b.pase ? ' con-pase' : '');
   const idAttr = id ? ` id="${id}"` : '';
+  // `encoge`: la foto del costado arranca difuminada detrás de la bienvenida, a toda la pantalla, y al bajar se achica y queda nítida en un cuadro.
+  if (b.encoge && b.side) return `<section class="encoge"${idAttr}><div class="enc-escena"><figure class="enc-foto">${ctx.media(b.side, { sizes: '100vw', lazy: false })}</figure><div class="enc-velo"></div><div class="text">${h}</div></div></section>`;
+  // `centro`: frases al medio, centradas, con un dibujo arriba.
+  if (b.centro) return `<section class="text inter"${idAttr}>${b.sticker ? `<figure class="inter-stk rv" aria-hidden="true">${ctx.media(b.sticker, { sizes: '140px', lazy: true })}</figure>` : ''}${h}</section>`;
   if (th === 'negro') return `<section class="offer${cls}"${idAttr}><div class="text">${h}</div>${side}</section>`;
   // frambuesa: mismo bloque que el bordó pero en #953651, para que contraste con el pie bordó.
   if (th === 'bordo' || th === 'frambuesa') return `<section class="tbordo${th === 'frambuesa' ? ' fram' : ''}${cls}"${idAttr}><div class="text">${h}</div>${side}</section>`;
@@ -125,10 +165,36 @@ function manifBlock(b, id, c, ctx) {
     : (b.firma ? `<div class="firma">${esc(b.firma)}</div>` : '');
   // `foto`: retrato cuadrado de quien firma, al costado del texto (si no hay foto, el bloque queda como antes).
   const conFoto = !!(b.foto && ctx);
-  const cuerpo = `${b.eb ? `<div class="eyebrow">${esc(b.eb)}</div>` : ''}` +
-    `<blockquote${b.cita ? ' class="trazo"' : ''}>${texto}${b.qa ? ` <em>${esc(b.qa)}</em>` : ''}</blockquote>${firma}`;
+  // `cita2`: segunda frase en Trazo; las dos se escriben una después de la otra.
+  let espera = 0.2;
+  const escribir = (t) => t.split(' ').map((w) => { const dura = Math.max(0.22, w.length * 0.07); const s = `<span class="pal" style="--d:${espera.toFixed(2)}s;--t:${dura.toFixed(2)}s">${w}</span>`; espera += dura * 0.9; return s; }).join(' ');
+  let citas;
+  if (b.cita2) {
+    const una = escribir(texto);
+    espera += 0.7;
+    citas = `<div class="escribe citas"><blockquote class="trazo">${una}</blockquote><p class="trazo cita2">${escribir(esc(b.cita2))}</p></div>`;
+  } else citas = `<blockquote${b.cita ? ' class="trazo"' : ''}>${texto}${b.qa ? ` <em>${esc(b.qa)}</em>` : ''}</blockquote>`;
+  const cuerpo = `${b.eb ? `<div class="eyebrow">${esc(b.eb)}</div>` : ''}${citas}${firma}`;
+  // con `cita2` el orden es: la primera frase, la foto y, debajo, la segunda frase con la firma.
+  if ((b.cita2 || b.grande) && b.foto && ctx) {
+    espera = 0.2;
+    const q1 = escribir(texto); const finQ1 = espera;
+    espera = 0.35;
+    const q2 = b.cita2 ? `<p class="trazo cita2 escribe">${escribir(esc(b.cita2))}</p>` : '';
+    return `<section class="${cls} con-foto doble${b.cita2 ? '' : ' sola'}"${idAttr}><div class="text"><div class="q1"><div class="escribe"><blockquote class="trazo">${q1}</blockquote></div></div>` +
+      `<figure class="foto-autora descubre" data-espera="${(finQ1 * 0.85).toFixed(2)}">${ctx.media(b.foto, { sizes: '(min-width:860px) 440px, 90vw', lazy: true })}</figure>` +
+      `<div class="q2">${q2}${firma}</div></div></section>`;
+  }
   const foto = conFoto ? `<figure class="foto-autora rv">${ctx.media(b.foto, { sizes: '(min-width:760px) 300px, 40vw', lazy: true })}</figure>` : '';
   return `<section class="${cls}${conFoto ? ' con-foto' : ''}"${idAttr}><div class="text">${conFoto ? `<div class="cuerpo">${cuerpo}</div>` : cuerpo}${foto}</div></section>`;
+}
+
+/* ---------- Frase grande que deja su lugar a una foto (tipo `frasefoto`) ---------- */
+function frasefotoBlock(b, id, ctx) {
+  let n = 0;
+  const pares = (b.lineas || []).map((par) => `<span class="ff-par">${par.map((t) => `<span class="ff-lin" style="--i:${n++}">${esc(t)}</span>`).join(' ')}</span>`).join(' ');
+  return `<section class="ff" id="${id || 'el-jardin'}"><div class="ff-escena"><p class="ff-frase">${pares}</p>` +
+    (b.foto ? `<figure class="ff-foto">${ctx.media(b.foto, { sizes: '(min-width:860px) 100vw, 134vw', lazy: true })}</figure>` : '') + '</div></section>';
 }
 
 /* ---------- Ciclos de lectura (tipo `ciclos`) ----------
@@ -236,9 +302,12 @@ function portada(c, ctx) {
 
 /* Cabecera chica de las páginas del recorrido: el gato (vuelve al inicio) y el nombre de la página. */
 function cabecera(c, pagina, ctx) {
+  const titulo = `${esc(c.cover.eb || '')}${c.cover.eb && pagina.nombre ? ' · ' : ''}${esc(pagina.nombre || '')}`;
+  /* en la cinta va solo el club y la zona; el nombre de la página queda en el h1 para buscadores */
+  const tramo = `<span>${esc([c.cover.eb, c.cover.place].filter(Boolean).join(' · '))} ·&#32;</span>`.repeat(4);
   return `<header class="top" id="inicio"><a class="home" href="/" aria-label="Volver al inicio">` +
-    `<img class="cat" src="${ctx.url.catQuieto}" alt="Gato negro, isologo del club" width="${ctx.cat.width}" height="${ctx.cat.height}" fetchpriority="high"></a>` +
-    `<h1 class="eyebrow">${esc(c.cover.eb || '')}${c.cover.eb && pagina.nombre ? ' · ' : ''}${esc(pagina.nombre || '')}</h1></header>\n`;
+    `<img class="cat" src="${ctx.url.catAnim}" alt="Gato negro, isologo del club" width="${ctx.cat.width}" height="${ctx.cat.height}"></a>` +
+    `<h1 class="vh">${titulo}</h1><div class="cinta eyebrow" aria-hidden="true"><div class="pista"><div>${tramo}</div><div>${tramo}</div></div></div></header>\n`;
 }
 
 /* ---------- "¿Te gustaría sumarte?": el formulario paso a paso de la bio ----------
@@ -253,7 +322,10 @@ function sumateBlock(b, sitio, ctx) {
     foto: f.foto ? ctx.media(f.foto, { lazy: true }) : '',
   }).replace(/</g, '\\u003c');
   const waUrl = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(b.waMensaje || 'Hola Luz, quiero enterarme primero del próximo encuentro del club.')}`;
-  return `<section class="sumate rv${b.theme === 'negro' ? ' negro' : b.theme === 'frambuesa' ? ' frambuesa' : ''}${b.completo ? ' completo' : ''}${b.foto ? ' con-foto' : ''}" id="sumate"><div class="encuentro" aria-label="${esc(b.eb || 'Sumate al club')}"><div class="caja" id="anotate">` +
+  return `<section class="sumate rv${b.theme === 'negro' ? ' negro' : b.theme === 'frambuesa' ? ' frambuesa' : ''}${b.completo ? ' completo' : ''}${b.foto ? ' con-foto' : ''}${b.fondo ? ' con-fondo' : ''}" id="sumate">` +
+    // `fondo`: foto detrás del formulario, oscurecida pareja para que se lea.
+    (b.fondo ? `<figure class="sum-fondo" aria-hidden="true">${ctx.media({ ...b.fondo, alt: '' }, { sizes: '100vw', lazy: true })}</figure>` : '') +
+    `<div class="encuentro" aria-label="${esc(b.eb || 'Sumate al club')}"><div class="caja" id="anotate">` +
     (b.eb ? `<div class="eyebrow">${esc(b.eb)}</div>` : '') +
     (b.h2 ? `<h2>${esc(b.h2)}</h2>` : '') +
     (b.sticker ? `<figure class="sum-stk" aria-hidden="true">${ctx.media(b.sticker, { sizes: '200px', lazy: true })}</figure>` : '') +
@@ -268,13 +340,15 @@ function sumateBlock(b, sitio, ctx) {
 
 /* Bloque de contacto (tipo `contacto`, en Alianzas, en negro, entre la marquesina y la foto de la web):
    la pregunta para aliados y un formulario simple de mensaje (nombre, mail o teléfono, mensaje). */
-function contactoBlock(c, ctx) {
+function contactoBlock(c, ctx, b = {}) {
   const z = c.close, m = z.mensaje || {};
   const cfg = JSON.stringify({
     endpoint: '/api/mensaje.php',
     textos: { enviando: m.enviando || '', ok: m.ok || '', error: m.error || '', limite: m.limite || '', errores: m.errores || {} },
   }).replace(/</g, '\\u003c');
-  return `<section class="contacto${z.tema === 'crema' || z.tema === 'verde' ? ' ' + z.tema : ''}" id="contacto">` +
+  return `<section class="contacto${z.tema === 'crema' || z.tema === 'verde' ? ' ' + z.tema : ''}${b.fondo ? ' con-fondo' : ''}" id="contacto">` +
+    /* `fondo`: la foto se ve tal cual y el formulario aparece encima, en el medio. */
+    (b.fondo ? `<figure class="con-foto-atras">${ctx.media(b.fondo, { sizes: '(min-width:760px) 760px, 170vw', lazy: true })}</figure><button class="con-abrir" type="button">${esc(b.boton || 'Escribinos')}</button><div class="con-caja"><button class="con-cerrar" type="button" aria-label="Ver la foto" title="Ver la foto">×</button>` : '') +
     (z.q ? `<p class="cta">${esc(z.q)}</p>` : '') + (z.qs ? `<p class="cta-sub">${esc(z.qs)}</p>` : '') +
     `<form class="mensaje" id="mensaje" novalidate>` +
     `<input name="nombre" autocomplete="name" maxlength="80" placeholder="${esc(m.nombre || 'Tu nombre')}" aria-label="${esc(m.nombre || 'Tu nombre')}">` +
@@ -287,6 +361,7 @@ function contactoBlock(c, ctx) {
     `</form>` +
     // Botón chico para ir a Preguntas frecuentes (Luz, 30/11/2026): `close.faqBoton` cambia el texto.
     `<a class="faq-link" href="${rutaPagina('preguntas-frecuentes')}">${esc(z.faqBoton || 'Preguntas frecuentes')} ${icono('fl', 'fl')}</a>` +
+    (b.fondo ? '</div>' : '') +
     `<script type="application/json" id="mensaje-cfg">${cfg}</script></section>\n`;
 }
 
@@ -320,7 +395,9 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
   const menu = seccionesMenu(c);
   const idDe = anclas(c);
   const actual = pagina ? pagina.slug : null;
-  let h = pagina ? cabecera(c, pagina, ctx) : portada(c, ctx);
+  // `cover.telon`: la portada (gato y logotipo) queda fija y, al bajar varias veces, la primera foto sube encima, queda un momento y recién después sigue la página.
+  const telon = !pagina && !!(c.cover && c.cover.telon);
+  let h = pagina ? cabecera(c, pagina, ctx) : (telon ? '<div class="telon">' : '') + portada(c, ctx);
 
   let k = 0; // posición dentro de la página (para la primera foto y la carga perezosa)
   // Fotos seguidas (full y duo sin bordes) se agrupan en una galería: en compu quedan en bloques de 3, de borde a borde (Luz, 30/11/2026).
@@ -336,10 +413,11 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
     if (b.type === 'text') h += textBlock(b, id, ctx);
     else if (b.type === 'manif') h += manifBlock(b, id, c, ctx);
     else if (b.type === 'ciclos') h += ciclosBlock(b, id, ctx);
+    else if (b.type === 'frasefoto') h += frasefotoBlock(b, id, ctx);
     else if (b.type === 'faq') h += faqBlock(b, id, sitio, ctx);
     else if (b.type === 'seguir') h += seguirBlock(c, null, ctx);
     else if (b.type === 'sumate') h += sumateBlock(b, sitio, ctx);
-    else if (b.type === 'contacto') h += contactoBlock(c, ctx);
+    else if (b.type === 'contacto') h += contactoBlock(c, ctx, b);
     else if (b.type === 'palette') h += `<div class="wrap">${PALETTE}</div>`;
     else if (b.type === 'fonts') h += `<div class="wrap">${FONTS}</div>`;
     else if (b.type === 'full') {
@@ -357,6 +435,7 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
     }
     if (esFoto) { gh += h.slice(h0); h = h.slice(0, h0); galN += b.type === 'duo' ? 2 : 1; }
     h += '\n';
+    if (telon && k === 0) h += '</div>';
     k++;
   });
   if (gh) h += cierraGaleria();

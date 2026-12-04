@@ -719,3 +719,361 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 /* Título principal (h1) de cada página para buscadores: se ve igual que el rótulo de antes. */
 h1.eyebrow{margin:0;line-height:inherit;font-family:inherit}
 .vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+/* ---------- Tarjetas que giran (bloque text con `fotos: "bento"`): foto limpia de un lado, texto del otro, sin sombras.
+   Sin JavaScript se ven la foto y el texto uno debajo del otro. Pedido de Luz, 4/12/2026. ---------- */
+.text .steps.f-bento{display:grid;grid-template-columns:minmax(0,1fr);gap:28px 18px;margin-top:30px}
+.text .steps.f-bento li,.text .steps.f-bento li:last-child,.text .steps.f-bento li:nth-child(odd):nth-last-child(2){display:flex;flex-direction:column;position:relative;padding:0;border:0}
+.f-bento .paso-foto{position:relative;margin:0;padding:5px;border:1.5px solid rgba(112,41,60,.24);border-radius:0 0 28px 0;background:var(--crema);aspect-ratio:4/5}
+.f-bento .paso-marco{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:0 0 22px 0}
+.f-bento .paso-marco img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.f-bento .paso-tag{position:absolute;z-index:2;top:16px;right:16px;padding:7px 13px;border-radius:999px;background:var(--crema);color:var(--bordo);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2}
+.f-bento .dorso{display:flex;align-items:center;padding:28px 26px;background:var(--bordo);color:var(--crema);border-radius:0 0 28px 0}
+.text .f-bento .dorso p{margin:0;font-size:18px;line-height:1.55;color:var(--crema);text-align:justify;text-align-last:left;hyphens:none}
+.text .steps.f-bento li.confoto>div:last-child{margin-top:14px}
+.text .steps.f-bento li>div>b{font-weight:800;font-size:20px;line-height:1.25;text-align:left;text-align-last:left}
+.js .f-bento .giro{position:relative;perspective:1500px;aspect-ratio:4/5;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.js .f-bento .gira{position:absolute;inset:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.7,0,.2,1)}
+.js .f-bento .paso-foto,.js .f-bento .dorso{position:absolute;inset:0;aspect-ratio:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.js .f-bento .dorso{transform:rotateY(180deg)}
+.js .f-bento li.dado .gira{transform:rotateY(180deg)}
+.f-bento .giro:focus-visible{outline:3px solid var(--frambuesa);outline-offset:4px}
+/* botoncito para que se entienda que gira */
+.js .f-bento .paso-foto::after,.js .f-bento .dorso::after{content:"\21BB";position:absolute;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--crema);color:var(--bordo);font-size:24px;line-height:1}
+.js .f-bento .dorso::after{background:transparent;color:var(--crema);border:1px solid rgba(241,240,235,.5);width:40px;height:40px}
+/* al aparecer: la foto se descubre de abajo hacia arriba y la tarjeta hace un amague de giro */
+.js .f-bento li.rv2 .paso-marco{clip-path:inset(100% 0 0 0);transition:clip-path 1.2s cubic-bezier(.16,1,.3,1) .2s}
+.js .f-bento li.rv2.in .paso-marco{clip-path:inset(0 0 0 0)}
+.js .f-bento li.rv2.in:not(.dado) .gira{animation:amague 1.5s cubic-bezier(.45,0,.2,1) 1.3s 1}
+@keyframes amague{35%{transform:rotateY(-28deg)}70%{transform:rotateY(7deg)}}
+@media(hover:hover){.js .f-bento .giro:hover .gira{transform:rotateY(180deg)}}
+/* Las que no tienen foto: franja bordó al final */
+.text .steps.f-bento li:not(.confoto){order:5;display:block!important;padding:24px 26px 26px!important;border:0!important;border-radius:0 0 28px 0;background:var(--bordo)}
+.text .steps.f-bento li:not(.confoto) .n{display:none}
+.text .steps.f-bento li:not(.confoto)>div>b,.text .steps.f-bento li:not(.confoto)>div>span{color:var(--crema)}
+@media(prefers-reduced-motion:reduce){.js .f-bento .gira{transition:none}.js .f-bento li.rv2.in:not(.dado) .gira{animation:none}.js .f-bento li.rv2 .paso-marco{clip-path:none;transition:none}}
+@media(min-width:860px){
+  .text:has(.f-bento){max-width:1148px}
+  .text .steps.f-bento{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)}
+  .text .steps.f-bento li:not(.confoto){grid-column:1/-1}
+  .f-bento .giro,.js .f-bento .giro{aspect-ratio:auto;height:540px}
+  .text .steps.f-bento li:first-child .dorso{padding:48px}
+  .text .steps.f-bento li:first-child .dorso p{font-size:24px}
+  .text .f-bento .dorso p{font-size:17px}
+}
+/* En compu las tarjetas ocupan toda la pantalla, grandes (pedido de Luz, 4/12/2026). */
+@media(min-width:860px){
+  .text:has(.f-bento){max-width:none;padding-left:clamp(20px,2.4vw,44px);padding-right:clamp(20px,2.4vw,44px)}
+  .text .steps.f-bento{gap:28px 16px;margin-top:40px}
+  .f-bento .giro,.js .f-bento .giro{height:clamp(520px,84vh,860px)}
+  .text .steps.f-bento li.confoto>div:last-child{margin-top:16px}
+  .text .steps.f-bento li>div>b{font-size:clamp(20px,1.6vw,28px)}
+  .text .f-bento .dorso p{font-size:clamp(17px,1.35vw,23px)}
+  .text .steps.f-bento li:first-child .dorso{padding:clamp(40px,5vw,96px)}
+  .text .steps.f-bento li:first-child .dorso p{font-size:clamp(24px,2.3vw,40px);line-height:1.45}
+  .text .steps.f-bento li:not(.confoto){padding:34px clamp(28px,3vw,52px) 36px!important}
+  .text .steps.f-bento li:not(.confoto)>div>span{font-size:clamp(17px,1.3vw,21px)}
+}
+/* Cuatro tarjetas iguales y cuadradas (pedido de Luz, 4/12/2026): en compu 2 × 2 a toda la pantalla, en celu una debajo de otra. Cada foto está recortada cuadrada, así se ve completa. */
+.f-bento .paso-foto{aspect-ratio:1/1}
+.js .f-bento .giro{aspect-ratio:1/1}
+.js .f-bento .paso-foto{aspect-ratio:auto}
+.f-bento .dorso{padding:26px 24px}
+.text .f-bento .dorso p{font-size:clamp(16px,4.5vw,19px);line-height:1.5}
+@media(min-width:860px){
+  .text .steps.f-bento{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px 18px;max-width:1600px;margin-left:auto;margin-right:auto}
+  .f-bento .giro,.js .f-bento .giro{height:auto;aspect-ratio:1/1}
+  .text .steps.f-bento li:first-child .dorso,.f-bento .dorso{padding:clamp(34px,4.5vw,84px)}
+  .text .steps.f-bento li:first-child .dorso p,.text .f-bento .dorso p{font-size:clamp(20px,2.1vw,34px);line-height:1.5}
+  .text .steps.f-bento li>div>b{font-size:clamp(21px,1.7vw,30px)}
+}
+/* ---------- Inicio: la portada queda fija y, apenas se baja, la foto sube de una vez como una transición (Luz, 4/12/2026) ---------- */
+.telon>.wrap{max-width:none}
+.telon>.wrap .full{margin:0;overflow:hidden}
+.telon>.wrap .full img{display:block;width:100%;height:100svh;object-fit:cover;object-position:var(--pos,50% 50%);aspect-ratio:auto!important}
+.js .telon{position:relative;min-height:160svh}
+.js .telon>.cover{position:sticky;top:0;z-index:1;height:100svh;background:var(--crema)}
+.js .telon>.wrap{position:sticky;top:0;z-index:2;height:100svh;margin-top:-100svh;overflow:hidden;pointer-events:none}
+.js .telon>.wrap .full.rv{opacity:1;transform:translateY(101%);transition:transform 1.15s cubic-bezier(.77,0,.18,1)}
+.js .telon>.wrap .full img{transform:scale(1.18);transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+.js .telon.sube>.wrap .full.rv{transform:none}
+.js .telon.sube>.wrap .full img{transform:none}
+@media(prefers-reduced-motion:reduce){.js .telon{min-height:0}.js .telon>.cover{position:relative}.js .telon>.wrap{position:relative;margin-top:0;height:auto}.js .telon>.wrap .full.rv,.js .telon>.wrap .full img{transform:none;transition:none}}
+/* ---------- La foto de la gata gira y muestra la tote con el gato en el pasto (Luz, 4/12/2026) ---------- */
+.has-side .side.volteo{perspective:1600px;overflow:visible;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.volteo .vgira{position:relative;height:100%;transform-style:preserve-3d;transition:transform 1.1s cubic-bezier(.65,0,.2,1)}
+.volteo .vcara{position:relative;height:100%;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.volteo .vcara.vatras{position:absolute;inset:0;transform:rotateY(180deg)}
+.js .volteo .vcara::after{content:"↻";position:absolute;right:16px;bottom:16px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--crema);color:var(--bordo);font-size:24px;line-height:1}
+.volteo.dado .vgira{transform:rotateY(180deg)}
+@media(hover:hover){.volteo:hover .vgira{transform:rotateY(180deg)}}
+.volteo.in:not(.dado) .vgira{animation:amague 1.5s cubic-bezier(.45,0,.2,1) 1s 1}
+.volteo:focus-visible{outline:3px solid var(--rosa);outline-offset:-3px}
+@media(prefers-reduced-motion:reduce){.volteo .vgira{transition:none;animation:none!important}}
+/* ---------- "¿Te gustaría sumarte?" con la remera de fondo (Luz, 4/12/2026) ---------- */
+.sumate.con-fondo{position:relative;max-width:none;overflow:hidden;background:var(--negro)}
+.sum-fondo{position:absolute;inset:0;margin:0}
+.sum-fondo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%}
+.sumate.con-fondo .encuentro{position:relative;background:rgba(1,1,1,.58);box-shadow:none;padding:96px 26px 84px}
+@media(min-width:860px){
+  .sum-fondo{left:44%}
+  .sumate.con-fondo .encuentro{background:transparent;min-height:660px;display:flex;flex-direction:column;justify-content:center;padding:84px clamp(28px,5vw,90px)}
+  .sumate.con-fondo .caja{width:calc(44vw - clamp(56px,10vw,180px));max-width:540px;margin:0}
+}
+/* ---------- Más aire entre secciones, y textos que se desvanecen y vuelven al pasar (pedido de Luz, 4/12/2026) ---------- */
+.aire{filter:opacity(calc(.08 + .92 * var(--vis,1)));translate:0 calc((1 - var(--vis,1)) * var(--lado,1) * 26px)}
+.text{padding-top:88px;padding-bottom:88px}
+.cic{padding-top:88px;padding-bottom:80px}
+@media(min-width:860px){
+  .aire{translate:0 calc((1 - var(--vis,1)) * var(--lado,1) * 60px)}
+  .text{padding-top:150px;padding-bottom:150px}
+  .has-side .text{padding-top:120px;padding-bottom:120px}
+  .text .big-phrase{margin-bottom:40px}
+  .text .lead{margin-bottom:34px}
+  .cic{padding-top:150px;padding-bottom:130px}
+  .manif.con-foto.chico .text{padding-top:130px;padding-bottom:130px}
+  .contacto{padding-top:150px;padding-bottom:140px}
+  .text .steps.f-bento{margin-top:80px}
+}
+.sumate.con-fondo .encuentro{background:rgba(1,1,1,.42);padding:330px 26px 70px}
+.sum-fondo img{object-position:50% 22%}
+@media(min-width:860px){.sumate.con-fondo .encuentro{background:transparent;padding:110px clamp(28px,5vw,90px);min-height:760px}}
+@media(prefers-reduced-motion:reduce){.aire{filter:none;translate:none}}
+/* ---------- La frase en Trazo se escribe y la foto aparece desde el blanco ---------- */
+.js .escribe .pal{display:inline-block;clip-path:inset(-35% 100% -35% -6%);transition:clip-path var(--t) cubic-bezier(.45,.05,.4,1) var(--d)}
+.js .escribe.va .pal{clip-path:inset(-35% -8% -35% -6%)}
+.js .escribe:not(.va) .pal{transition:none}
+.js .side.descubre img{clip-path:inset(100% 0 0 0);transform:scale(1.08);transition:clip-path 1.6s cubic-bezier(.65,0,.15,1) .25s,transform 2.4s cubic-bezier(.16,1,.3,1) .25s}
+.js .side.descubre.va img{clip-path:inset(0 0 0 0);transform:none}
+@media(prefers-reduced-motion:reduce){.js .escribe .pal,.js .side.descubre img{clip-path:none;transform:none;transition:none}}
+.has-side+.tbordo{margin-top:0}
+/* ---------- Bienvenida en cadena ---------- */
+.js .suben .sube{display:inline-block;opacity:0;transform:translateY(30px);transition:opacity .8s ease var(--d),transform 1s cubic-bezier(.16,1,.3,1) var(--d)}
+.js section.va .suben .sube{opacity:1;transform:none}
+.js section:not(.va) .suben .sube{transition-delay:0s}
+.js .side.descubre img{clip-path:none;opacity:0;filter:blur(18px);transform:scale(1.06);transition:opacity 1.6s ease,filter 2s ease,transform 2.4s cubic-bezier(.16,1,.3,1)}
+.js .side.descubre.va img{opacity:1;filter:blur(0);transform:none}
+@media(prefers-reduced-motion:reduce){.js .suben .sube,.js .side.descubre img{opacity:1;transform:none;filter:none;transition:none}}
+@media(min-width:860px){.has-side .side.entera.descubre{padding:56px 32px}.has-side .side.entera.descubre img{width:min(44vw,580px)}}
+/* ---------- La foto de la gata y la de Luz, del mismo tamaño (Luz, 4/12/2026) ---------- */
+.has-side .side.volteo{width:min(78vw,340px);aspect-ratio:1/1;margin:6px auto 56px;background:transparent}
+.has-side .side.volteo img{width:100%;height:100%;min-height:0;aspect-ratio:1/1;object-fit:cover}
+.has-side .side.volteo .vcara:first-child img{object-position:50% 35%}
+.has-side .side.volteo .vatras img{object-position:50% 58%}
+.manif.con-foto.chico.cita .text{grid-template-columns:minmax(0,1fr);gap:34px;justify-items:center;padding-top:56px;padding-bottom:72px}
+.manif.con-foto.cita .foto-autora{order:2;width:min(78vw,340px)}
+.manif.con-foto.cita .cuerpo{justify-self:stretch;text-align:center}
+.manif.con-foto.cita blockquote{font-size:clamp(26px,7.4vw,40px)}
+@media(min-width:860px){
+  .has-side:has(.volteo){grid-template-columns:minmax(0,1fr) 400px;column-gap:80px;align-items:center;padding:120px max(40px,calc((100% - 1040px)/2))}
+  .has-side:has(.volteo) .text{max-width:none;margin:0;padding:0}
+  .has-side .side.volteo{width:400px;margin:0}
+  .manif.con-foto.chico.cita .text{max-width:none;grid-template-columns:400px minmax(0,1fr);column-gap:80px;justify-items:stretch;align-items:center;padding:30px max(40px,calc((100% - 1040px)/2)) 120px}
+  .manif.con-foto.cita .foto-autora{order:-1;width:400px}
+  .manif.con-foto.cita .cuerpo{text-align:left}
+}
+@media(max-width:859px){.has-side:has(.volteo){display:flow-root}}
+/* ---------- Bienvenida: el afiche a toda la pantalla, oscurecido, que pasa directo a la mitad, en color y pegado a los bordes (Luz, 4/12/2026) ---------- */
+.encoge .enc-escena{position:relative;background:var(--crema)}
+.encoge .enc-foto{margin:0;overflow:hidden}
+.encoge .enc-foto img{display:block;width:100%;height:100%;object-fit:cover}
+.encoge .enc-velo{display:none}
+.encoge .text{text-align:left}
+.js .encoge{height:135svh}
+.js .encoge .enc-escena{position:sticky;top:0;height:100svh;overflow:hidden}
+.js .encoge .enc-foto{position:absolute;left:0;top:0;width:100%;height:100%;transition:left .85s cubic-bezier(.65,0,.2,1),top .85s cubic-bezier(.65,0,.2,1),width .85s cubic-bezier(.65,0,.2,1),height .85s cubic-bezier(.65,0,.2,1)}
+.js .encoge .enc-foto::after{content:"";position:absolute;inset:0;background:var(--negro);opacity:.62;pointer-events:none;transition:opacity .6s ease}
+.js .encoge.chica .enc-foto::after{opacity:0}
+.js .encoge .enc-escena .text{position:relative;z-index:2;max-width:none;padding:72px 24px 22px;transition:opacity .32s ease}
+.js .encoge .enc-escena .text.cambia{opacity:0;transition-duration:.18s}
+.js .encoge .text .big-phrase{margin-bottom:18px}
+.js .encoge .text h2{margin:0}
+.js .encoge:not(.clara) .text .big-phrase,.js .encoge:not(.clara) .text h2{color:var(--crema);text-shadow:0 2px 18px rgba(1,1,1,.6)}
+@media(min-width:860px){
+  .js .encoge .enc-escena .text{width:50%;height:100%;margin:0;display:flex;flex-direction:column;justify-content:center;padding:0 24px 0 clamp(40px,7vw,130px)}
+  .js .encoge .text h2{margin-top:14px}
+}
+@media(prefers-reduced-motion:reduce){.js .encoge{height:auto}.js .encoge .enc-escena{position:relative;height:auto}.js .encoge .enc-foto{position:relative;height:auto}.js .encoge .enc-foto::after{display:none}.js .encoge:not(.clara) .text .big-phrase{color:var(--bordo);text-shadow:none}.js .encoge:not(.clara) .text h2{color:var(--negro);text-shadow:none}}
+/* ---------- La cita: la frase grande junto a la foto de Luz, igual en celu y en compu (Luz, 4/12/2026) ---------- */
+.js .manif .escribe.va .pal{clip-path:inset(-35% -8% -35% -6%)}
+.manif.con-foto.chico.cita.doble .text{max-width:none;grid-template-columns:minmax(0,1fr);grid-template-areas:"q1" "foto" "q2";row-gap:26px;justify-items:center;align-items:center;padding:60px 18px 44px}
+.manif.con-foto.cita.doble .foto-autora{grid-area:foto;order:0;width:min(78vw,340px);max-width:none}
+.manif.doble .q1{grid-area:q1;text-align:center;width:min(78vw,340px)}
+.manif.doble .q2{grid-area:q2;text-align:center}
+.manif.con-foto.cita.doble blockquote{font-size:clamp(32px,9.4vw,42px);line-height:1.2;margin:0;text-wrap:balance}
+.manif.con-foto.cita.doble .firma{margin-top:0}
+.js .foto-autora.descubre img{opacity:0;transform:translateY(34px) scale(1.04);transition:opacity 1.2s ease,transform 1.4s cubic-bezier(.16,1,.3,1)}
+.js .foto-autora.descubre.va img{opacity:1;transform:none}
+@media(min-width:860px){
+  .manif.con-foto.chico.cita.doble .text{grid-template-columns:400px 400px;grid-template-areas:"foto q1" "q2 q2x";justify-content:center;column-gap:80px;row-gap:26px;padding:80px 40px}
+  .manif.con-foto.cita.doble .foto-autora{width:400px}
+  .manif.doble .q1{width:400px}
+  .manif.con-foto.cita.doble blockquote{font-size:58px}
+}
+@media(prefers-reduced-motion:reduce){.js .foto-autora.descubre img{opacity:1;transform:none;transition:none}}
+/* ---------- Frase que deja su lugar a la foto de los señaladores, entera (Luz, 4/12/2026) ---------- */
+.ff{background:var(--negro);color:var(--rosa);--alto:min(100vh,100vw)}
+.ff .ff-escena{position:relative}
+.ff .ff-frase{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35em;margin:0;padding:60px 30px;text-align:center;font-family:"Trazo","Gabarito",serif;font-weight:400;line-height:1.35;font-size:clamp(28px,8.4vw,34px)}
+.ff .ff-par{display:block;max-width:100%;text-wrap:balance}
+.ff .ff-foto{margin:0}
+.ff .ff-foto img{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
+@media(min-width:860px){.ff .ff-frase{font-size:48px;padding:80px 40px}}
+@supports(height:100svh){.ff{--alto:min(100svh,100vw)}}
+.js .ff{height:calc(var(--alto) + 65vh)}
+@supports(height:100svh){.js .ff{height:calc(var(--alto) + 65svh)}}
+.js .ff .ff-escena{position:sticky;top:calc((100vh - var(--alto)) / 2);height:var(--alto);overflow:hidden}
+@supports(height:100svh){.js .ff .ff-escena{top:calc((100svh - var(--alto)) / 2)}}
+.js .ff .ff-frase{position:absolute;inset:0;padding-top:0;padding-bottom:0;transition:opacity .6s ease .3s,transform .8s cubic-bezier(.16,1,.3,1) .3s}
+.js .ff .ff-par{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform 1.1s cubic-bezier(.16,1,.3,1)}
+.js .ff .ff-par:nth-child(2){transition-delay:.25s}
+.js .ff .ff-par:nth-child(3){transition-delay:.5s}
+.js .ff.ver .ff-par{opacity:1;transform:none}
+.js .ff .ff-foto{position:absolute;inset:0;opacity:0;transition:opacity .45s ease}
+.js .ff .ff-foto img{width:100%;height:100%;max-width:none;object-fit:cover;object-position:49% 50%;transform:scale(.95);transition:transform 1.4s cubic-bezier(.16,1,.3,1)}
+.js .ff.foto .ff-frase{opacity:0;transform:scale(.96);transition:opacity .4s ease,transform .6s ease}
+.js .ff.foto .ff-foto{opacity:1;transition:opacity .8s ease .2s}
+.js .ff.foto .ff-foto img{transform:none}
+@media(min-width:860px){.js .ff .ff-foto img{object-fit:contain}}
+@media(prefers-reduced-motion:reduce){.js .ff{height:auto}.js .ff .ff-escena{position:relative;top:0;height:auto;overflow:visible}.js .ff .ff-frase{position:relative;padding:60px 30px}.js .ff .ff-par{opacity:1;transform:none;transition:none}.js .ff .ff-foto{position:relative;opacity:1}.js .ff .ff-foto img{height:auto;transform:none}}
+.encoge+.tbordo{margin-top:0}
+/* ---------- En compu, el mouse es la cabecita del gato; sobre lo que se puede tocar, un poco más grande (Luz, 4/12/2026) ---------- */
+@media(hover:hover) and (pointer:fine){
+  html{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAACXElEQVRYw2NgYGBgYRgYwApjxDEyMnbR2SGGQDsPwjgJQM5/ID4FZCvQwXKQh78C8WN0B4DwayDfk0YWcwDNn41kF1YHgPA/IJ6IHEdUAKpAMy+i2QN3QCKaBAyD4kiKCpb7A816j8V8gg4A4VdAeXcyLWYB6u+Ahuh/ch0Awn+BahqAmBmqXgIUbUBcB5TrA+JOIDsZiJWQLJcBih8jYO4TmOIkAgpheC8QLwHiP3jUbAaalwqkXxJhHskOoDaGR0HyiHdAyqgDBtoBqdgUSElK/jc0NPivo631n4mJiSxL1NRUwWbIyMhgMwO3A4KDA/9//PAajI8c3g/WzMzM/N/c3IygpaqqKv9FRUXA7MWL58PNqawoI94BIMu2b98M1tjV2Q4Wk5OT+//+3cv/VZXlYHlslmdnZfx/+eLJfxcXJzA/LS0FbMbVK+f/i4mJ4nRAGjbD+Pn5/69csfT/gf27//Pw8Pzv6+2C+6anuwNDfX5eDlx+/bpV//n4+P7Pmzvr/66d2/7Ly8vhTQNp+ILU1NTkf3l5CTgkurva/yckxGHzzX9eXt7/QUEB/+tqq/9PmtT/v76u+r+trQ3O0CKlMqIVhtcF8qAabyCzIQOQs2sAHLADufHgQG8HAO20Q2m+AAXX0NEBK7E1ocSBEk/pYPldoF2iuNpxZkAFn2lo+TugHRqEGpM2RDapSMUvgGZbEduilQZqOEJFyw+T08QHdUxyQQUGhXk9h9JODjsQZwIN2wfEP4mwFKRmH1BPBlQvVQEPEPsAcQXQkqlAvBiKpwLFyqFy3KQYCABsIRi9TvZwZgAAAABJRU5ErkJggg==) 2 2,auto;cursor:-webkit-image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAACXElEQVRYw2NgYGBgYRgYwApjxDEyMnbR2SGGQDsPwjgJQM5/ID4FZCvQwXKQh78C8WN0B4DwayDfk0YWcwDNn41kF1YHgPA/IJ6IHEdUAKpAMy+i2QN3QCKaBAyD4kiKCpb7A816j8V8gg4A4VdAeXcyLWYB6u+Ahuh/ch0Awn+BahqAmBmqXgIUbUBcB5TrA+JOIDsZiJWQLJcBih8jYO4TmOIkAgpheC8QLwHiP3jUbAaalwqkXxJhHskOoDaGR0HyiHdAyqgDBtoBqdgUSElK/jc0NPivo631n4mJiSxL1NRUwWbIyMhgMwO3A4KDA/9//PAajI8c3g/WzMzM/N/c3IygpaqqKv9FRUXA7MWL58PNqawoI94BIMu2b98M1tjV2Q4Wk5OT+//+3cv/VZXlYHlslmdnZfx/+eLJfxcXJzA/LS0FbMbVK+f/i4mJ4nRAGjbD+Pn5/69csfT/gf27//Pw8Pzv6+2C+6anuwNDfX5eDlx+/bpV//n4+P7Pmzvr/66d2/7Ly8vhTQNp+ILU1NTkf3l5CTgkurva/yckxGHzzX9eXt7/QUEB/+tqq/9PmtT/v76u+r+trQ3O0CKlMqIVhtcF8qAabyCzIQOQs2sAHLADufHgQG8HAO20Q2m+AAXX0NEBK7E1ocSBEk/pYPldoF2iuNpxZkAFn2lo+TugHRqEGpM2RDapSMUvgGZbEduilQZqOEJFyw+T08QHdUxyQQUGhXk9h9JODjsQZwIN2wfEP4mwFKRmH1BPBlQvVQEPEPsAcQXQkqlAvBiKpwLFyqFy3KQYCABsIRi9TvZwZgAAAABJRU5ErkJggg==) 1x,url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAAE4UlEQVR42mNgGAVgIDqi/cvIyLgHSJWCmMPc4yD/lQH9exQ9APYD8X8g3gzkCg1Tz/MB/bca6s9TuAIAhB8BhayGmecNgf66g+RHjAA4gCQJwr+Bwg1AzDQMPB8H9M9XNP+dJhQAMLxpCGcJDqD7Z+PwF9EBAMIPgUosh5jn1YDuvojHT2fQA+AgHsWwLFE+RGqJAKB73xPwzxlSUgAyXgtUzj9IPc4GdN9EIv1xltQUgIwfALWYDzLPy4DqdhL8gBEAh0jQDMI/gNryB4nnHYHueUGi+89RGgCDIUuAyqNyoBv+kOFuqgUACN8EGqFHZ8+LAO3dToGbz1MzAED4G9CYJGILKyCWB2J1IDYGYi0g5iXB85ZA+x5T6N4L6AFwmEIDYXgB0Dgu9DY4ECcD5VaC2hRA/BeHXlA+3gYtWyRxeD4PqOYXFdxJswAA4StAIzWBWADIbgTiT2SYAcrXy4FmaECdyAPiU9GNF2kZAOAsAcSfqWAOKCDWAvFdKrsPIwCOUNmCwY4voQfA0REWABdHA2A0AFAD4NhoAIwGwMgOgOOjATCyAgCjKXxiNABGA2BkB8DJ0QAgUrO0tPR/d3fX/wkJcf9zsjP/p6Ym//fx9vrPyspKV0+Ympr8T0yMB+O42Giwm7S1tP6zs7PTJgCYmJj+nzl9/P/HD68x8KmTR/+zsLDQNQB6ujuwuuXFi8f/LS3NSR4SO0WMpd1d7VgtTUlJQlHHycnxf93aVf/19fUo9ig3N/f/trbm/wEBfijiyspKWN1y/97N/7y8vLQJACEhof+3bl7FsFRLUxNFnZKSIlj8zetn/ysqSv8zMzOT5XlnZ6f/ly+dA5tVWJiPIX/xwhkMt4SGBpM1KHqKWEfZWFv9f/3qKYqliooKKGqCggJQ5JctWwSOSWLtAGW38vKS/+/fvYSbsWjhPAx1Rw7vR7Gnqame7FHh06TEjIeH2//nzx7CLQZ5GNnxW7dswIiZ7ds3/+fi5CTK/EmT+rHmbXl5ObgaUDJ/+uQ+WO7D+1f/q6sqKBoWP01q8tTU1Pi/aeNasAPOnzsFzpP8/Pz/e3s6seZNEO7qbCdoLqg0x6X/6JED4OwGSk1TpkwEi507e/K/nZ0txfMCp8ktpKytLP/Pmjnt/80bV7A6+snje/+XLFnwPzw8lOhsYGRk+L+lpfH/yRNHULIBDIPKli2b14OrPw4O9v/UmBk6Q42qSUZG5r+hocF/e3s7MC0tJUWxmXx8fP91dLT/Ozo6gLGeni64lqHQXNoEwBDCGAGwdUQHABBkjPQAEATN+Y/kAABlgzUjKABWYpt5tRopAQD0qw32JRfEL5YayngvofU2wz327fEvvIEsZBiuAbCUmCUoEkQsNByK+APQb1KkLDAebkk/mrQ1aIyM04dRAEwmZyka+zBZOXIIujKNLMBPSVd5kAx/C1JjUeKlIboOSIRaKzN5gQZuGUKe3wVapkft5aksQIOnDpECj4WW63Q9gJY8G4Qefwl0mx+9FiuLgZbF4ln2Sk8McsO8gdr8CdqOtmcAPb8T6Ab9wbIvbyYQf6eDp38C8SqgnRaDdU9uGqgUBm20oqKnf0FjO20o7XPmgxaYTdAAuU/k7o4/ULU7QavNgWa4Q80aFgDUJFWFbpRwBmIfKHaGioHkWOnpIAB2NG0851HFFwAAAABJRU5ErkJggg==) 2x) 2 2,auto}
+  a,button,summary,[role="button"],.cic .zona{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAqCAYAAADFw8lbAAAACXBIWXMAAAsTAAALEwEAmpwYAAADIElEQVRYw2NgGEJABYjzgZhxELrNFIjTYRw9RkbG/0C8EcgWHESOjAO66RsQd6M7FIQfAvkWA+xATqA75iK5CatDQfgXUKx8gJKCOtD+y2jugTtUH00ChtfTOSkEAu38gMUdBB0KwreB8oY0diA70J4peNzQQ4xDQfgHtFSgBZAFmn+cgP3wEDUgoBCG1wLV8lPRkc5AM18SYS/JDgXh60D1ulgsZQZiVSB2AGIXILYCYhEcDmQGmtMCxP+ItLOHHIeC8FegnkSoXgsgfxEQv8ahFhRiM4DqtKDqRYH83STaR7ZD4RmNBLV/QaUIED8lwx64Qw3JdCi9MDyNGo06dKQ61HjUoSPVoSbDwqEKCvL/HRzs/zs6OvzX1tKimgNA5oLMtLW1+a+mpvqflZWVfIfOnTPz/8cPr+F4xowpcDlpKan/TExMJDlOWloazi7Iz0Ux+8L50wQdaorLYC1Nzf+vXj6FG+bl6QGXmzVz2v/161b9FxERJuhAXl7e/329Xf/PnD4OF5OSlERxaG5OFvkOBeGEhLj/79+9BBvm4uIEFgOF5Plzp8Bi165e+G9oaIA3ik+eOAJW+/bN8//i4mJgcT4+Prgjp0yZiC924A41IxQivj7e/2/cuPx/2bJF/yUlJf7X1VajhMa9uzf/CwkJYegDWX5g/24UtStXLP0vIyPzv6a68v+zpw/+Z2WmE0pCxDsUhDk5Of6Hh4f+nzSp//+6tav+b9ywBpyGQRaBLMalT0BA4H9UZMT/trbm/2tWr/i/Yf3q/zNnTP2fmBj/X1BQkKRcbzZUiidxaHtx0DuUgYxW98A4FAgiB6tDgW4LR+9w3RqEDgWNK7Cg9w6jB3toDta0ugPfoIAMUMGrQeDIF0C3SBMawXAEDeMMoCO/A91gR+xwSwBo+HEAHAka8vQldWzIBajxPR0d+QlopyclA6un6eDIk0C71CgddWMFjUDjGGSlFL8Hml2KraykBIhCR+GoUSqAzGjCM+JHFcABxP5AixYC8WMSHPcIiBcA9fpBzaA7kANiNyDOAOIqoGM6QBjEhoqB5GQptQQAvqBX/kzqHVEAAAAASUVORK5CYII=) 2 2,pointer!important;cursor:-webkit-image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAqCAYAAADFw8lbAAAACXBIWXMAAAsTAAALEwEAmpwYAAADIElEQVRYw2NgGEJABYjzgZhxELrNFIjTYRw9RkbG/0C8EcgWHESOjAO66RsQd6M7FIQfAvkWA+xATqA75iK5CatDQfgXUKx8gJKCOtD+y2jugTtUH00ChtfTOSkEAu38gMUdBB0KwreB8oY0diA70J4peNzQQ4xDQfgHtFSgBZAFmn+cgP3wEDUgoBCG1wLV8lPRkc5AM18SYS/JDgXh60D1ulgsZQZiVSB2AGIXILYCYhEcDmQGmtMCxP+ItLOHHIeC8FegnkSoXgsgfxEQv8ahFhRiM4DqtKDqRYH83STaR7ZD4RmNBLV/QaUIED8lwx64Qw3JdCi9MDyNGo06dKQ61HjUoSPVoSbDwqEKCvL/HRzs/zs6OvzX1tKimgNA5oLMtLW1+a+mpvqflZWVfIfOnTPz/8cPr+F4xowpcDlpKan/TExMJDlOWloazi7Iz0Ux+8L50wQdaorLYC1Nzf+vXj6FG+bl6QGXmzVz2v/161b9FxERJuhAXl7e/329Xf/PnD4OF5OSlERxaG5OFvkOBeGEhLj/79+9BBvm4uIEFgOF5Plzp8Bi165e+G9oaIA3ik+eOAJW+/bN8//i4mJgcT4+Prgjp0yZiC924A41IxQivj7e/2/cuPx/2bJF/yUlJf7X1VajhMa9uzf/CwkJYegDWX5g/24UtStXLP0vIyPzv6a68v+zpw/+Z2WmE0pCxDsUhDk5Of6Hh4f+nzSp//+6tav+b9ywBpyGQRaBLMalT0BA4H9UZMT/trbm/2tWr/i/Yf3q/zNnTP2fmBj/X1BQkKRcbzZUiidxaHtx0DuUgYxW98A4FAgiB6tDgW4LR+9w3RqEDgWNK7Cg9w6jB3toDta0ugPfoIAMUMGrQeDIF0C3SBMawXAEDeMMoCO/A91gR+xwSwBo+HEAHAka8vQldWzIBajxPR0d+QlopyclA6un6eDIk0C71CgddWMFjUDjGGSlFL8Hml2KraykBIhCR+GoUSqAzGjCM+JHFcABxP5AixYC8WMSHPcIiBcA9fpBzaA7kANiNyDOAOIqoGM6QBjEhoqB5GQptQQAvqBX/kzqHVEAAAAASUVORK5CYII=) 1x,url(data:image/png;base64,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) 2x) 2 2,pointer!important}
+  input,textarea,select{cursor:auto}
+  input[type="submit"],input[type="button"]{cursor:pointer}
+  /* y pestañea, como el isologo (dossier.js pone la clase .pestanea un instante) */
+  html.pestanea{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAABvUlEQVRYw2NgYGBgYRgYwApjxDEyMnbR2SGGQDsPwjgJQM5/ID4FZCvQwXKQh78C8WN0B4DwayDfk0YWcwDNn41kF1YHgPA/IJ6IHEdUAKpAMy+i2QN3QCKaBAyD4kiKCpb7A816j8V8gg4A4VdAeXcyLWYB6u+Ahuh/ch0Awn+BahqAmBmqXgIUbUBcB5TrA+JOIDsZiJWQLJcBih8jYO4TmOIkAgpheC8QLwHiP3jUbAaalwqkXxJhHskOoDaGR0HyiHdAyqgDBtoBqaMOGGgHpOFSlJWZ/n/69Mn/eXh4/ldVlv/fuGENGIPY6GqTkhLg8hMn9P7n4+P739hQC1bLzs5OngNAWEBA4L+goCAK5ubmxlDHycmBoQ6EmZmZ/1NaGdEKw+sCeVCNN5BpgAHI2TUADtiB3HhwoLcDgHbaoTRfgIJr6OiAldiaUOJAiad0sPwu0C5RXO04M6CCzzS0/B3QDg1CjUkbIptUpOIXQLOtiG3RSgM1HKGi5YfJaeKDOia5oAKDwryeQ2knhx2IM4GG7QPin0RYClKzD6gnA6qXqoAHiH2AuAJoyVQgXgzFU4Fi5VA5blIMBAApxts1qZwiwAAAAABJRU5ErkJggg==) 2 2,auto;cursor:-webkit-image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAACXBIWXMAAAsTAAALEwEAmpwYAAABvUlEQVRYw2NgYGBgYRgYwApjxDEyMnbR2SGGQDsPwjgJQM5/ID4FZCvQwXKQh78C8WN0B4DwayDfk0YWcwDNn41kF1YHgPA/IJ6IHEdUAKpAMy+i2QN3QCKaBAyD4kiKCpb7A816j8V8gg4A4VdAeXcyLWYB6u+Ahuh/ch0Awn+BahqAmBmqXgIUbUBcB5TrA+JOIDsZiJWQLJcBih8jYO4TmOIkAgpheC8QLwHiP3jUbAaalwqkXxJhHskOoDaGR0HyiHdAyqgDBtoBqaMOGGgHpOFSlJWZ/n/69Mn/eXh4/ldVlv/fuGENGIPY6GqTkhLg8hMn9P7n4+P739hQC1bLzs5OngNAWEBA4L+goCAK5ubmxlDHycmBoQ6EmZmZ/1NaGdEKw+sCeVCNN5BpgAHI2TUADtiB3HhwoLcDgHbaoTRfgIJr6OiAldiaUOJAiad0sPwu0C5RXO04M6CCzzS0/B3QDg1CjUkbIptUpOIXQLOtiG3RSgM1HKGi5YfJaeKDOia5oAKDwryeQ2knhx2IM4GG7QPin0RYClKzD6gnA6qXqoAHiH2AuAJoyVQgXgzFU4Fi5VA5blIMBAApxts1qZwiwAAAAABJRU5ErkJggg==) 1x,url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAACXBIWXMAAAsTAAALEwEAmpwYAAADkklEQVR42u2bW0gUURjH3cXWW+vuhkVZGCSV60MaPZRSRkjYQ0TvQWHZGkSaD+Vr9RJGPUhGRBC9RFjtQ3bDMDLTSl01pZeg6AZR9JAV3cw4/b9tdttmbzO7s+PMnDPwx9mZc775/r+dc3bc/U5WltiC21yu/dpsth78OUC7FjdO/g7C74AcwF2IQdfwco5FzRfC32XJ51A8AKTXOFRtMfMr4etZhMcoAL0RJ0m/cPgQZLeA+e3w81XmbzgZgJC6TDwkcpH/2Ti+FAMgvUKTKpOZX4a8xxN4CsgB3EvQODQkWk3yKbEV+X5M4ieg5g6IlB/NXQY17kB+7Qp9jKi9AyL1El1WG8z8IvpsV+EhCkCfis6kH+jWbBDzG5DPO5X5j6YLwAhDguajVuQwnULemgEgPUWIFTqbL8J1b6WR85iWAEjfEGan0skKWgwth1ZB5ZBThfkqXO9Nmvk+lgO4n2bAkM4jXL78GRzahXOd9EwB/Y7Tl8bxTWluWRDHfBPaTGmQZ8YAkJ4gpBdyY/8w9DmFGDSuLyJGmZTibHqtYY7jmQQQHBLQFw3iEAg/9Fzj/KIA9Gt8AaNrQg5ggDMA4wKAAPA/gAcCgADAN4CHAgBfAKIehR8JAAIA3wAGBQABgCsAUV+JDQkAAgDfAIbVBMjNzWGNjbtZS0tzUJWVFeFzdrud+XwN4XMhNe3by/Lz8hTFr6/fEdWfVFJSEm7jdDr/ndvfxBYWF+sHgOT1lrGuq372afIDGxsdYqWlS5jL5WInjrcFj8XSsbajSePW1W2M23+gv5eVe72soKCAdXS0B4+Njgyympp1+t4BkSLTHo9HkejOURIzWRy32x3edzgcTItfhgKczQECgBzADa4BYNvDOwAP/ebPMwAaBlc4AtAZ65fXal4AwOva2CUXyoulzKw7yeptrP7ur09cePO3kMGqAC4oKUGZr6DQ0IyahLdiNQXGVrv1t6mrQbPZTlsIwMlUStFyLFI50idVpqW0udL5V9kg3/56tChKnDBpHVCRVpWZTgS8biLzt6lMT+vy1GwEPmWSCS87k3W6m3CRtwY0/h65bdGrWHkelcUmKHvVU5TDuZla/EnL0Xpm0Hw3cqgwyrq8M9B3HUz/hC7hmmuMuibXR7MwLbTS0PSU9G77zLTOuVCaMI9IQF4oXN0xLbXtpmpzxKiTYllio0fSpdJCiVpos6Ra6Ridm6VnQn8Awh1u8lIdJl0AAAAASUVORK5CYII=) 2x) 2 2,auto}
+  html.pestanea a,html.pestanea button,html.pestanea summary,html.pestanea [role="button"],html.pestanea .cic .zona{cursor:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAqCAYAAADFw8lbAAAACXBIWXMAAAsTAAALEwEAmpwYAAACJElEQVRYw+2YSShFURjH30BYyYuQx8pQyjwkCxEpmVeSUlaGjZVkXMhCsbSwUbwiFpKdsmAnWVqYIkNkWBjKkOL4f7rvxvXeu+8O7j1679Sv7rn3O+f7dTr3dO9nsfyjlgy6gZVDtwLQ7u5kWq1WBlZwHcWRZCucnsG4VJQ4Rb/IZMEIeEx/c/IoSrzhXq9JWyEN+XckPqJoluSBm2WDt0Ijct578JAVJQ7xPOePBcOQZ9KHw4Q/osSrcCr8RUvE/Jsy+cUVzZYJdLOE2EgdJcsx57UfeRWLEruIz/CQ1A5SQCmoAMUg2ougHfOMgg8/c06oESWeMKZNGFuEvgvceomlFZtCXLoQH4P+msJ8qkXFF01B7DudIuBCRR5RNEelqFGIezQ3KBqoonlB0UAVzQ+KBqpoQVBUZ9FCueDammq2t7fD5uddLD4+jg0PDbCH+1uR46N95nA4fo2z2WxsY33tR+ziwhxzOp1scKCPXV6csK7O9q84XUT/zYryIhorfC9yL2pR8dVtjihaM6+icGuS/nAdcChKdYUQ6d9hC++ryeteXfVVFHAi4IYDySu4JMhVMMqojGOi5AscSvwttzRQ+dEESSp51iqtDVVg4J2Bko/IWaWlsLptgOQWcqVqrbqFUgXaS5FVK3eYu8fTWamlxQhVOD1OBZpjxEfFT5cWDuqRaBacK5A7AzMYWyfMYXhLApWgA/RDZoyga+EePUvUmuQT3xXrlyhgo+wAAAAASUVORK5CYII=) 2 2,pointer!important;cursor:-webkit-image-set(url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACoAAAAqCAYAAADFw8lbAAAACXBIWXMAAAsTAAALEwEAmpwYAAACJElEQVRYw+2YSShFURjH30BYyYuQx8pQyjwkCxEpmVeSUlaGjZVkXMhCsbSwUbwiFpKdsmAnWVqYIkNkWBjKkOL4f7rvxvXeu+8O7j1679Sv7rn3O+f7dTr3dO9nsfyjlgy6gZVDtwLQ7u5kWq1WBlZwHcWRZCucnsG4VJQ4Rb/IZMEIeEx/c/IoSrzhXq9JWyEN+XckPqJoluSBm2WDt0Ijct578JAVJQ7xPOePBcOQZ9KHw4Q/osSrcCr8RUvE/Jsy+cUVzZYJdLOE2EgdJcsx57UfeRWLEruIz/CQ1A5SQCmoAMUg2ougHfOMgg8/c06oESWeMKZNGFuEvgvceomlFZtCXLoQH4P+msJ8qkXFF01B7DudIuBCRR5RNEelqFGIezQ3KBqoonlB0UAVzQ+KBqpoQVBUZ9FCueDammq2t7fD5uddLD4+jg0PDbCH+1uR46N95nA4fo2z2WxsY33tR+ziwhxzOp1scKCPXV6csK7O9q84XUT/zYryIhorfC9yL2pR8dVtjihaM6+icGuS/nAdcChKdYUQ6d9hC++ryeteXfVVFHAi4IYDySu4JMhVMMqojGOi5AscSvwttzRQ+dEESSp51iqtDVVg4J2Bko/IWaWlsLptgOQWcqVqrbqFUgXaS5FVK3eYu8fTWamlxQhVOD1OBZpjxEfFT5cWDuqRaBacK5A7AzMYWyfMYXhLApWgA/RDZoyga+EePUvUmuQT3xXrlyhgo+wAAAAASUVORK5CYII=) 1x,url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAFQAAABUCAYAAAAcaxDBAAAACXBIWXMAAAsTAAALEwEAmpwYAAAEqUlEQVR42u2caWgTQRiGk2ireGEtgldN612p/vEoilgFi4J4C/7wbrVeVSlWqlb8IdLWCxT0r+KBWgURRFEED7zqiSBeCLW09ai1rQqK9/h+YVPSuNnsJrNxN/t98NI0szs735PZye5s5nW5ODjsEGOgbMZgOFpBRVD74IL5brf7N1SK162Zk67oCl6XIIHX3YML51GBorv4vy/z0owR4FTlZ6YGdG4AUFIT3pvB3P4JN1QAPj8CeeG9nlo91K8/0F6UJTJHX3QEj3IVTgS0h9oYKkKIhoBUh8NMB4cnoRip9VAtoKR6bDPJoTAXIP8vWnywTS+jQP1DQJlyqeCEaEtDng4uqkAX6NlR0WVs3y3OYXppqNPLBNunRAOUVKvcDMRjTEV+jUZ4yABK+on9CpVLiXiIBOS0WxnahEGg3uDKFkYA1K+z2L+LzWH2RB43ImUgGyipGnWMsinMcWj/22jyNwOofwgostEQQO0sQrt/RZu72nX6IglA/TqD+pIsDjMZ7TwvK2ezgZKqUGemRWEOQ/sqZeaLOtPMBkr6hnrXWgxmHtr1XXauqLdPLID6dYwmFvROQCg9ew60ju7MAlSC99ZAM6EBkMcAyA7Y/7hZOapNdy42ESjpOY4xJESyA1G+DbpHX2wG6vxM4yDdNof5wAZpTWzYFSjpK46TE3DMofQFFsmFtFrd0B6VW+LZCnhhMtB+/wOoX6eg08ojF9l106zQDuSTgb/7JX1YeoD2DwaaE0OgcSe1HspAowM6IBhoLoORe8ozUMlAlzAYBspAnQR0KYORe9nEQBmotYHmMRgGykCdBHQZg5E7H8pAGai1gS5nMAyUgToJ6AoGw0CtBLQPAzUZ6EoGw0AZqJOAroq20mnTpojamkrx6WO9T68qX4jk5OQW2xRv2tBcrqYTJ46KhIQEQ8fNX7VCs86nTx6JpKSkFvvs2F7aXP6x6b3YtbNMJCYmWgsoKTXVK44cOdjc2IsXzonMzJFicHq62F5WIpoa6zSTb2x4J7Kyxuo+nsfjEffu3tKsk/TgfoWYODFbpKWlisLCAh9Eer+i4roYP36cKb8PzedTl4EyUCcBXc1g5AKdymDkAu0YbgkzyxhQFy0uYDjy1ilRTGI4coG2QuEbBmRYr7VMGTYzIMO9c6PWAqlORhffO1xkx9RZe4mu272VQenunVv0LOPrQuQZWFg1hO2d/BTUUO/MNbJq14OdbjK4kLoeidHCkGCPN5ZP38FmcKTrywsY4D+nen50xhwhDPQcquMyXBA6mL3e3CZ67FJxso00egcakDpQNaozSlFGf4fe69eRK4RZJijkwvDBQTDJ5jPDbGeZvjjQMwfAfEl+KLGy66Hb0ytxDPMGcuwaaw+kNjjwvlj5esRIlvCdzkYjauMA5lvkMtlKXnJHbdpbqc2HrOrXNxyNu2YjmLfR5tF2sJKchcY+tDDI+2jjdDuanZIT4mG3MQs2s/RbceOdEBeu29B6JHQnxuPsH+W0Jq/o3nFqwu1LjH5LddKkqwOqs1yZZktxOTC8ir0lPcI+AF2lyYgwz7WorFrZ9gD2LVbq8Lo4wkY7uixT1M7qjf0LUD+yWRLYiycAAAAASUVORK5CYII=) 2x) 2 2,pointer!important}
+}
+/* ---------- El banner de arriba se mueve: el gato parpadea y el texto corre (Luz, 4/12/2026) ---------- */
+.top .home{animation:flota 5s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-6px)}}
+.top .cinta{align-self:stretch;margin:0 -22px;overflow:hidden;white-space:nowrap;text-align:left;color:var(--bordo)}
+.top .cinta .pista{display:flex;width:max-content;animation:cinta 48s linear infinite}
+.top .cinta .pista>div{display:flex}
+.top .cinta span{white-space:pre}
+@keyframes cinta{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.top .home,.top .cinta .pista{animation:none}}
+/* ---------- Con mouse, el botón de tres puntitos abre una barra completa en horizontal, de punta a punta (Luz, 4/12/2026) ---------- */
+@media(min-width:480px) and (hover:hover) and (pointer:fine){
+  .menu-btn{z-index:71}
+  .menu-btn[aria-expanded="true"]{box-shadow:none;background:transparent}
+  .menu{top:0;left:0;right:0;display:flex;align-items:stretch;justify-content:center;gap:clamp(2px,2.4vw,40px);min-width:0;max-width:none;min-height:calc(68px + env(safe-area-inset-top,0px));padding:calc(10px + env(safe-area-inset-top,0px)) 68px 10px 16px;border-radius:0;background:var(--crema);box-shadow:0 10px 34px rgba(1,1,1,.16);overflow:hidden;animation:menuH .65s cubic-bezier(.16,1,.3,1)}
+  .menu[hidden]{display:none}
+  .menu a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:4px clamp(6px,1.2vw,18px);border-radius:999px;line-height:1.35;font-size:clamp(10px,1.6vw,13px);letter-spacing:clamp(.06em,.012vw,.18em);animation:menuIt .7s cubic-bezier(.16,1,.3,1) backwards}
+  .menu a+a{border-top:0}
+  .menu a:nth-last-child(1){animation-delay:.05s}
+  .menu a:nth-last-child(2){animation-delay:.1s}
+  .menu a:nth-last-child(3){animation-delay:.15s}
+  .menu a:nth-last-child(4){animation-delay:.2s}
+  .menu a:nth-last-child(5){animation-delay:.25s}
+}
+@media(min-width:860px) and (hover:hover) and (pointer:fine){.menu a{letter-spacing:.18em}}
+/* la barra no tapa el isologo: al abrirse, la cabecera (o la portada) baja y le hace lugar (Luz, 4/12/2026) */
+@media(min-width:480px) and (hover:hover) and (pointer:fine){
+  .top,.cover{transition:padding-top .65s cubic-bezier(.16,1,.3,1)}
+  html.con-barra .top{padding-top:calc(96px + env(safe-area-inset-top,0px))}
+  html.con-barra .cover{padding-top:96px}
+}
+@keyframes menuH{from{clip-path:inset(0 0 -60px 100%)}to{clip-path:inset(0 0 -60px 0)}}
+@keyframes menuIt{from{opacity:0;transform:translateX(34px)}}
+@media(prefers-reduced-motion:reduce){.menu,.menu a{animation:none}}
+/* ---------- Animaciones tipo la referencia OperatorX que pasó Luz (4/12/2026): se recrea la idea, no se copia ---------- */
+/* títulos que suben palabra por palabra desde un corte */
+.por-palabras .pb{display:inline-block;overflow:hidden;vertical-align:top;padding:.22em .12em;margin:-.22em -.12em}
+.por-palabras .pb>span{display:inline-block;transform:translateY(125%) rotate(4deg);transform-origin:0 100%;transition:transform 1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i) * 70ms)}
+.por-palabras.sale-ya .pb>span{transform:none}
+/* fotos que entran acercadas y se acomodan */
+.js .full.rv:not(.chico):not(.hero):not(.retrato),.js .duo.rv figure,.js .side.rv:not(.volteo):not(.entera){overflow:hidden}
+.js .full.rv:not(.chico):not(.hero):not(.retrato) img,.js .duo.rv img,.js .side.rv:not(.volteo):not(.entera) img{scale:1.18;transition:scale 1.9s cubic-bezier(.16,1,.3,1)}
+.js .full.rv.in:not(.chico):not(.hero):not(.retrato) img,.js .duo.rv.in img,.js .side.rv.in:not(.volteo):not(.entera) img{scale:1}
+.js .telon .full.rv img{scale:1}
+/* el texto de botones y menú rota al pasar el mouse */
+.rola{display:inline-block;overflow:hidden;vertical-align:bottom;line-height:1.5}
+.rola>span{display:block;position:relative;transition:transform .5s cubic-bezier(.65,0,.15,1)}
+.rola>span::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;left:0;top:100%;width:100%}
+@media(hover:hover){a:hover .rola>span,button:hover .rola>span{transform:translateY(-100%)}}
+@media(prefers-reduced-motion:reduce){.por-palabras .pb>span{transform:none;transition:none}.js .full.rv img,.js .duo.rv img,.js .side.rv img{scale:1;transition:none}.rola>span{transition:none}}
+/* el gato de arriba más grande, para que se le vean los ojos pestañear (Luz, 4/12/2026) */
+.top .home{width:min(44vw,172px)}
+@media(min-width:860px){.top .home{width:196px}}
+/* ---------- Alianzas: las propuestas pasan de a una en un mismo recuadro (Luz, 4/12/2026) ---------- */
+.pase{margin:34px 0 8px}
+.offer.con-pase .text>p:not(.trazo){font-size:16px;line-height:1.6}
+.offer.con-pase .text>.honest{margin-top:26px}
+.offer.con-pase .text>.note{margin-top:22px}
+.pase-escena{container-type:inline-size;overflow:hidden;border-radius:0 0 40px 0;background:var(--bordo);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pase-lista{--aire:18px;list-style:none;margin:0;padding:0;display:grid}
+.pase-lista li{display:flex;flex-direction:column;justify-content:center;padding:32px var(--aire);color:var(--crema)}
+.pase-lista li+li{border-top:1px solid rgba(241,240,235,.2)}
+/* el título entra siempre en una línea: la letra se ajusta al ancho del recuadro (16,6 = largo del título más largo) */
+.pase-lista b{display:block;font-weight:800;font-size:min(27px,calc((100cqi - 2 * var(--aire)) / 16.6));line-height:1.25;letter-spacing:-.015em;white-space:nowrap;margin:0 0 14px}
+.offer .text .pase-lista p{margin:0;color:var(--crema);font-size:16px;line-height:1.6;text-align:justify}
+.pase-rayas{display:none}
+.js .pase-escena{cursor:pointer}
+.js .pase-lista li{grid-area:1/1;border:0;opacity:0;visibility:hidden;transform:translateX(70px);transition:opacity .55s ease,transform .8s cubic-bezier(.16,1,.3,1),visibility 0s .8s}
+.js .pase-lista li.on{opacity:1;visibility:visible;transform:none;transition:opacity .6s ease .1s,transform .85s cubic-bezier(.16,1,.3,1) .05s,visibility 0s}
+.js .pase-rayas{display:flex;justify-content:center;gap:8px;margin-top:8px}
+.pase-rayas button{appearance:none;border:0;background:none;padding:12px 2px;cursor:pointer}
+.pase-rayas i{display:block;width:46px;height:4px;border-radius:4px;background:rgba(190,155,165,.3);overflow:hidden}
+.pase-rayas button.on i{background:linear-gradient(var(--rosa),var(--rosa)) 0 0/100% 100% no-repeat,rgba(190,155,165,.3)}
+.pase.corre .pase-rayas button.on i{animation:paseRaya 6s linear both}
+@keyframes paseRaya{from{background-size:0% 100%}to{background-size:100% 100%}}
+/* En compu el texto y el recuadro son dos columnas iguales: empiezan y terminan a la misma altura,
+   con la misma letra y el mismo aire a cada lado (Luz, 4/12/2026). */
+@media(min-width:1040px){
+  .offer.con-pase .text{max-width:1200px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,5vw,72px);align-content:start;padding:96px clamp(24px,4vw,56px)}
+  .offer.con-pase .text{grid-template-rows:auto auto auto 1fr}
+  .offer.con-pase .text>*{grid-column:2;margin:0}
+  .offer.con-pase .text>.pase-foto{grid-column:1;grid-row:1/5;position:relative;margin:0}
+  .offer.con-pase .text>.pase-foto::before{content:"";display:block;padding-top:100%}
+  .offer.con-pase .text>.pase-foto img{position:absolute;inset:0;height:100%;aspect-ratio:auto}
+  .offer.con-pase .text>.eyebrow{line-height:1;margin-bottom:24px}
+  .offer.con-pase .text>.big-phrase{margin-bottom:32px;font-size:min(56px,5.7vw);white-space:nowrap}
+  .offer.con-pase .text>p:not(.trazo),.offer.con-pase .text .pase-lista p{font-size:clamp(16px,1.35vw,18px);line-height:1.6;color:var(--crema)}
+  .offer.con-pase .text>.honest,.offer.con-pase .text>.note{margin-top:22px}
+  .offer.con-pase .text>.note{margin-bottom:-.3em}
+  .offer.con-pase .text>.pase{grid-column:2;grid-row:4;margin-top:28px;position:relative;display:flex;flex-direction:column}
+  .pase-escena{flex:1;display:flex;flex-direction:column}
+  .pase-lista{--aire:clamp(22px,3vw,40px);flex:1;grid-template-rows:1fr}
+  .pase-lista li{padding-block:48px}
+  .pase-lista b{margin-bottom:20px}
+  .js .pase-rayas{position:absolute;left:0;right:0;bottom:12px;margin:0}
+  .pase-rayas i{background-color:rgba(241,240,235,.24)}
+}
+@media(prefers-reduced-motion:reduce){.js .pase-lista li,.js .pase-lista li.on{transition:none;transform:none}}
+/* ---------- Alianzas: la foto de la notebook junto a "Ingresá al jardín" (Luz, 4/12/2026) ---------- */
+.pase-foto{margin:6px 0 28px;overflow:hidden;border-radius:0 0 40px 0}
+/* la foto es cuadrada con pared de más arriba: apilada se ve el encuadre que eligió Luz y al costado, entera */
+.pase-foto img{display:block;width:100%;height:auto;aspect-ratio:1.453;object-fit:cover;object-position:50% 100%}
+.offer.con-pase .text>.pase-foto+p{margin-bottom:0}
+/* ---------- Las dos frases al medio, antes de la remera ---------- */
+.text.inter{max-width:760px;text-align:center}
+.inter-stk{width:156px;margin:0 auto 30px}
+.inter-stk img{display:block;width:100%;height:auto}
+.text.inter p:not(.trazo):not(.note.cursiva){margin:0;font-weight:500;font-size:clamp(19px,2.1vw,25px);line-height:1.6;color:var(--bordo);text-align:justify;text-align-last:center;hyphens:none}
+.text.inter p+p:not(.trazo):not(.note.cursiva){font-weight:400;color:var(--negro)}
+.text.inter p+p::before{content:"";display:block;width:56px;height:2px;background:var(--bordo);margin:30px auto}
+/* ---------- La remera tal cual y el formulario aparece encima, en el medio (Luz, 4/12/2026) ----------
+   Sin JavaScript se ven la foto y debajo el formulario. */
+.contacto.con-fondo{--alto:clamp(700px,100vh,900px);--alto:clamp(700px,100svh,900px);padding:0;background:var(--bordo);color:var(--negro)}
+.con-foto-atras{margin:0}
+.con-foto-atras img{display:block;width:100%;height:auto}
+.con-caja{padding:34px 18px 28px;background:var(--crema)}
+.con-caja .cta{font-size:clamp(21px,5.6vw,26px)}
+.contacto .con-caja .cta-sub{font-size:clamp(20px,5.4vw,25px);margin-bottom:20px}
+.con-caja .mensaje{gap:10px}
+.contacto .con-caja .mensaje textarea{min-height:96px}
+.contacto .con-caja .faq-link{margin-top:14px}
+.con-abrir,.con-cerrar{display:none;appearance:none;border:0;font-family:inherit;cursor:pointer}
+.js .contacto.con-fondo{display:grid;grid-template-columns:100%;grid-template-rows:var(--alto);overflow:hidden}
+.js .con-foto-atras{grid-area:1/1;justify-self:center;width:min(100%,calc(var(--alto) * .8));height:var(--alto);cursor:pointer}
+.js .con-foto-atras img{height:100%;object-fit:cover;object-position:50% 32%}
+.js .con-caja{grid-area:1/1;align-self:center;justify-self:center;position:relative;z-index:2;width:min(calc(100% - 28px),440px);border-radius:0 0 40px 0;box-shadow:0 22px 60px rgba(1,1,1,.42)}
+.js .con-abrir{display:block;grid-area:1/1;align-self:end;justify-self:center;z-index:1;margin-bottom:38px;padding:15px 30px;border-radius:999px;background:var(--crema);color:var(--bordo);font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 26px rgba(1,1,1,.35);transition:opacity .35s ease}
+.js .abre .con-abrir{opacity:0;pointer-events:none}
+.js .con-cerrar{display:flex;align-items:center;justify-content:center;position:absolute;top:8px;right:8px;width:36px;height:36px;border-radius:50%;background:rgba(112,41,60,.09);color:var(--bordo);font-size:22px;line-height:1}
+.js .con-fondo .con-caja{opacity:0;visibility:hidden;transform:scale(.78);transition:opacity .45s ease,transform .8s cubic-bezier(.16,1,.3,1),visibility 0s .8s}
+.js .con-fondo.abre .con-caja{opacity:1;visibility:visible;transform:none;transition:opacity .7s ease,transform 1.1s cubic-bezier(.16,1,.3,1),visibility 0s}
+@media(prefers-reduced-motion:reduce){.js .con-fondo .con-caja,.js .con-fondo.abre .con-caja{transition:none}}

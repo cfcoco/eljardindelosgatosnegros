@@ -10,7 +10,7 @@ import esbuild from 'esbuild';
 import sharp from 'sharp';
 import * as im from './imagenes.mjs';
 import { extrasDossier } from '../src/compartido/extras.mjs';
-import { renderDossier, mediosDossier, seccionesMenu, paginasDossier, rutaPagina } from '../src/dossier/plantilla.mjs';
+import { renderDossier, mediosDossier, seccionesMenu, paginasDossier, paginasOcultas, rutaPagina } from '../src/dossier/plantilla.mjs';
 
 export const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(RAIZ, '.cache');
@@ -227,7 +227,7 @@ export async function construirDossier() {
     if (!/^[a-z0-9-]+$/.test(p.slug || '')) throw new Error(`recorrido.paginas: el slug "${p.slug}" tiene que ser minúsculas, números y guiones`);
     await salida.fijo(`${p.slug}/index.html`, Buffer.from(renderDossier(c, sitio, ctx, p)));
   }
-  await extrasDossier(salida, sitio, { hashScriptInicial: hashScriptInicial(), ctx, secciones: seccionesMenu(c), rutas: ['/', ...paginas.map((p) => rutaPagina(p.slug))] });
+  await extrasDossier(salida, sitio, { hashScriptInicial: hashScriptInicial(), ctx, secciones: seccionesMenu(c), ocultas: paginasOcultas(c).map((p) => p.slug), rutas: ['/', ...paginas.map((p) => rutaPagina(p.slug))] });
   return salida;
 }
 
