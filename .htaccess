@@ -19,6 +19,8 @@ RedirectMatch 404 /\.(?!well-known/)
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} !^eljardindelosgatosnegros.com.ar$ [NC]
   RewriteRule ^ https://eljardindelosgatosnegros.com.ar%{REQUEST_URI} [L,R=301]
+  # Página oculta por ahora (se puede volver a activar): redirección temporal
+  RewriteRule ^detalles(/.*)?$ /sobre-el-club/ [L,R=302]
 </IfModule>
 
 # Página de error propia
