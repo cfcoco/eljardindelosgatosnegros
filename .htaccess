@@ -19,6 +19,7 @@ RedirectMatch 404 /\.(?!well-known/)
   RewriteCond %{HTTPS} !=on [OR]
   RewriteCond %{HTTP_HOST} !^bios.eljardindelosgatosnegros.com.ar$ [NC]
   RewriteRule ^ https://bios.eljardindelosgatosnegros.com.ar/ [L,R=301]
+
 </IfModule>
 
 # Página de error propia
