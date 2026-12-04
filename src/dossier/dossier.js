@@ -29,7 +29,7 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
     app.querySelectorAll('.telon .rv').forEach(function (e) { e.classList.add('in'); });
     fotos = Array.prototype.filter.call(fotos, function (e) { return !e.closest('.manif') && !e.closest('.telon'); });
     var textos = app.querySelectorAll('.text > *:not(.steps), .text .steps > li, .seguir .card, .seguir .volver, .contacto .cta, .contacto .cta-sub, .contacto .mensaje, .pie .contact > *, .pie .phrase');
-    textos = Array.prototype.filter.call(textos, function (e) { return !e.closest('.con-fondo') && !e.closest('.manif') && !e.classList.contains('escribe') && !e.classList.contains('suben'); });
+    textos = Array.prototype.filter.call(textos, function (e) { return !e.closest('.con-fondo') && !e.closest('.manif') && !e.classList.contains('escribe') && !e.classList.contains('suben') && !e.classList.contains('faq-lista'); });
     if (reduce || !hasIO) {
       fotos.forEach(function (e) { e.classList.add('in'); });
       return;
@@ -95,7 +95,8 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
 
   /* ---------- los videos solo corren cuando están en pantalla ---------- */
   function vigilarVideos() {
-    var videos = app.querySelectorAll('video');
+    /* los stickers de a uno se manejan solos */
+    var videos = [].filter.call(app.querySelectorAll('video'), function (v) { return !v.closest('.peg'); });
     var play = function (v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); };
     if (!hasIO) { videos.forEach(play); return; }
     var io = new IntersectionObserver(function (es) {
@@ -150,7 +151,7 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
      mientras el dedo está apoyado, como en la página de links. Un solo oyente para todo, así también vale
      para los botones que arma el formulario después. Las preguntas y los ciclos mueven todo el recuadro. */
   function vigilarToques() {
-    var TOCABLES = '.card, .contact a, .btn, .encuentro .cta, .encuentro button, .contacto .enviar, .contacto .faq-link, .menu-btn, .menu a, .seguir .volver, .top .home, .faq summary, .cic .cabeza, .cookies button, .pie .contact a';
+    var TOCABLES = '.card, .contact a, .btn, .encuentro .cta, .encuentro button, .contacto .enviar, .faq-ir, .menu-btn, .menu a, .seguir .volver, .top .home, .faq summary, .cic .cabeza, .cookies button, .pie .contact a';
     var activo = null;
     function soltar() {
       var el = activo; activo = null;
@@ -292,22 +293,98 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
   function iniciarTelon() {
     var telon = app.querySelector('.telon');
     if (!telon || reduce) return;
-    var desde = Date.now() + 2200, espera = null;
+    var desde = Date.now() + 2000, espera = null, subio = 0;
     var ver = function () {
       var quiere = (window.pageYOffset || 0) > 20;
       if (quiere && Date.now() < desde) { if (!espera) espera = setTimeout(function () { espera = null; ver(); }, desde - Date.now() + 20); return; }
+      if (quiere !== telon.classList.contains('sube')) subio = quiere ? Date.now() : 0;
       telon.classList.toggle('sube', quiere);
     };
     window.addEventListener('scroll', ver, { passive: true });
     ver();
+    /* la foto se pide de entrada, para que al subir ya esté dibujada */
+    var img = telon.querySelector('.wrap img');
+    if (img && img.decode) img.decode().catch(function () {});
+    /* recién se puede seguir cuando la foto terminó de subir y se la pudo mirar */
+    ruedaPorPantallas(telon, function () { return subio > 0 && Date.now() - subio > 2600; });
   }
 
-  /* ---------- bienvenida: el afiche a toda la pantalla, oscurecido; apenas se baja pasa directo a media pantalla, en color ---------- */
+  /* Con la ruedita (o el panel de la notebook) cada movimiento pasa una pantalla entera: portada, foto completa
+     y bienvenida; nunca queda la foto cortada a la mitad ni se saltea si se gira dos veces seguidas (Luz, 4/12/2026).
+     Con el dedo se baja como siempre. */
+  function ruedaPorPantallas(telon, fotoVista) {
+    if (!window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+    var andando = false, tragando = false, ultima = 0;
+    var deslizar = function (a, z, ms) {
+      var t0 = null; andando = true;
+      var raiz = doc.documentElement; raiz.style.scrollBehavior = 'auto';
+      var paso = function (t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        window.scrollTo(0, a + (z - a) * e);
+        if (k < 1) requestAnimationFrame(paso); else { andando = false; raiz.style.scrollBehavior = ''; }
+      };
+      requestAnimationFrame(paso);
+    };
+    /* salto sin recorrido (portada y foto están en el mismo lugar: lo que se ve moverse es la foto) */
+    var saltar = function (a, z) { deslizar(a, z, 60); andando = true; setTimeout(function () { andando = false; }, 900); };
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      var ahora = Date.now(), sigue = ahora - ultima < 220;
+      ultima = ahora;
+      if (!sigue && !andando) tragando = false;
+      var y = window.pageYOffset || 0, fin = telon.offsetTop + telon.offsetHeight, medio = Math.round((telon.offsetHeight - window.innerHeight) / 2);
+      var abajo = e.deltaY > 0;
+      if (candado.activo()) { tragando = true; e.preventDefault(); return; }
+      if (!andando && !tragando && (y > fin + 4 || (abajo && y >= fin - 4) || (!abajo && y <= 0))) return;
+      e.preventDefault();
+      if (andando || tragando) return;
+      if (abajo) {
+        if (y < medio - 4) { tragando = true; saltar(y, medio); }
+        else if (fotoVista()) { tragando = true; deslizar(y, fin, 1200); }
+      } else {
+        tragando = true;
+        if (y > medio + 4) deslizar(y, medio, 1100); else saltar(y, 0);
+      }
+    }, { passive: false });
+  }
+
+  /* ---------- pantalla quieta mientras dura una transición: no se puede seguir bajando hasta que termine ---------- */
+  var candado = (function () {
+    var puesto = false, red = null, raiz = doc.documentElement;
+    var frenar = function (e) { if (puesto && e.cancelable) e.preventDefault(); };
+    var esTactil = !!(window.matchMedia && matchMedia('(hover:none)').matches);
+    window.addEventListener('wheel', frenar, { passive: false });
+    window.addEventListener('touchmove', frenar, { passive: false });
+    doc.addEventListener('keydown', function (e) {
+      if (!puesto || ['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'End', 'Home'].indexOf(e.key) < 0) return;
+      if (e.target.closest && e.target.closest('a,button,input,textarea,select,summary')) return;
+      e.preventDefault();
+    });
+    var sacar = function () { puesto = false; clearTimeout(red); if (esTactil) raiz.style.overflow = ''; };
+    return {
+      poner: function (y) {
+        puesto = true;
+        var antes = raiz.style.scrollBehavior;
+        /* en el celu esto además corta el envión que traiga el dedo */
+        if (esTactil) raiz.style.overflow = 'hidden';
+        if (y !== null && y !== undefined) { raiz.style.scrollBehavior = 'auto'; window.scrollTo(0, y); raiz.style.scrollBehavior = antes; }
+        clearTimeout(red); red = setTimeout(sacar, 7000);
+      },
+      sacar: sacar,
+      activo: function () { return puesto; },
+    };
+  })();
+
+  /* ---------- bienvenida: el afiche a toda la pantalla, oscurecido. Al llegar se escribe la frase, sube el saludo y la foto
+     se acomoda a un costado, todo seguido; recién cuando termina se puede seguir bajando (Luz, 4/12/2026) ---------- */
   function iniciarEncoge() {
     var sec = app.querySelector('.encoge');
     if (!sec || reduce) return;
     var escena = sec.querySelector('.enc-escena'), foto = sec.querySelector('.enc-foto'), texto = sec.querySelector('.text');
-    var chica = false, relojes = [];
+    var frase = sec.querySelector('.escribe');
+    var chica = false, corre = false, relojes = [], desde = 0;
+    var soltarRelojes = function () { relojes.forEach(clearTimeout); relojes = []; };
     var medidas = function () {
       var W = escena.clientWidth, H = escena.clientHeight, movil = W < 860;
       /* termina pegada a los bordes: abajo en celu, a la derecha en compu */
@@ -315,49 +392,180 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
       foto.style.left = x + 'px'; foto.style.top = y + 'px';
       foto.style.width = (W - x) + 'px'; foto.style.height = (H - y) + 'px';
     };
-    var cambiar = function (a) {
-      chica = a;
-      relojes.forEach(clearTimeout);
-      sec.classList.toggle('chica', a);
+    var achicar = function () {
+      if (chica) return;
+      soltarRelojes();
+      chica = true;
+      sec.classList.add('chica');
       texto.classList.add('cambia');
       medidas();
       relojes = [
-        setTimeout(function () { sec.classList.toggle('clara', a); }, a ? 260 : 380),
-        setTimeout(function () { texto.classList.remove('cambia'); }, a ? 520 : 440)
+        setTimeout(function () { sec.classList.add('clara'); }, 260),
+        setTimeout(function () { texto.classList.remove('cambia'); }, 520),
+        setTimeout(function () { corre = false; candado.sacar(); }, 1150)
       ];
+    };
+    /* ya terminada, sin movimiento (se llegó desde más abajo) */
+    var puesta = function () {
+      soltarRelojes(); corre = false; chica = true;
+      sec.classList.add('sin-paso', 'chica', 'clara', 'va');
+      if (frase) frase.classList.add('va');
+      texto.classList.remove('cambia'); medidas();
+      setTimeout(function () { sec.classList.remove('sin-paso'); }, 80);
+    };
+    var grande = function () {
+      soltarRelojes(); if (corre) candado.sacar(); corre = false; chica = false;
+      sec.classList.add('sin-paso'); sec.classList.remove('chica', 'clara'); texto.classList.remove('cambia'); medidas();
+      setTimeout(function () { sec.classList.remove('sin-paso'); }, 80);
+    };
+    /* cuánto tarda en escribirse la frase y subir el saludo (lo dicen los retrasos de cada palabra) */
+    var duraEscritura = function () {
+      var fin = 0;
+      [].forEach.call(sec.querySelectorAll('.pal, .sube'), function (p) {
+        fin = Math.max(fin, (parseFloat(p.style.getPropertyValue('--d')) || 0) + (parseFloat(p.style.getPropertyValue('--t')) || 0.5));
+      });
+      return fin * 1000;
+    };
+    var arrancar = function (y) {
+      desde = Date.now(); corre = true;
+      candado.poner(y);
+      if (frase && !frase.classList.contains('va')) { frase.t0 = desde; frase.classList.add('va'); }
+      sec.classList.add('va');
+      /* si la frase ya venía escribiéndose mientras subía la pantalla, se descuenta ese rato */
+      var llevaba = frase && frase.t0 ? desde - frase.t0 : 0;
+      relojes = [setTimeout(achicar, Math.max(500, duraEscritura() - llevaba + 250))];
     };
     var ver = function () {
       var r = sec.getBoundingClientRect(), alto = escena.clientHeight;
-      if (!chica && -r.top > alto * 0.04) cambiar(true);
-      else if (chica && -r.top < alto * 0.01) cambiar(false);
+      if (corre) return;
+      if (!chica) {
+        if (r.top < -alto * 0.6) puesta();
+        else if (r.top <= alto * 0.03) arrancar(Math.round(r.top + (window.pageYOffset || 0)));
+      } else if (r.top > alto * 0.75) grande();
     };
     window.addEventListener('scroll', ver, { passive: true });
     window.addEventListener('resize', function () { medidas(); ver(); });
+    /* si insiste mientras se escribe, la foto se acomoda ya; recién después se puede seguir */
+    var apuro = function () { if (corre && !chica) achicar(); };
+    var ultima = 0;
+    window.addEventListener('wheel', function (e) {
+      var ahora = Date.now(), nuevo = ahora - ultima > 320; ultima = ahora;
+      if (corre && nuevo && e.deltaY > 0 && ahora - desde > 900) apuro();
+    }, { passive: true });
+    window.addEventListener('touchstart', function () { if (corre && Date.now() - desde > 900) apuro(); }, { passive: true });
     medidas(); ver();
   }
 
-  /* ---------- frase que, al bajar, deja su lugar a la foto ---------- */
+  /* ---------- stickers animados de a uno: pasan solos; con las flechas, tocando o deslizando van más rápido (Luz, 4/12/2026) ---------- */
+  function iniciarPegatinas() {
+    var caja = app.querySelector('.peg');
+    if (!caja) return;
+    var figuras = [].slice.call(caja.querySelectorAll('.pg')), rayas = [].slice.call(caja.querySelectorAll('.peg-rayas button'));
+    var escena = caja.querySelector('.peg-escena'), i = 0, reloj = null, visto = !hasIO;
+    var play = function (v) { if (!v || reduce) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); };
+    var seguir = function () {
+      clearTimeout(reloj);
+      caja.classList.remove('corre');
+      if (!visto || reduce) return;
+      void caja.offsetWidth;
+      caja.classList.add('corre');
+      reloj = setTimeout(function () { ir(i + 1); }, 4500);
+    };
+    var ir = function (k) {
+      var n = figuras.length, antes = figuras[i], atras = k < i;
+      k = (k + n) % n;
+      if (k !== i) {
+        caja.classList.toggle('atras', atras);
+        antes.classList.remove('on'); antes.classList.add('sale');
+        setTimeout(function () { antes.classList.remove('sale'); var v = antes.querySelector('video'); if (v && !antes.classList.contains('on')) { v.pause(); v.currentTime = 0; } }, 520);
+        i = k;
+        figuras[i].classList.add('on');
+        rayas.forEach(function (r, x) { r.classList.toggle('on', x === i); });
+      }
+      if (visto) play(figuras[i].querySelector('video'));
+      seguir();
+    };
+    caja.querySelector('.peg-fl.ant').addEventListener('click', function () { ir(i - 1); });
+    caja.querySelector('.peg-fl.sig').addEventListener('click', function () { ir(i + 1); });
+    rayas.forEach(function (r, x) { r.addEventListener('click', function () { ir(x); }); });
+    var x0 = null, y0 = 0;
+    escena.addEventListener('pointerdown', function (e) { x0 = e.clientX; y0 = e.clientY; });
+    escena.addEventListener('pointercancel', function () { x0 = null; });
+    escena.addEventListener('pointerup', function (e) {
+      if (x0 === null) return;
+      var dx = e.clientX - x0, dy = e.clientY - y0, r = escena.getBoundingClientRect(); x0 = null;
+      if (Math.abs(dx) > 36) ir(dx < 0 ? i + 1 : i - 1);
+      else if (Math.abs(dy) < 12) ir(e.clientX - r.left < r.width / 2 ? i - 1 : i + 1);
+    });
+    if (hasIO) new IntersectionObserver(function (es) {
+      var e = es[es.length - 1], ahora = e.isIntersecting && e.intersectionRatio >= 0.3;
+      if (ahora === visto) return;
+      visto = ahora;
+      if (visto) { play(figuras[i].querySelector('video')); seguir(); }
+      else { clearTimeout(reloj); caja.classList.remove('corre'); figuras.forEach(function (f) { var v = f.querySelector('video'); if (v) v.pause(); }); }
+    }, { threshold: [0, 0.3] }).observe(caja);
+    else seguir();
+  }
+
+  /* ---------- la aclaración con los lentes: aparece al pasar y se va enseguida ---------- */
+  function iniciarFugaz() {
+    var el = app.querySelector('.inter-banda .text.inter');
+    if (!el || reduce) return;
+    var pedido = false;
+    var paso = function () {
+      pedido = false;
+      var r = el.parentNode.getBoundingClientRect(), alto = window.innerHeight || 1, c = (r.top + r.height / 2) / alto;
+      var v = Math.max(0, Math.min(1, (1.02 - c) / 0.2, (c - 0.2) / 0.16));
+      el.style.opacity = v.toFixed(3);
+      el.style.translate = '0 ' + ((1 - v) * (c < 0.5 ? -34 : 34)).toFixed(1) + 'px';
+    };
+    var pedir = function () { if (!pedido) { pedido = true; requestAnimationFrame(paso); } };
+    window.addEventListener('scroll', pedir, { passive: true });
+    window.addEventListener('resize', pedir);
+    paso();
+  }
+
+  /* ---------- los dibujos pasan de a uno mientras se ven ---------- */
+  function iniciarDibujos() {
+    var caja = app.querySelector('.inter-stk.dibujos');
+    if (!caja || reduce || !hasIO) return;
+    var d = caja.children, k = 0, reloj = null;
+    var paso = function () {
+      var antes = d[k]; k = (k + 1) % d.length;
+      [].forEach.call(d, function (x) { x.classList.remove('va'); });
+      antes.classList.remove('on'); antes.classList.add('va'); d[k].classList.add('on');
+    };
+    new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { if (!reloj) reloj = setInterval(paso, 1700); } else { clearInterval(reloj); reloj = null; }
+    }).observe(caja);
+  }
+
+  /* ---------- frase que, al bajar, deja su lugar a la foto (o, con `antes`, foto que deja su lugar a la frase) ---------- */
   function iniciarFrase() {
     var sec = app.querySelector('.ff');
     if (!sec) return;
-    var escena = sec.querySelector('.ff-escena'), foto = sec.querySelector('.ff-foto');
+    var escena = sec.querySelector('.ff-escena'), foto = sec.querySelector('.ff-foto'), antes = sec.classList.contains('antes');
     if (reduce || !hasIO || !foto) { sec.classList.add('ver'); return; }
-    var desde = 0, espera = null;
+    var desde = 0, espera = null, visto = false;
+    var pasar = function (si) {
+      if (antes) { sec.classList.toggle('ver', si); sec.classList.toggle('cambia', si); } else sec.classList.toggle('foto', si);
+    };
     new IntersectionObserver(function (es) {
       es.forEach(function (x) {
-        if (x.intersectionRatio >= 0.4 && !sec.classList.contains('ver')) { sec.classList.add('ver'); desde = Date.now(); ver(); }
-        else if (!x.isIntersecting) { sec.classList.remove('ver', 'foto'); }
+        if (x.intersectionRatio >= 0.4 && !visto) { visto = true; if (!antes) sec.classList.add('ver'); desde = Date.now(); ver(); }
+        else if (!x.isIntersecting) { visto = false; sec.classList.remove('ver', 'foto', 'cambia'); }
       });
     }, { threshold: [0, 0.4] }).observe(escena);
     function ver() {
+      if (!visto) return;
       var fija = parseFloat(getComputedStyle(escena).top) || 0;
       var recorrido = Math.max(1, sec.offsetHeight - escena.offsetHeight), t = (fija - sec.getBoundingClientRect().top) / recorrido;
       if (t > 0.3) {
-        /* la frase se queda un momento aunque se baje de golpe */
-        var falta = desde + 1400 - Date.now();
+        /* lo primero se queda un momento aunque se baje de golpe */
+        var falta = desde + (antes ? 900 : 1400) - Date.now();
         if (falta > 0) { if (!espera) espera = setTimeout(function () { espera = null; ver(); }, falta + 20); return; }
-        sec.classList.add('foto');
-      } else if (t < 0.18) sec.classList.remove('foto');
+        pasar(true);
+      } else if (t < 0.18) pasar(false);
     }
     window.addEventListener('scroll', ver, { passive: true });
   }
@@ -402,21 +610,10 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
     });
   }
 
-  /* ---------- la cabecita del mouse pestañea, con el mismo ritmo que el isologo ---------- */
-  function iniciarPestaneo() {
-    if (reduce || !window.matchMedia || !matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-    var raiz = doc.documentElement, tiempos = [2000, 2300, 700, 1600], n = 0;
-    (function seguir() {
-      setTimeout(function () {
-        raiz.classList.add('pestanea');
-        setTimeout(function () { raiz.classList.remove('pestanea'); seguir(); }, 170);
-      }, tiempos[n++ % tiempos.length]);
-    })();
-  }
-
   /* ---------- Alianzas: las propuestas pasan de a una (solas mientras se ven, tocando o deslizando) ---------- */
   function iniciarPase() {
     [].forEach.call(app.querySelectorAll('.pase'), function (caja) {
+      var fotos = caja.closest('section').querySelectorAll('.pase-foto .pf');
       var items = caja.querySelectorAll('.pase-lista li'), rayas = caja.querySelectorAll('.pase-rayas button'), escena = caja.querySelector('.pase-escena');
       var i = 0, reloj = null, aLaVista = false, encima = false, x0 = null;
       var programar = function () {
@@ -441,6 +638,7 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
           antes.style.transform = 'translateX(' + (-70 * lado) + 'px)';
           rayas[i].classList.remove('on');
           rayas[sig].classList.add('on');
+          if (fotos.length > sig) { fotos[i].classList.remove('on'); fotos[sig].classList.add('on'); }
           i = sig;
         }
         programar();
@@ -467,47 +665,164 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
 
   /* ---------- Alianzas: primero la foto tal cual; después el formulario aparece encima, en el medio ---------- */
   function iniciarFormaFoto() {
-    var s = app.querySelector('.contacto.con-fondo');
-    if (!s) return;
-    var reloj = null, cerrado = false;
-    var parar = function () { clearTimeout(reloj); reloj = null; };
-    var abrir = function () { parar(); cerrado = false; s.classList.add('abre'); };
+    [].forEach.call(app.querySelectorAll('.con-fondo'), formaSobreFoto);
+  }
+  /* Apenas se roza la foto al bajar, la pantalla se acomoda sola, la foto se mueve como un video (Preguntas frecuentes)
+     y aparece el formulario encima (Luz, 4/12/2026). */
+  function formaSobreFoto(s) {
+    var video = !!s.querySelector('.con-foto-atras.video'), relojes = [], cerrado = false, llego = false, corre = false, antes = window.pageYOffset || 0;
+    var soltarRelojes = function () { relojes.forEach(clearTimeout); relojes = []; };
+    var terminar = function () { if (corre) { corre = false; candado.sacar(); } };
+    var abrir = function () { cerrado = false; llego = true; s.classList.remove('cerrado'); s.classList.add('rueda', 'abre'); };
     var ocupado = function () {
-      return [].some.call(s.querySelectorAll('.mensaje input:not(.hp), .mensaje textarea'), function (c) { return c.value || c === doc.activeElement; });
+      return !!s.querySelector('.encuentro .dots, .encuentro .ok') || [].some.call(s.querySelectorAll('input:not(.hp), textarea'), function (c) { return c.value || c === doc.activeElement; });
     };
     s.querySelector('.con-abrir').addEventListener('click', abrir);
-    s.querySelector('.con-foto-atras').addEventListener('click', abrir);
-    s.querySelector('.con-cerrar').addEventListener('click', function () { parar(); cerrado = true; s.classList.remove('abre'); });
-    if (reduce || !hasIO) { abrir(); return; }
-    var pasos = [];
-    for (var n = 0; n <= 20; n++) pasos.push(n / 20);
-    new IntersectionObserver(function (es) {
-      var e = es[es.length - 1];
-      if (!e.isIntersecting) { parar(); cerrado = false; if (!ocupado()) s.classList.remove('abre'); return; }
-      if (s.classList.contains('abre') || cerrado) return;
-      if (e.intersectionRect.height / Math.min(e.boundingClientRect.height, window.innerHeight || 1) >= 0.8) { if (!reloj) reloj = setTimeout(abrir, 1700); }
-      else parar();
-    }, { threshold: pasos }).observe(s);
+    s.querySelector('.con-foto-atras').addEventListener('click', function () { if (!corre) abrir(); });
+    s.querySelector('.con-cerrar').addEventListener('click', function () { soltarRelojes(); terminar(); cerrado = true; s.classList.remove('abre'); s.classList.add('cerrado'); });
+    if (reduce) { abrir(); return; }
+    var acomodar = function (z, ms) {
+      var a = window.pageYOffset || 0, t0 = null, raiz = doc.documentElement;
+      var paso = function (t) {
+        if (t0 === null) t0 = t;
+        var k = Math.min(1, (t - t0) / ms), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+        raiz.style.scrollBehavior = 'auto';
+        window.scrollTo(0, a + (z - a) * e);
+        if (k < 1) requestAnimationFrame(paso); else raiz.style.scrollBehavior = '';
+      };
+      requestAnimationFrame(paso);
+    };
+    var mostrar = function () {
+      soltarRelojes();
+      s.classList.add('abre');
+      relojes = [setTimeout(terminar, 900)];
+    };
+    var arrancar = function () {
+      llego = true; corre = true;
+      candado.poner(null);
+      var tope = doc.documentElement.scrollHeight - window.innerHeight;
+      acomodar(Math.min(tope, Math.round(s.getBoundingClientRect().top + (window.pageYOffset || 0))), 900);
+      relojes = [setTimeout(function () { s.classList.add('rueda'); }, 250), setTimeout(mostrar, video ? 2300 : 1500)];
+    };
+    var ver = function () {
+      var y = window.pageYOffset || 0, bajando = y > antes; antes = y;
+      if (corre) return;
+      var r = s.getBoundingClientRect(), alto = window.innerHeight || 1;
+      if (r.top > alto * 0.98 || r.bottom < alto * 0.02) {
+        /* salió de la pantalla: la próxima vez vuelve a pasar */
+        if (llego && !ocupado()) { soltarRelojes(); llego = false; cerrado = false; s.classList.remove('abre', 'rueda', 'cerrado'); }
+        return;
+      }
+      if (llego || cerrado) return;
+      if (video) {
+        /* recién cuando la foto ya ocupa media pantalla: antes se llevaba la página mientras todavía se miraba lo de arriba (ciclos, preguntas) */
+        if (bajando && r.top < alto * 0.5 && r.top > -alto * 0.25) arrancar();
+        else if (r.top <= alto * 0.25) abrir();
+      } else if (r.top <= alto * 0.5) {
+        /* la remera (Alianzas): un momento para verla y aparece el formulario */
+        if (!relojes.length) relojes = [setTimeout(function () { relojes = []; abrir(); }, 900)];
+      } else soltarRelojes();
+    };
+    window.addEventListener('scroll', ver, { passive: true });
+    ver();
   }
 
-  /* ---------- foto del costado que gira y muestra otra (manifiesto de Sobre el club) ---------- */
-  function iniciarVolteo() {
-    app.querySelectorAll('.side.volteo').forEach(function (f) {
-      f.setAttribute('tabindex', '0');
-      f.setAttribute('role', 'button');
-      f.setAttribute('aria-label', 'Dar vuelta la foto');
-      f.setAttribute('aria-pressed', 'false');
-      var alternar = function () { f.setAttribute('aria-pressed', f.classList.toggle('dado') ? 'true' : 'false'); };
-      f.addEventListener('click', alternar);
-      f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(); } });
+
+  /* ---------- los ciclos y las preguntas entran de a uno, desde la izquierda; si aparecen varios juntos, uno detrás del otro ---------- */
+  function iniciarCascada(selector, paso) {
+    var lista = [].slice.call(app.querySelectorAll(selector));
+    if (reduce || !hasIO || !lista.length) return;
+    var libre = 0; /* momento en que puede empezar el siguiente */
+    var entra = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        var el = x.target;
+        if (!x.isIntersecting || el.classList.contains('ya')) return;
+        var ahora = Date.now(), cuando = Math.max(ahora, libre), espera = cuando - ahora;
+        libre = cuando + paso;
+        el.style.transitionDelay = espera + 'ms';
+        el.classList.add('ya');
+        el._listo = setTimeout(function () { el.style.transitionDelay = ''; el.classList.add('listo'); }, espera + 1250);
+      });
+    }, { rootMargin: '0px 0px -12% 0px' });
+    var sale = new IntersectionObserver(function (es) {
+      es.forEach(function (x) {
+        var el = x.target;
+        if (x.isIntersecting || !el.classList.contains('ya')) return;
+        clearTimeout(el._listo); el.style.transitionDelay = ''; el.classList.remove('ya', 'listo');
+      });
     });
+    lista.forEach(function (el) {
+      el.classList.add('cae');
+      entra.observe(el); sale.observe(el);
+    });
+  }
+
+  /* ---------- preguntas frecuentes: la foto aparece primero; apenas se baja se va y en su lugar quedan las preguntas (Luz, 4/12/2026) ----------
+     Mientras la foto está puesta la página no se mueve: el primer movimiento (dedo, ruedita, teclas o un toque) la levanta.
+     Estando arriba de todo, un movimiento nuevo hacia arriba la vuelve a bajar. */
+  function iniciarCortina() {
+    var c = app.querySelector('.cortina');
+    if (!c) return false;
+    var raiz = doc.documentElement;
+    if (reduce || !hasIO) { c.classList.remove('cortina'); return false; }
+    var arriba = true, quieto = 0, ultima = 0, gesto = false, cascada = false, toque = null;
+    var y = function () { return window.pageYOffset || 0; };
+    var medir = function () { c.style.setProperty('--alto', Math.max(320, window.innerHeight - c.offsetTop) + 'px'); };
+    var preguntas = function () {
+      if (cascada) return;
+      cascada = true;
+      raiz.classList.remove('cortina-espera');
+      iniciarCascada('.faq details', 130);
+    };
+    var poner = function (v) {
+      arriba = v;
+      c.classList.toggle('ida', !v);
+      quieto = Date.now() + 950; gesto = true;
+      if (!v) setTimeout(preguntas, 420);
+    };
+    var bajar = function () { if (arriba) poner(false); };
+    var volver = function () { if (!arriba && y() <= 0) poner(true); };
+    medir();
+    window.addEventListener('resize', medir);
+    raiz.classList.add('con-cortina');
+    if (y() > 10 || (location.hash && location.hash !== '#inicio')) {
+      /* se llegó a un punto de más abajo: la foto ya queda levantada */
+      arriba = false; cascada = true; c.classList.add('sin-paso', 'ida');
+      setTimeout(function () { c.classList.remove('sin-paso'); }, 100);
+    } else {
+      raiz.classList.add('cortina-espera');
+      [].forEach.call(app.querySelectorAll('.faq details'), function (d) { d.classList.add('cae'); });
+    }
+    c.addEventListener('click', bajar);
+    window.addEventListener('scroll', function () { if (arriba && y() > 10) bajar(); }, { passive: true });
+    window.addEventListener('wheel', function (e) {
+      if (e.ctrlKey || !e.deltaY || (e.target.closest && e.target.closest('.menu'))) return;
+      var ahora = Date.now(), sigue = ahora - ultima < 180;
+      ultima = ahora;
+      if (arriba) { e.preventDefault(); if (e.deltaY > 0 && !(gesto && (sigue || ahora < quieto))) bajar(); return; }
+      if (gesto && (sigue || ahora < quieto)) { e.preventDefault(); return; }
+      gesto = false;
+      if (e.deltaY < 0 && !sigue && y() <= 0) { e.preventDefault(); volver(); }
+    }, { passive: false });
+    window.addEventListener('touchstart', function (e) { toque = { y: e.touches[0].clientY, s: y(), arriba: arriba }; }, { passive: true });
+    window.addEventListener('touchmove', function (e) { if (toque && toque.arriba && e.touches[0].clientY - toque.y < -24) bajar(); }, { passive: true });
+    window.addEventListener('touchend', function (e) {
+      if (toque && !toque.arriba && toque.s <= 0 && e.changedTouches[0].clientY - toque.y > 90) volver();
+      toque = null;
+    }, { passive: true });
+    doc.addEventListener('keydown', function (e) {
+      if (!arriba || ['ArrowDown', 'PageDown', ' ', 'End'].indexOf(e.key) < 0 || (e.target.closest && e.target.closest('a,button,input,textarea,select,summary'))) return;
+      e.preventDefault(); bajar();
+    });
+    doc.addEventListener('focusin', function (e) { if (arriba && e.target.closest && e.target.closest('.faq,.sumate,.pie')) bajar(); });
+    return true;
   }
 
   /* ---------- aire: títulos y bloques que se van desvaneciendo al salir de la pantalla y vuelven a aparecer, atados a la ruedita o al dedo ---------- */
   function iniciarAire() {
     if (reduce) return;
-    var lista = [].slice.call(app.querySelectorAll('.text .big-phrase, .text .lead, .text > .eyebrow, .text > p:not(.note), .manif blockquote, .cic-cab, .faq h2, .f-bento li, .contacto .cta, .contacto .cta-sub'));
-    lista = lista.filter(function (e) { return !e.classList.contains('escribe') && !e.closest('.escribe') && !e.closest('.encoge') && !e.closest('.con-pase') && !e.closest('.con-fondo'); });
+    var lista = [].slice.call(app.querySelectorAll('.text .big-phrase, .text .lead, .text > .eyebrow, .text > p:not(.note), .cic-cab, .faq h2, .contacto .cta, .contacto .cta-sub'));
+    lista = lista.filter(function (e) { return !e.classList.contains('escribe') && !e.closest('.escribe') && !e.closest('.encoge') && !e.closest('.con-pase') && !e.closest('.con-fondo') && !e.closest('.inter-banda') && !e.closest('.con-peg'); });
     if (!lista.length) return;
     lista.forEach(function (e) { e.classList.add('aire'); });
     var vistos = lista.map(function () { return null; });
@@ -553,7 +868,7 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
       es.forEach(function (x) {
         var frase = x.target, sec = frase.closest('section');
         if (x.intersectionRatio >= 0.5 && !frase.classList.contains('va')) {
-          frase.classList.add('va'); sec.classList.add('va');
+          frase.t0 = Date.now(); frase.classList.add('va'); sec.classList.add('va');
           [].forEach.call(sec.querySelectorAll('.descubre'), function (f) {
             setTimeout(function () { verFoto.observe(f); }, 1000 * parseFloat(f.getAttribute('data-espera') || 0));
           });
@@ -570,17 +885,20 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
   iniciarAnotate();
   iniciarMensaje();
   iniciarCiclos();
+  iniciarCascada('.cic .ciclo', 420);
+  if (!iniciarCortina()) iniciarCascada('.faq details', 130);
   iniciarGiros();
   iniciarEncoge();
+  iniciarPegatinas();
+  iniciarFugaz();
+  iniciarDibujos();
   iniciarFrase();
   iniciarTitulos();
   iniciarRolido();
-  iniciarPestaneo();
   iniciarPase();
   iniciarFormaFoto();
   iniciarEscritura();
   iniciarAire();
-  iniciarVolteo();
   iniciarTelon();
   iniciarMedicion(app.getAttribute('data-med'));
   ajustarCreditos();

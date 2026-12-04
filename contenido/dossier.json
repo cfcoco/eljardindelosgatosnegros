@@ -18,7 +18,7 @@
         "boton": "Conocer más sobre el club",
         "seo": {
           "titulo": "Sobre el club de lectura en Córdoba · El Jardín de los Gatos Negros",
-          "descripcion": "Cómo es nuestro club de lectura en Villa Allende, Córdoba: manifiesto, encuentros en cafés, mesas de 5 a 10 personas y los ciclos de lectura."
+          "descripcion": "Club de lectura en Villa Allende, Sierras Chicas, Córdoba, para mayores de 18: encuentros en cafés, mesas de 5 a 10 personas y ciclos."
         }
       },
       {
@@ -27,7 +27,7 @@
         "theme": "bordo",
         "eb": "Además, tenemos merch",
         "phrase": "Mirá lo que te podés llevar",
-        "boton": "Quiero ver",
+        "boton": "¡Quiero ver!",
         "seo": {
           "titulo": "Merch y detalles del club de lectura · El Jardín de los Gatos Negros",
           "descripcion": "Señaladores, stickers, libretas, bolsas y sorteos de El Jardín de los Gatos Negros, club de lectura en Villa Allende, Córdoba."
@@ -39,12 +39,11 @@
       {
         "slug": "alianzas",
         "nombre": "Alianzas",
-        "theme": "bordo",
-        "mk": "gato",
+        "theme": "negro",
         "phrase": "Ser parte del jardín",
         "eb": "Alianzas & colaboraciones",
-        "body": "¿Tenés una idea o una propuesta para hacer crecer el club? Tenemos un lugar para vos.",
-        "boton": "Quiero colaborar",
+        "body": "¿Tenés una idea o una propuesta para hacer crecer el club? Hay un lugar para vos.",
+        "boton": "¡Quiero colaborar!",
         "seo": {
           "titulo": "Alianzas y colaboraciones · Club de lectura en Córdoba",
           "descripcion": "Escritores, editoriales, librerías y cafés de Córdoba: cómo colaborar con El Jardín de los Gatos Negros, club de lectura en Villa Allende."
@@ -71,7 +70,8 @@
           "src": "img/senalador-sol.jpg",
           "alt": "Señalador con forma de gato sobre un libro abierto, al sol"
         }
-      ]
+      ],
+      "pos": "50% 62%"
     },
     {
       "id": "b2",
@@ -97,24 +97,48 @@
       "body": "Queremos crear un espacio de encuentro presencial en Villa Allende donde disfrutar del buen gusto por la literatura y todo aquello que florece alrededor de un buen libro.",
       "botones": [
         {
-          "t": "Quiero saber más",
+          "t": "¡Quiero saber más!",
           "href": "/sobre-el-club/"
         }
       ],
-      "_ayuda": "Bloque en frambuesa (#953651) para que contraste con el pie bordó."
-    },
-    {
-      "id": "bstk",
-      "type": "full",
-      "imgs": [
+      "_ayuda": "Bloque en frambuesa con el botón \"Quiero saber más\"; al costado (abajo en celu) los stickers animados pasan de a uno. Para sumar o sacar uno, editar `pegatinas`.",
+      "pegatinas": [
         {
-          "video": "img/stickers-v3.mp4",
-          "poster": "img/stickers-poster.jpg",
-          "alt": "Stickers animados del club, de a dos"
+          "video": "img/stickers/anim/acostado.mp4",
+          "poster": "img/stickers/anim/acostado-poster.jpg",
+          "alt": "Sticker animado: un gato negro acostado jugando con una flor"
+        },
+        {
+          "video": "img/stickers/anim/libro.mp4",
+          "poster": "img/stickers/anim/libro-poster.jpg",
+          "alt": "Sticker animado: un gato negro descansando sobre un libro con una flor"
+        },
+        {
+          "video": "img/stickers/anim/chiqueten.mp4",
+          "poster": "img/stickers/anim/chiqueten-poster.jpg",
+          "alt": "Sticker animado: un gato negro asomado sobre una pila de libros"
+        },
+        {
+          "video": "img/stickers/anim/taza.mp4",
+          "poster": "img/stickers/anim/taza-poster.jpg",
+          "alt": "Sticker animado: un gato negro leyendo al lado de una taza de café"
+        },
+        {
+          "video": "img/stickers/anim/flores.mp4",
+          "poster": "img/stickers/anim/flores-poster.jpg",
+          "alt": "Sticker animado: un gato negro caminando entre flores"
+        },
+        {
+          "video": "img/stickers/anim/tabata.mp4",
+          "poster": "img/stickers/anim/tabata-poster.jpg",
+          "alt": "Sticker animado: una gata negra leyendo con lentes"
+        },
+        {
+          "video": "img/stickers/anim/chancho.mp4",
+          "poster": "img/stickers/anim/chancho-poster.jpg",
+          "alt": "Sticker animado: un gato negro colgado de un libro"
         }
-      ],
-      "chico": true,
-      "_ayuda": "Stickers animados, enteros y más grandes en celu. Van en el inicio, debajo de \"Sobre el proyecto\"."
+      ]
     },
     {
       "id": "b685641",
@@ -122,32 +146,13 @@
       "theme": "negro",
       "eb": "NUESTRO MANIFIESTO",
       "phrase": "Una invitación a saltar el muro",
-      "after": "Creemos que nos parecemos mucho a los gatos negros: celosos de nuestra soledad y, muchas veces, incomprendidos. Pero el instinto siempre nos empuja a saltar el muro y encontrarnos en un jardín nuevo, entre flores que no son otra cosa que las lecturas que elegimos para sentirnos menos solos.",
+      "after": "Este proyecto, inspirado en los gatos negros, nace de una premisa: nos parecemos mucho a ellos. Somos celosos de nuestra soledad, a veces nos sentimos incomprendidos o hasta juzgados, y en ocasiones hacemos lo mismo con los demás. Aun así, vale la pena salir y descubrir un lugar nuevo donde sentirnos acompañados, mejor todavía si nos reúne una pasión como la lectura.",
       "side": {
         "src": "img/gata-manifiesto-v2.jpg",
         "alt": "Gata negra de Luz, de perfil, con collar rojo"
       },
       "pagina": "sobre-el-club",
-      "sideAtras": {
-        "src": "img/tote.jpg",
-        "alt": "Bolsa de tela bordó del club sobre el pasto, con un gato negro acostado al lado"
-      }
-    },
-    {
-      "id": "b894455",
-      "type": "manif",
-      "q": "Abrir un libro es sostener un jardín.",
-      "firma": "Por Luz A. Zapata",
-      "theme": "negro",
-      "cita": true,
-      "chico": true,
-      "foto": {
-        "src": "img/luz.jpg",
-        "alt": "Luz Altamirano Zapata, creadora del club"
-      },
-      "_ayuda": "Corte negro con la frase en Trazo blanco entre comillas, la firma en rosa y el retrato cuadrado de Luz al costado. Va en Sobre el club, justo debajo del manifiesto (pegado a la foto de la gata, sin línea). Para cambiar la foto, reemplazá contenido/img/luz.jpg por otra foto cuadrada.",
-      "pagina": "sobre-el-club",
-      "grande": true
+      "sideLlena": true
     },
     {
       "id": "bfrase",
@@ -168,10 +173,15 @@
         ]
       ],
       "foto": {
-        "src": "img/posavasos.jpg",
-        "alt": "Posavasos del club sobre una bandeja roja, al sol"
+        "src": "img/tote-pasto.jpg",
+        "alt": "Bolsa de tela bordó del club sobre el pasto, con un gato negro acostado al lado"
       },
-      "_ayuda": "La frase en letras grandes, de punta a punta; al bajar se va y en su lugar aparece la foto. Cada par de renglones es un renglón en la compu."
+      "_ayuda": "La foto de la bolsa del club y, al bajar, la foto se va y en su lugar queda la frase en letras grandes. `fotoPrimero`: primero la foto (sin él, primero la frase). Cada par de renglones es un renglón en la compu.",
+      "ancha": {
+        "src": "img/tote-pasto-ancha.jpg",
+        "alt": "Bolsa de tela bordó del club sobre el pasto, con un gato negro acostado al lado"
+      },
+      "fotoPrimero": true
     },
     {
       "id": "b5",
@@ -179,43 +189,39 @@
       "theme": "crema",
       "eb": "LA EXPERIENCIA",
       "phrase": "Nos encontramos en el jardín",
-      "lead": "Una propuesta para lectores a partir de 18 años. El plan perfecto para tener una tarde agradable, conversar sobre libros y autores, y conocer gente nueva.",
+      "lead": "Un club de lectura en Villa Allende, Córdoba, para lectores a partir de 18 años. El plan perfecto para pasar una tarde agradable, conocer personas y conversar sobre libros y autores.",
       "steps": [
         {
-          "t": "Un libro por ciclo & encuentro",
-          "d": "Clásicos y contemporáneos, elegidos con una curaduría de la curiosidad, sin la prisa de las tendencias literarias.",
+          "t": "Un libro por encuentro",
+          "d": "Leeremos libros clásicos y contemporáneos, elegidos con curiosidad y sin la prisa de las tendencias literarias, en ciclos trimestrales de tres miradas.",
           "foto": {
             "src": "img/cuadro-lecturas.jpg",
             "alt": "Señaladores del club sobre un libro abierto"
-          },
-          "tag": "Lecturas"
+          }
         },
         {
           "t": "Un momento para disfrutar",
-          "d": "Dinámicas para abrir la charla y pequeños regalos de la marca. Un ambiente accesible y adaptable, donde podés participar tanto si te encanta debatir como si preferís sumarte a escuchar.",
+          "d": "Proponemos dinámicas para abrir la charla y compartir. Podés participar tanto si te gusta debatir como si preferís sumarte a escuchar.",
           "foto": {
             "src": "img/cuadro-momento.jpg",
             "alt": "Sobre del club con stickers y sello"
-          },
-          "tag": "El momento"
+          }
         },
         {
           "t": "Cupos limitados",
-          "d": "Mesas de 5 a 10 personas para asegurar comodidad. Trabajamos con una contribución de compromiso que asegura tu lugar en el jardín.",
+          "d": "Armamos mesas de 5 a 10 personas para conversar con comodidad. La reserva se abona por adelantado y confirma tu lugar en el jardín.",
           "foto": {
             "src": "img/cuadro-lugar.jpg",
             "alt": "Tarjetas con nombre, ficha de notas de lectura y un café sobre la mesa"
-          },
-          "tag": "Tu lugar"
+          }
         },
         {
           "t": "Espacios con mucho encanto",
-          "d": "Elegimos cafés y bares acogedores en Villa Allende y cercanías de Sierras Chicas, para que tanto el desayuno como la merienda también se disfruten.",
+          "d": "Elegimos cafés y bares acogedores en Villa Allende y, próximamente, en otros puntos de Sierras Chicas, para que el desayuno o la merienda también se disfruten.",
           "foto": {
-            "src": "img/cuadro-espacios.jpg",
-            "alt": "Tres libretas del club sobre una barra de madera, junto a un vaso y una mano"
-          },
-          "tag": "Los lugares"
+            "src": "img/pases.jpg",
+            "alt": "Pases, tarjetas y stickers del club sobre una mesa de café"
+          }
         }
       ],
       "mk": "num",
@@ -228,43 +234,23 @@
       "imgs": [
         {
           "src": "img/cartel.jpg",
-          "alt": "Cartel del club en un jardín: nos vemos adentro"
+          "alt": "Cartel de El Jardín de los Gatos Negros, club de lectura en Villa Allende, Córdoba"
         }
       ],
-      "pagina": "sobre-el-club"
-    },
-    {
-      "id": "b6",
-      "type": "duo",
-      "r": "sq",
-      "imgs": [
-        {
-          "src": "img/senaladores.jpg",
-          "alt": "Señaladores rosa y negro del club sobre un libro abierto"
-        },
-        {
-          "src": "img/pases.jpg",
-          "alt": "Pases, tarjetas y stickers del club sobre una mesa de café"
-        }
-      ],
-      "pagina": "sobre-el-club"
+      "pagina": "sobre-el-club",
+      "ya": true
     },
     {
       "id": "b894456",
       "type": "ciclos",
       "eb": "CICLOS DE LECTURA",
       "phrase": "Las flores del club",
-      "intro": "Un trimestre, un libro por mes, bajo una curaduría de 3 miradas.*",
-      "chiqueten": {
-        "src": "img/ciclos/chiqueten-anim.webp",
-        "alt": "",
-        "ancho": 240
-      },
+      "intro": "Tres miradas, una para cada mes del trimestre.*",
       "ciclos": [
         {
           "n": "Un jardín",
           "color": "verde",
-          "d": "Relatos donde lo natural no es simplemente un escenario, sino que acompaña y moviliza, de cierta forma, a los personajes. Puede ser abrigo y ternura, pero también extrañeza, misterio o desconcierto.",
+          "d": "Relatos donde la naturaleza acompaña y moviliza a los personajes. Puede ofrecer abrigo y ternura, o traer extrañeza, misterio y desconcierto.",
           "sticker": {
             "src": "img/ciclos/sticker-lavanda.png",
             "alt": "Una lavanda"
@@ -323,7 +309,7 @@
         {
           "n": "Un gato",
           "color": "frambuesa",
-          "d": "Libros donde un felino aparece en escena, ya sea como protagonista absoluto o como una presencia secundaria que entra y sale de la trama. No importa cuánto espacio ocupe en las páginas: el solo hecho de que ande rondando ya despierta nuestra curiosidad y le suma una chispa distinta a la historia.",
+          "d": "Libros en los que aparece un felino, como protagonista absoluto o como una presencia que entra y sale de la trama. Aunque ocupe pocas páginas, basta con que ande rondando para despertar curiosidad y sumarle una chispa a la historia.",
           "sticker": {
             "src": "img/ciclos/sticker-ex-libris.png",
             "alt": "Un ex libris de gato negro"
@@ -382,7 +368,7 @@
         {
           "n": "Una vida",
           "color": "bordo",
-          "d": "Lecturas que nos interpelan y nos devuelven nuevos matices para mirar nuestra propia existencia. Es nuestro ciclo más libre en estilos y géneros —puede ir de lo contemplativo y emocional a lo fantástico o lo cómico—, siempre enfocado en historias que nos sacan de la rutina y nos invitan a habitar el tiempo a nuestra manera.",
+          "d": "Lecturas que nos interpelan y suman matices para mirar la propia existencia. Es el ciclo más libre en estilos y géneros: puede ir de lo contemplativo y emocional a lo fantástico o lo cómico, con historias que nos sacan de la rutina y nos invitan a habitar el tiempo a nuestra manera.",
           "sticker": {
             "src": "img/ciclos/sticker-tacita.png",
             "alt": "Una tacita de café"
@@ -441,19 +427,8 @@
         }
       ],
       "pagina": "sobre-el-club",
-      "_ayuda": "Ciclos de lectura: tres recuadros (Un jardín, Un gato, Una vida). Cada uno abre con su explicación y las tapas de sus libros, que pasan solas y al tocar. Para sumar un libro: agregá una tapa en contenido/img/ciclos/tapas/ y un item en \"libros\" con t (título), a (autor) e img. color: verde, frambuesa o bordo.",
+      "_ayuda": "Ciclos de lectura: tres recuadros en negro que toman su color al tocarlos (Un jardín, Un gato, Una vida). Cada uno abre con su explicación y las tapas de sus libros, que pasan solas y al tocar. Para sumar un libro: agregá una tapa en contenido/img/ciclos/tapas/ y un item en \"libros\" con t (título), a (autor) e img. color: verde, frambuesa o bordo.",
       "nota": "* Los libros que ves son algunos de los títulos posibles. Pueden variar por votación o disponibilidad de stock."
-    },
-    {
-      "id": "b15",
-      "type": "full",
-      "imgs": [
-        {
-          "src": "img/senalador-libro.jpg",
-          "alt": "Señalador del club dentro de un libro"
-        }
-      ],
-      "pagina": "sobre-el-club"
     },
     {
       "id": "bbannerfaq",
@@ -468,7 +443,12 @@
         }
       ],
       "pagina": "preguntas-frecuentes",
-      "_ayuda": "Portada de la página de preguntas: la foto de mockup (la etiqueta rosa entre hojas verdes) de fondo completo. \"pos\" dice qué parte de la foto se ve."
+      "_ayuda": "Portada de la página de preguntas: la foto de mockup (la etiqueta rosa entre hojas verdes) de fondo completo. \"pos\" dice qué parte de la foto se ve.",
+      "cortina": true,
+      "ancha": {
+        "src": "img/preguntas-ancha.jpg",
+        "alt": "Etiqueta rosa de El Jardín de los Gatos Negros, con el gato sobre un libro, entre hojas de palmera"
+      }
     },
     {
       "id": "bfaq",
@@ -484,7 +464,7 @@
         },
         {
           "q": "¿Dónde nos juntamos?",
-          "a": "Nos reunimos de manera presencial en cafés o espacios gastronómicos seleccionados de Villa Allende, próximamente en otros puntos de Sierras Chicas. Al elegir cada lugar cuidamos siempre la accesibilidad y el ambiente, y armamos mesas íntimas de entre 5 y 10 personas para que todos nos sintamos cómodos."
+          "a": "Nos reunimos de manera presencial en cafés o espacios gastronómicos seleccionados de Villa Allende y, próximamente, en otros puntos de Sierras Chicas. Al elegir cada lugar cuidamos siempre la accesibilidad y el ambiente, y armamos mesas íntimas de entre 5 y 10 personas para que todos nos sintamos cómodos."
         },
         {
           "q": "¿Hay un límite de edad?",
@@ -526,28 +506,40 @@
     {
       "id": "bsumate2",
       "type": "sumate",
-      "_ayuda": "Cierre de Preguntas frecuentes: el formulario \"Quiero enterarme primero\" en negro, de borde a borde, con la foto de la laptop al costado (la misma del antiguo recuadro de dudas, que se eliminó).",
+      "_ayuda": "Cierre de Preguntas frecuentes: la foto (`fondo` en celu, `fondoAncho` en compu) llena la pantalla, se va alejando (`efecto`: \"achica\", igual que en Sobre el club) y aparece el formulario encima. `lado`: dónde queda el formulario en compu. `abrir`: texto del botón que lo vuelve a mostrar.",
       "h2": "¿Querés sumarte al club?",
       "boton": "¡Me inscribo!",
       "pagina": "preguntas-frecuentes",
-      "theme": "negro",
-      "completo": true,
-      "texto": "Completá el formulario para ser parte del primer encuentro.",
-      "foto": {
-        "src": "img/preguntas-dudas.jpg",
-        "alt": "Una laptop con la web de El Jardín de los Gatos Negros, un vaso de café con el gato del club y una merienda sobre la mesa"
-      }
+      "texto": "Completá el formulario para ser parte del primer encuentro en Villa Allende.",
+      "fondo": {
+        "src": "img/remera-original.jpg",
+        "alt": "Remera bordó del club colgada entre cactus"
+      },
+      "fondoAncho": {
+        "src": "img/remera-ancha.jpg",
+        "alt": "Remera bordó del club colgada entre cactus"
+      },
+      "lado": "centro",
+      "efecto": "achica"
     },
     {
       "id": "bsumate",
       "type": "sumate",
-      "_ayuda": "Formulario \"Quiero enterarme primero\": es el mismo de la bio (los textos de las preguntas salen de links.json → formulario) y guarda en la misma base. Acá van solo los textos del recuadro antes de abrirlo. Va en negro con letra rosa (theme).",
+      "_ayuda": "Formulario \"Quiero enterarme primero\" de Sobre el club: es el mismo de la bio (las preguntas salen de links.json → formulario). La foto llena la pantalla (`fondo` en celu, `fondoAncho` en pantallas apaisadas), se va achicando y aparece el formulario encima. `abrir`: texto del botón que lo vuelve a mostrar.",
       "h2": "¿Te gustaría sumarte?",
-      "texto": "Anotate y te avisamos con anticipación todo sobre el primer encuentro en Villa Allende.",
+      "texto": "Anotate y te contamos con anticipación todos los detalles del primer encuentro en Villa Allende.",
       "cupos": "¡Cupos limitados!",
-      "boton": "Quiero estar en el jardín",
+      "boton": "¡Quiero estar en el jardín!",
       "pagina": "sobre-el-club",
-      "theme": "negro"
+      "fondo": {
+        "src": "img/gato-cartel-alta.jpg",
+        "alt": "Cartel crema con el gato negro y el nombre El jardín de los gatos negros, en una pared frambuesa entre plantas"
+      },
+      "fondoAncho": {
+        "src": "img/gato-cartel-ancha.jpg",
+        "alt": "Cartel crema con el gato negro y el nombre El jardín de los gatos negros, en una pared frambuesa entre plantas"
+      },
+      "efecto": "achica"
     },
     {
       "id": "b13",
@@ -625,71 +617,100 @@
       "theme": "negro",
       "eb": "ALIANZAS & COLABORACIONES",
       "phrase": "Ingresá al jardín",
-      "body": "Colaborar en el club te permite potenciar tu marca o tu negocio ante una nueva comunidad de la zona que quiere encuentros con calidad y disfrute.",
+      "body": "Sumar tu marca o tu negocio al club de lectura te acerca a una comunidad nueva en Villa Allende, en las Sierras Chicas, que valora los encuentros de calidad.",
       "steps": [
         {
           "t": "Si sos escritor o escritora",
-          "d": "Presentás tu libro en un espacio íntimo donde podés conversar cara a cara con nuevos lectores y potenciar tu marca personal."
+          "d": "Presentás tu libro en un espacio íntimo, conversás cara a cara con quienes lo leen, hacés crecer tu marca personal y conocés a otros escritores."
         },
         {
           "t": "Si tenés una editorial o librería",
-          "d": "Compartís títulos de tu catálogo para la lectura del mes e impulsás la llegada de nuevos clientes directos a tu espacio, ofreciendo un descuento exclusivo para los miembros del club."
+          "d": "Proponés títulos de tu catálogo para la lectura del mes y, con descuentos o difusión, acercás nuevos clientes directamente a tu local.",
+          "foto": {
+            "src": "img/notebook-silla.jpg",
+            "alt": "Notebook con la web del club sobre una silla de esterilla, al lado de una pila de libros"
+          }
         },
         {
           "t": "Si gestionás un espacio gastronómico",
-          "d": "Convertís tu café en sede anfitriona y promovés el consumo de un grupo cerrado, además de generar visibilidad en redes sociales y sumar nuevas reseñas."
+          "d": "Tu café se convierte en sede anfitriona: recibís el consumo de un grupo cerrado, ganás visibilidad en redes y sumás nuevas reseñas.",
+          "foto": {
+            "src": "img/cuadro-espacios.jpg",
+            "alt": "Tres libretas del club sobre una barra de madera, junto a un vaso y una mano"
+          }
         }
       ],
       "mk": "gato",
       "pagina": "alianzas",
       "pase": true,
       "portada": {
-        "src": "img/notebook-silla.jpg",
-        "alt": "Notebook con la web del club sobre una silla de esterilla, al lado de una pila de libros"
+        "src": "img/cuadro-senalador.jpg",
+        "alt": "Señalador del club con el gato, asomando entre dos libros abiertos"
       }
-    },
-    {
-      "id": "bmarq",
-      "type": "full",
-      "imgs": [
-        {
-          "video": "img/marquesina.mp4",
-          "poster": "img/marquesina-poster.jpg",
-          "alt": "Marquesina animada con el logo del club"
-        }
-      ],
-      "bleed": true,
-      "flush": true,
-      "pagina": "alianzas"
     },
     {
       "id": "bflor",
       "type": "text",
       "centro": true,
       "pagina": "alianzas",
-      "sticker": {
-        "src": "img/stickers/lentes.webp",
+      "body": "El jardín recién empieza a florecer: la comunidad se está iniciando alrededor de un proyecto joven y cuidado, con muchas ganas de sumar gatos negros. También buscamos emprendimientos que quieran hacer merchandising o enriquecer cada encuentro.",
+      "_ayuda": "La aclaración en un solo párrafo, antes de la foto del formulario. Arriba van pasando los dibujos del club (`dibujos`), de a uno.",
+      "fondo": {
+        "src": "img/banqueta-difusa.jpg",
         "alt": ""
       },
-      "body": "El jardín apenas está floreciendo. Todavía no tenemos una gran comunidad para ofrecerte, pero sí un proyecto joven, cuidado y con muchísimas ganas de sumar gatos negros.\n\nTambién buscamos emprendimientos para merchandising o que quieran potenciar la experiencia.",
-      "_ayuda": "Las dos frases en el medio, antes de la remera."
+      "dibujos": [
+        {
+          "src": "img/dibujos/lentes.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/dibujos/lavanda.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/dibujos/libros.webp",
+          "alt": ""
+        },
+        {
+          "src": "img/dibujos/carta.webp",
+          "alt": ""
+        }
+      ]
     },
     {
       "id": "bcontacto",
       "type": "contacto",
       "pagina": "alianzas",
-      "_ayuda": "La pregunta para aliados y el formulario (textos en close). `fondo`: la foto; el formulario aparece encima. `efecto`: medio, giro u ojo. `boton`: texto del botón sobre la foto.",
+      "_ayuda": "La pregunta para aliados y el formulario (textos en close). `fondo` (celu) y `fondoAncho` (compu): la foto; se va alejando (`efecto`: \"achica\") y el formulario aparece encima. `lado`: dónde queda en compu. `boton`: texto del botón sobre la foto.",
       "fondo": {
-        "src": "img/remera-v2.jpg",
-        "alt": "Remera bordó del club colgada entre cactus"
-      }
+        "src": "img/notebook-merienda-alta.jpg",
+        "alt": "Una laptop con la web de El Jardín de los Gatos Negros, un vaso de café con el gato del club y una merienda sobre la mesa"
+      },
+      "fondoAncho": {
+        "src": "img/notebook-merienda-ancha.jpg",
+        "alt": "Una laptop con la web de El Jardín de los Gatos Negros, un vaso de café con el gato del club y una merienda sobre la mesa"
+      },
+      "lado": "centro",
+      "boton": "¡Escribinos!",
+      "efecto": "achica"
+    },
+    {
+      "id": "bmarq",
+      "type": "full",
+      "pagina": "alianzas",
+      "cinta": {
+        "src": "img/marquesina-cinta.png",
+        "alt": "Marquesina con el logo del club, El Jardín de los Gatos Negros, y el gato negro"
+      },
+      "_ayuda": "Marquesina baja y de punta a punta, debajo del formulario de Alianzas. `cinta`: el tramo que se repite y corre."
     }
   ],
   "close": {
     "phrase": "Nos vemos entre las flores",
     "name": "Luz A.Zapata",
     "role": "comunicadora social, dueña de cuatro hermosos gatos negros y creadora del club.",
-    "q": "Nos encantaría saber tu propuesta.",
+    "q": "Nos encantaría conocer tu propuesta.",
     "qs": "¡Escribinos!",
     "waMensaje": "Hola Luz, vi el dossier de El Jardín de los Gatos Negros.",
     "_ayuda": "Datos del pie de todas las páginas: \"Nos vemos entre las flores\" (phrase) y la firma de abajo (name + role). El Instagram, el WhatsApp, el TikTok y el mail salen de sitio.json. La pregunta y el formulario de mensaje de Alianzas están en q, qs y mensaje.",
@@ -698,7 +719,7 @@
       "nombre": "Tu nombre",
       "contacto": "Mail o teléfono",
       "texto": "Contanos qué tenés en mente: tu libro, tu catálogo, tu espacio…",
-      "boton": "Enviar mensaje",
+      "boton": "¡Enviar mensaje!",
       "enviando": "Un momento…",
       "ok": "¡Gracias! Leemos tu mensaje y te respondemos a la brevedad.",
       "error": "No pudimos enviar el mensaje. Probá de nuevo en un momento o escribinos por WhatsApp.",
@@ -710,6 +731,7 @@
       },
       "privacidad": "Usamos tus datos solo para responderte."
     },
-    "tema": "crema"
+    "tema": "crema",
+    "faqBoton": "Ir a preguntas frecuentes"
   }
 }

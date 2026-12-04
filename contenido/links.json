@@ -16,13 +16,13 @@
     "titulo": "Próximo encuentro",
     "numero": "Nº 01",
     "titular": "La primera flor se revela pronto",
-    "texto": "Conversamos sobre el libro en uno de los bares lindos de Villa Allende.",
+    "texto": "Vamos a conversar sobre el libro en uno de los cafés lindos de Villa Allende.",
     "cupos": "¡Cupos limitados!",
     "libro": "",
     "autor": "",
     "fecha": "",
     "lugar": "",
-    "boton": "Quiero enterarme primero"
+    "boton": "¡Quiero enterarme primero!"
   },
   "formulario": {
     "_ayuda": "Formulario paso a paso que se abre dentro del bloque del encuentro. Guarda cada persona en la base de datos (api/anotate.php) y avisa por mail. {nombre} se reemplaza por el primer nombre de la persona.",
@@ -45,7 +45,7 @@
     },
     "botones": {
       "seguir": "Seguir",
-      "enviar": "Avisame primero",
+      "enviar": "¡Avisame primero!",
       "saltear": "Saltear",
       "whatsapp": "WhatsApp",
       "mail": "Mail",

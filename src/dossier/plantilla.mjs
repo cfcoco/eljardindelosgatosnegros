@@ -30,10 +30,14 @@ export function mediosDossier(c) {
     if (ocultas.has(b.pagina)) continue;
     if (b.imgs) lista.push(...b.imgs);
     if (b.side) lista.push(b.side);
-    if (b.sideAtras) lista.push(b.sideAtras);
+    if (b.pegatinas) lista.push(...b.pegatinas);
+    if (b.dibujos) lista.push(...b.dibujos);
+    if (b.cinta) lista.push(b.cinta);
     if (b.fondo) lista.push(b.fondo);
     if (b.portada) lista.push(b.portada);
-    if (b.fotos) for (const x of b.steps || []) if (x.foto) lista.push(x.foto);
+    if (b.fotos || b.pase) for (const x of b.steps || []) if (x.foto) lista.push(x.foto);
+    if (b.fondoAncho) lista.push(b.fondoAncho);
+    if (b.ancha) lista.push(b.ancha);
     if (b.foto) lista.push(b.foto);
     if (b.type === 'faq' && b.otra && b.otra.foto) lista.push(b.otra.foto);
     if ((b.type === 'sumate' || b.type === 'text') && b.sticker) lista.push(b.sticker);
@@ -84,19 +88,20 @@ function textBlock(b, id, ctx) {
   const stkT = b.sticker ? `<span class="frase-stk" aria-hidden="true">${ctx.media(b.sticker, { sizes: '160px', lazy: true })}</span>` : '';
   // `escribe`: la frase en Trazo se va escribiendo palabra por palabra, de izquierda a derecha.
   let espera = 0.2;
-  const escrita = b.escribe ? esc(b.phrase || '').trim().split(/\s+/).map((w) => { const dura = Math.max(0.28, w.length * 0.095); const s = `<span class="pal" style="--d:${espera.toFixed(2)}s;--t:${dura.toFixed(2)}s">${w}</span>`; espera += dura * 0.92; return s; }).join(' ') : '';
+  const escrita = b.escribe ? esc(b.phrase || '').trim().split(/\s+/).map((w) => { const dura = b.encoge ? Math.max(0.2, w.length * 0.06) : Math.max(0.28, w.length * 0.095); const s = `<span class="pal" style="--d:${espera.toFixed(2)}s;--t:${dura.toFixed(2)}s">${w}</span>`; espera += dura * 0.92; return s; }).join(' ') : '';
   if (b.phrase && b.escribe) h += `<p class="trazo big-phrase escribe">${escrita}</p>`;
   else if (b.phrase) h += b.sticker ? `<div class="frase-st"><p class="trazo big-phrase">${esc(b.phrase)}</p>${stkT}</div>` : `<p class="trazo big-phrase">${esc(b.phrase)}</p>`;
   // con `escribe`, el título aparece después de la frase, subiendo palabra por palabra; la foto, recién después.
   let finTitulo = espera;
   if (b.h2 && b.escribe) {
-    h += `<h2 class="suben">${esc(b.h2).split(' ').map((w, i) => `<span class="sube" style="--d:${(espera + 0.15 + i * 0.13).toFixed(2)}s">${w}</span>`).join(' ')}</h2>`;
+    h += `<h2 class="suben">${esc(b.h2).split(' ').map((w, i) => `<span class="sube" style="--d:${(b.encoge ? espera - 0.2 + i * 0.1 : espera + 0.15 + i * 0.13).toFixed(2)}s">${w}</span>`).join(' ')}</h2>`;
     finTitulo = espera + 0.15 + b.h2.split(' ').length * 0.13 + 0.5;
   } else if (b.h2) h += `<h2>${esc(b.h2)}</h2>`;
-  // `portada`: foto grande debajo del título (en compu, a la izquierda y tan alta como el texto con su recuadro).
-  if (b.portada) h += `<figure class="pase-foto rv">${ctx.media(b.portada, { sizes: '(min-width:1040px) 600px, (min-width:760px) 860px, 100vw', lazy: true })}</figure>`;
   if (b.lead) h += `<p class="lead">${esc(b.lead)}</p>`;
   h += parrafos(b.body).map((p) => `<p>${esc(p)}</p>`).join('');
+  // `portada`: foto grande arriba del recuadro (en compu, a la izquierda y tan alta como el texto con su recuadro).
+  // con `foto` en cada propuesta, la foto cambia junto con el recuadro (la primera es la portada).
+  if (b.portada) h += `<figure class="pase-foto rv">${(b.pase ? b.steps || [] : [{}]).map((x, k) => `<span class="pf${k ? '' : ' on'}">${ctx.media((k && x.foto) || b.portada, { sizes: '(min-width:1040px) 600px, (min-width:760px) 860px, 100vw', lazy: true })}</span>`).join('')}</figure>`;
   const steps = b.steps || [];
   /* `pase`: los puntos de a uno en un mismo recuadro que va pasando (solo, tocando o deslizando). */
   if (steps.length && b.pase) {
@@ -105,7 +110,7 @@ function textBlock(b, id, ctx) {
       `</ul></div><div class="pase-rayas">${steps.map((x, k) => `<button type="button"${k ? '' : ' class="on"'} aria-label="${esc(x.t || String(k + 1))}"><i></i></button>`).join('')}</div></div>`;
   } else if (steps.length) {
     const mk = b.mk || 'num';
-    // `fotos: 'bento'`: cada punto con `foto` se vuelve una tarjeta con su foto (y `tag` opcional); el primero va grande.
+    // `fotos: 'bento'`: cada punto con `foto` se vuelve una tarjeta que gira, con su foto.
     h += `<ul class="steps${mk !== 'num' ? ' mk' : ''}${b.fotos ? ' f-' + esc(b.fotos) : ''}">`;
     steps.forEach((x, k) => {
       const n = mk === 'gato' ? `<span class="n mk-gato"><img src="${ctx.url.isologo}" alt="" width="20" height="13"></span>`
@@ -113,11 +118,12 @@ function textBlock(b, id, ctx) {
         : mk === 'cuadro' ? '<span class="n mk-cuadro"></span>'
         : `<span class="n">${pad(k + 1)}</span>`;
       const foto = b.fotos && x.foto
-        ? `<figure class="paso-foto"${x.foto.pos ? ` style="--pos:${esc(x.foto.pos)}"` : ''}><span class="paso-marco">${ctx.media(x.foto, { sizes: '(min-width:860px) 50vw, 100vw', lazy: true })}</span>${x.tag ? `<span class="paso-tag">${esc(x.tag)}</span>` : ''}</figure>`
+        ? `<figure class="paso-foto"${x.foto.pos ? ` style="--pos:${esc(x.foto.pos)}"` : ''}><span class="paso-marco">${ctx.media(x.foto, { sizes: '(min-width:860px) 50vw, 100vw', lazy: true })}</span>` +
+          `<figcaption class="franja">${x.t ? `<b>${esc(x.t)}</b>` : ''}<span class="mas" aria-hidden="true"><img src="${ctx.url.isologo}" alt="" width="32" height="21"></span></figcaption></figure>`
         : '';
-      // Tarjeta que gira: la foto de un lado y el texto del otro; el título queda siempre a la vista debajo.
+      // Tarjeta que gira: la foto unida a una franja negra con el título; del otro lado, solo el texto (opción B, elegida por Luz el 4/12/2026).
       h += foto
-        ? `<li class="confoto"><div class="giro"><div class="gira">${foto}<div class="dorso">${x.d ? `<p>${esc(x.d)}</p>` : ''}</div></div></div><div>${x.t ? `<b>${esc(x.t)}</b>` : ''}</div></li>`
+        ? `<li class="confoto"><div class="giro"><div class="gira">${foto}<div class="dorso">${x.d ? `<p>${esc(x.d)}</p>` : ''}</div></div></div></li>`
         : `<li>${n}<div>${x.t ? `<b>${esc(x.t)}</b>` : ''}${x.d ? `<span>${esc(x.d)}</span>` : ''}</div></li>`;
     });
     h += '</ul>';
@@ -130,9 +136,9 @@ function textBlock(b, id, ctx) {
   }
   // `sideEntera`: la foto del costado se ve completa y más chica (sin recorte), sobre el fondo del bloque.
   const fotoLado = b.side ? ctx.media(b.side, { sizes: b.sideEntera ? '(min-width:860px) 420px, 100vw' : SIZES.side, lazy: true }) : '';
-  // `sideAtras`: segunda foto escondida detrás de la del costado; aparece al tocar (la foto gira).
+  // `sideLlena`: la foto del costado llena su mitad de borde a borde (en celu, cuadrada a todo el ancho).
   const side = !b.side ? ''
-    : b.sideAtras ? `<figure class="side rv volteo"><div class="vgira"><div class="vcara">${fotoLado}</div><div class="vcara vatras">${ctx.media(b.sideAtras, { sizes: SIZES.side, lazy: true })}</div></div></figure>`
+    : b.sideLlena ? `<figure class="side rv llena">${fotoLado}</figure>`
     // `descubre`: la foto aparece desde el blanco la primera vez que se ve, y ya queda.
     : `<figure class="side ${b.descubre ? 'descubre' : 'rv'}${b.sideEntera ? ' entera' : ''}"${b.descubre ? ` data-espera="${finTitulo.toFixed(2)}"` : ''}>${fotoLado}</figure>`;
   // `compacto`: frase en una línea arriba y, debajo, el saludo a la izquierda y la foto a la derecha (también en celu).
@@ -140,8 +146,22 @@ function textBlock(b, id, ctx) {
   const idAttr = id ? ` id="${id}"` : '';
   // `encoge`: la foto del costado arranca difuminada detrás de la bienvenida, a toda la pantalla, y al bajar se achica y queda nítida en un cuadro.
   if (b.encoge && b.side) return `<section class="encoge"${idAttr}><div class="enc-escena"><figure class="enc-foto">${ctx.media(b.side, { sizes: '100vw', lazy: false })}</figure><div class="enc-velo"></div><div class="text">${h}</div></div></section>`;
-  // `centro`: frases al medio, centradas, con un dibujo arriba.
-  if (b.centro) return `<section class="text inter"${idAttr}>${b.sticker ? `<figure class="inter-stk rv" aria-hidden="true">${ctx.media(b.sticker, { sizes: '140px', lazy: true })}</figure>` : ''}${h}</section>`;
+  // `centro`: frases al medio, centradas, con un dibujo arriba. Con `dibujos`, varios van pasando de a uno en el mismo lugar.
+  if (b.centro) {
+    const dib = b.dibujos ? `<figure class="inter-stk dibujos" aria-hidden="true">${b.dibujos.map((x, k) => `<span${k ? '' : ' class="on"'}>${ctx.media(x, { sizes: '200px', lazy: true })}</span>`).join('')}</figure>`
+      : b.sticker ? `<figure class="inter-stk rv" aria-hidden="true">${ctx.media(b.sticker, { sizes: '140px', lazy: true })}</figure>` : '';
+    const medio = `<section class="text inter"${idAttr}>${dib}${h}</section>`;
+    // `fondo`: foto difuminada detrás de las frases.
+    return b.fondo ? `<div class="inter-banda"><figure class="inter-fondo" aria-hidden="true">${ctx.media({ ...b.fondo, alt: '' }, { sizes: '100vw', lazy: true })}</figure>${medio}</div>` : medio;
+  }
+  // `pegatinas`: al costado del texto (abajo en celu), los stickers animados pasan de a uno; con las flechas, tocando o deslizando van más rápido.
+  if (Array.isArray(b.pegatinas) && b.pegatinas.length) {
+    const peg = `<div class="peg" role="group" aria-label="Stickers animados del club"><div class="peg-escena">` +
+      b.pegatinas.map((m, k) => `<figure class="pg${k ? '' : ' on'}">${ctx.media(m, { sizes: '(min-width:860px) 50vw, 100vw', lazy: true })}</figure>`).join('') +
+      `</div><button type="button" class="peg-fl ant" aria-label="Sticker anterior">${icono('fl', 'fl')}</button><button type="button" class="peg-fl sig" aria-label="Sticker siguiente">${icono('fl', 'fl')}</button>` +
+      `<div class="peg-rayas">${b.pegatinas.map((m, k) => `<button type="button"${k ? '' : ' class="on"'} aria-label="Sticker ${k + 1}"><i></i></button>`).join('')}</div></div>`;
+    return `<section class="tbordo${th === 'frambuesa' ? ' fram' : ''} con-peg"${idAttr}><div class="text">${h}</div>${peg}</section>`;
+  }
   if (th === 'negro') return `<section class="offer${cls}"${idAttr}><div class="text">${h}</div>${side}</section>`;
   // frambuesa: mismo bloque que el bordó pero en #953651, para que contraste con el pie bordó.
   if (th === 'bordo' || th === 'frambuesa') return `<section class="tbordo${th === 'frambuesa' ? ' fram' : ''}${cls}"${idAttr}><div class="text">${h}</div>${side}</section>`;
@@ -181,8 +201,9 @@ function manifBlock(b, id, c, ctx) {
     const q1 = escribir(texto); const finQ1 = espera;
     espera = 0.35;
     const q2 = b.cita2 ? `<p class="trazo cita2 escribe">${escribir(esc(b.cita2))}</p>` : '';
-    return `<section class="${cls} con-foto doble${b.cita2 ? '' : ' sola'}"${idAttr}><div class="text"><div class="q1"><div class="escribe"><blockquote class="trazo">${q1}</blockquote></div></div>` +
-      `<figure class="foto-autora descubre" data-espera="${(finQ1 * 0.85).toFixed(2)}">${ctx.media(b.foto, { sizes: '(min-width:860px) 440px, 90vw', lazy: true })}</figure>` +
+    return `<section class="${cls} con-foto doble${b.cita2 ? '' : ' sola'}"${idAttr}><div class="text"><div class="q1">${b.cita2 ? `<div class="escribe"><blockquote class="trazo">${q1}</blockquote></div>` : `<blockquote class="trazo">${texto}</blockquote>`}</div>` +
+      /* sin segunda frase, la foto está de entrada: si esperaba a que se escribiera la cita, tardaba en salir (Luz, 4/12/2026) */
+      `<figure class="foto-autora${b.cita2 ? ` descubre" data-espera="${(finQ1 * 0.85).toFixed(2)}` : ''}">${ctx.media(b.foto, { sizes: '(min-width:860px) 50vw, 100vw', lazy: !!b.cita2 })}</figure>` +
       `<div class="q2">${q2}${firma}</div></div></section>`;
   }
   const foto = conFoto ? `<figure class="foto-autora rv">${ctx.media(b.foto, { sizes: '(min-width:760px) 300px, 40vw', lazy: true })}</figure>` : '';
@@ -193,8 +214,11 @@ function manifBlock(b, id, c, ctx) {
 function frasefotoBlock(b, id, ctx) {
   let n = 0;
   const pares = (b.lineas || []).map((par) => `<span class="ff-par">${par.map((t) => `<span class="ff-lin" style="--i:${n++}">${esc(t)}</span>`).join(' ')}</span>`).join(' ');
-  return `<section class="ff" id="${id || 'el-jardin'}"><div class="ff-escena"><p class="ff-frase">${pares}</p>` +
-    (b.foto ? `<figure class="ff-foto">${ctx.media(b.foto, { sizes: '(min-width:860px) 100vw, 134vw', lazy: true })}</figure>` : '') + '</div></section>';
+  const frase = `<p class="ff-frase">${pares}</p>`;
+  // `fotoPrimero`: se ve la foto y al bajar deja su lugar a la frase (sin él, al revés).
+  const foto = b.foto ? `<figure class="ff-foto${b.ancha ? ' hay-ancha' : ''}"><span class="alta">${ctx.media(b.foto, { sizes: b.fotoPrimero ? '100vw' : '134vw', lazy: true })}</span>` +
+    (b.ancha ? `<span class="ancha">${ctx.media(b.ancha, { sizes: '100vw', lazy: true })}</span>` : '') + '</figure>' : '';
+  return `<section class="ff${b.fotoPrimero ? ' antes' : ''}" id="${id || 'el-jardin'}"><div class="ff-escena">${b.fotoPrimero ? foto + frase : frase + foto}</div></section>`;
 }
 
 /* ---------- Ciclos de lectura (tipo `ciclos`) ----------
@@ -206,8 +230,7 @@ function ciclosBlock(b, id, ctx) {
   let h = `<section class="cic" id="${id || 'ciclos'}"><div class="cic-cab rv">` +
     (b.eb ? `<div class="eyebrow color-bordo">${esc(b.eb)}</div>` : '') +
     (frase ? `<h2 class="trazo">${frase}</h2>` : '') +
-    (b.chiqueten ? `<span class="chiq" aria-hidden="true">${ctx.media(b.chiqueten, { sizes: '(min-width:860px) 170px, 120px', lazy: true })}</span>` : '') +
-    (b.intro ? `<p class="intro">${esc(b.intro)}</p>` : '') + '</div><div class="cic-lista rv">';
+    (b.intro ? `<p class="intro">${esc(b.intro)}</p>` : '') + '</div><div class="cic-lista">';
   for (const z of b.ciclos || []) {
     const cid = 'ciclo-' + slug(z.n);
     const libros = z.libros || [];
@@ -322,20 +345,34 @@ function sumateBlock(b, sitio, ctx) {
     foto: f.foto ? ctx.media(f.foto, { lazy: true }) : '',
   }).replace(/</g, '\\u003c');
   const waUrl = `https://wa.me/${sitio.whatsapp}?text=${encodeURIComponent(b.waMensaje || 'Hola Luz, quiero enterarme primero del próximo encuentro del club.')}`;
-  return `<section class="sumate rv${b.theme === 'negro' ? ' negro' : b.theme === 'frambuesa' ? ' frambuesa' : ''}${b.completo ? ' completo' : ''}${b.foto ? ' con-foto' : ''}${b.fondo ? ' con-fondo' : ''}" id="sumate">` +
-    // `fondo`: foto detrás del formulario, oscurecida pareja para que se lea.
-    (b.fondo ? `<figure class="sum-fondo" aria-hidden="true">${ctx.media({ ...b.fondo, alt: '' }, { sizes: '100vw', lazy: true })}</figure>` : '') +
-    `<div class="encuentro" aria-label="${esc(b.eb || 'Sumate al club')}"><div class="caja" id="anotate">` +
+  const forma = `<div class="encuentro" aria-label="${esc(b.eb || 'Sumate al club')}"><div class="caja" id="anotate">` +
     (b.eb ? `<div class="eyebrow">${esc(b.eb)}</div>` : '') +
     (b.h2 ? `<h2>${esc(b.h2)}</h2>` : '') +
-    (b.sticker ? `<figure class="sum-stk" aria-hidden="true">${ctx.media(b.sticker, { sizes: '200px', lazy: true })}</figure>` : '') +
     (b.texto ? `<p class="d">${esc(b.texto)}</p>` : '') +
     (b.cupos ? `<p class="cupos">${esc(b.cupos)}</p>` : '') +
     `<button class="cta" type="button" id="abrir-anotate">${esc(b.boton || 'Quiero enterarme primero')}</button>` +
     `<noscript><a class="cta" href="${esc(waUrl)}" target="_blank" rel="noopener">${esc(b.boton || 'Quiero enterarme primero')}</a></noscript>` +
     `</div><input class="hp" type="text" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">` +
-    `<script type="application/json" id="anotate-cfg">${cfg}</script></div>` +
-    (b.foto ? `<figure class="sum-foto">${ctx.media(b.foto, { sizes: '(min-width:760px) 50vw, 100vw', lazy: true })}</figure>` : '') + '</section>';
+    `<script type="application/json" id="anotate-cfg">${cfg}</script></div>`;
+  // Con `lado` la foto queda quieta y enseguida aparece el formulario; en compu, del lado indicado (`derecha`, `izquierda` o `centro`).
+  if (b.fondo && b.lado) return `<section class="sumate con-fondo ${ladoDe(b)}" id="sumate">${fotoDeFondo(b, ctx)}` +
+    `<button class="con-abrir" type="button">${esc(b.abrir || 'Me quiero sumar')}</button><div class="con-caja"><button class="con-cerrar" type="button" aria-label="Ver la foto" title="Ver la foto">×</button>${forma}</div></section>`;
+  // `fondo`: la foto a toda la pantalla; al llegar se mueve como un video y el formulario aparece encima, en el medio.
+  // Con `fondoAncho`, `fondo` es la versión parada (celu) y la ancha se usa en pantallas apaisadas. `efecto: "achica"`: la foto se aleja en vez de recorrerse.
+  if (b.fondo) return `<section class="sumate con-fondo" id="sumate"><figure class="con-foto-atras video${b.fondoAncho ? ' por-forma' : ''}${b.efecto === 'achica' ? ' achica' : ''}"><span class="alta">${ctx.media(b.fondo, { sizes: b.fondoAncho ? '(max-aspect-ratio:1/2) 60vh, 130vw' : '(max-aspect-ratio:1/1) 180vh, 120vw', lazy: true })}</span>` +
+    (b.fondoAncho ? `<span class="ancha">${ctx.media({ ...b.fondoAncho, alt: b.fondoAncho.alt || b.fondo.alt }, { sizes: '(max-aspect-ratio:43/20) 215vh, 100vw', lazy: true })}</span>` : '') + `</figure>` +
+    `<button class="con-abrir" type="button">${esc(b.abrir || 'Me quiero sumar')}</button><div class="con-caja"><button class="con-cerrar" type="button" aria-label="Ver la foto" title="Ver la foto">×</button>${forma}</div></section>`;
+  // `foto`: todo liso en crema, la foto al costado (arriba en celu).
+  return `<section class="sumate rv${b.foto ? ' con-foto' : ''}" id="sumate">` +
+    (b.foto ? `<figure class="sum-foto"${b.foto.pos ? ` style="--pos:${esc(b.foto.pos)}"` : ''}>${ctx.media(b.foto, { sizes: '(min-width:860px) 75vw, 100vw', lazy: true })}</figure>` : '') +
+    forma + '</section>';
+}
+
+const ladoDe = (b) => (b.lado === 'izquierda' ? 'lado-izq' : b.lado === 'centro' ? 'lado-centro' : 'lado-der');
+/* La foto quieta detrás de un formulario: `fondo` (celu) y `fondoAncho` (compu). */
+function fotoDeFondo(b, ctx) {
+  return `<figure class="con-foto-atras${b.fondoAncho ? ' hay-ancha' : ''}${b.efecto === 'achica' ? ' video achica' : ''}"><span class="alta">${ctx.media(b.fondo, { sizes: '170vw', lazy: true })}</span>` +
+    (b.fondoAncho ? `<span class="ancha">${ctx.media({ ...b.fondoAncho, alt: b.fondoAncho.alt || b.fondo.alt }, { sizes: '(min-aspect-ratio:2/1) 100vw, 230vh', lazy: true })}</span>` : '') + '</figure>';
 }
 
 /* Bloque de contacto (tipo `contacto`, en Alianzas, en negro, entre la marquesina y la foto de la web):
@@ -346,9 +383,9 @@ function contactoBlock(c, ctx, b = {}) {
     endpoint: '/api/mensaje.php',
     textos: { enviando: m.enviando || '', ok: m.ok || '', error: m.error || '', limite: m.limite || '', errores: m.errores || {} },
   }).replace(/</g, '\\u003c');
-  return `<section class="contacto${z.tema === 'crema' || z.tema === 'verde' ? ' ' + z.tema : ''}${b.fondo ? ' con-fondo' : ''}" id="contacto">` +
+  return `<section class="contacto${z.tema === 'crema' || z.tema === 'verde' ? ' ' + z.tema : ''}${b.fondo ? ' con-fondo ' + ladoDe(b) : ''}" id="contacto">` +
     /* `fondo`: la foto se ve tal cual y el formulario aparece encima, en el medio. */
-    (b.fondo ? `<figure class="con-foto-atras">${ctx.media(b.fondo, { sizes: '(min-width:760px) 760px, 170vw', lazy: true })}</figure><button class="con-abrir" type="button">${esc(b.boton || 'Escribinos')}</button><div class="con-caja"><button class="con-cerrar" type="button" aria-label="Ver la foto" title="Ver la foto">×</button>` : '') +
+    (b.fondo ? `${fotoDeFondo(b, ctx)}<button class="con-abrir" type="button">${esc(b.boton || 'Escribinos')}</button><div class="con-caja"><button class="con-cerrar" type="button" aria-label="Ver la foto" title="Ver la foto">×</button>` : '') +
     (z.q ? `<p class="cta">${esc(z.q)}</p>` : '') + (z.qs ? `<p class="cta-sub">${esc(z.qs)}</p>` : '') +
     `<form class="mensaje" id="mensaje" novalidate>` +
     `<input name="nombre" autocomplete="name" maxlength="80" placeholder="${esc(m.nombre || 'Tu nombre')}" aria-label="${esc(m.nombre || 'Tu nombre')}">` +
@@ -359,10 +396,14 @@ function contactoBlock(c, ctx, b = {}) {
     `<p class="err" aria-live="polite"></p>` +
     (m.privacidad ? `<p class="priv">${esc(m.privacidad)}</p>` : '') +
     `</form>` +
-    // Botón chico para ir a Preguntas frecuentes (Luz, 30/11/2026): `close.faqBoton` cambia el texto.
-    `<a class="faq-link" href="${rutaPagina('preguntas-frecuentes')}">${esc(z.faqBoton || 'Preguntas frecuentes')} ${icono('fl', 'fl')}</a>` +
     (b.fondo ? '</div>' : '') +
     `<script type="application/json" id="mensaje-cfg">${cfg}</script></section>\n`;
+}
+
+// El paso a Preguntas frecuentes va aparte, en su propio recuadro, al final de Alianzas (Luz, 4/12/2026). `close.faqBoton` cambia el texto.
+function bandaFaq(c) {
+  const z = c.close;
+  return `<div class="faq-banda"><a class="faq-ir" href="${rutaPagina('preguntas-frecuentes')}">${esc(z.faqBoton || 'Ir a preguntas frecuentes')} ${icono('fl', 'fl')}</a></div>\n`;
 }
 
 /* Pie fijo de todas las páginas (bordó, como el cierre original): WhatsApp · Instagram · TikTok · Email,
@@ -420,11 +461,20 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
     else if (b.type === 'contacto') h += contactoBlock(c, ctx, b);
     else if (b.type === 'palette') h += `<div class="wrap">${PALETTE}</div>`;
     else if (b.type === 'fonts') h += `<div class="wrap">${FONTS}</div>`;
-    else if (b.type === 'full') {
+    else if (b.type === 'full' && b.cinta) {
+      // `cinta`: marquesina baja y de punta a punta en cualquier pantalla; un tramo de la marquesina que se repite y corre.
+      const tramo = ctx.media(b.cinta, { sizes: '340px', lazy: true }).replace(/alt="[^"]*"/, 'alt=""');
+      h += `<div class="marqtira" role="img" aria-label="${esc(b.cinta.alt || '')}"><div class="marqtira-pista">${tramo.repeat(20)}</div></div>`;
+    } else if (b.type === 'full') {
       const m = b.imgs && b.imgs[0];
       // `chico`: la foto o el video se ven enteros y más chicos, centrados (no de borde a borde).
-      h += `<div class="wrap${b.bleed ? ' bleed' : ''}"><figure class="full${b.flush ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}${b.retrato ? ' retrato' : ''}${b.banner ? ' banner' : ''}${b.hero ? ' hero' : ''}"${b.pos ? ` style="--pos:${esc(b.pos)}"` : ''}>` +
-        ctx.media(m, { sizes: b.chico ? '(min-width:760px) 760px, 100vw' : b.bleed ? SIZES.bleed : SIZES.full, lazy: k > 1, prioridad: k === 0 }) + '</figure></div>';
+      // `ya`: la foto está puesta de entrada, sin carga diferida ni fundido: al bajar ya se ve (el cartel de Sobre el club, Luz 4/12/2026).
+      // `cortina`: la foto aparece primero, a pantalla, y apenas se baja se va y deja ver lo que sigue (preguntas frecuentes).
+      h += `<div class="wrap${b.bleed ? ' bleed' : ''}${b.cortina ? ' cortina' : ''}">${b.cortina ? '<div class="cortina-in">' : ''}<figure class="full${b.flush || b.cortina || b.ya ? '' : ' rv'}${k === 0 || b.flush ? ' first' : ''}${b.chico ? ' chico' : ''}${b.retrato ? ' retrato' : ''}${b.banner ? ' banner' : ''}${b.hero ? ' hero' : ''}${b.fina ? ' fina' : ''}"${b.pos ? ` style="--pos:${esc(b.pos)}"` : ''}>` +
+        (b.ancha
+          // `ancha`: otra versión de la foto, más apaisada, para pantallas de compu.
+          ? `<span class="alta">${ctx.media(m, { sizes: '(min-width:860px) 100vw, 150vh', lazy: true })}</span><span class="ancha">${ctx.media(b.ancha, { sizes: '(min-aspect-ratio:2/1) 100vw, 205vh', lazy: true })}</span>`
+          : ctx.media(m, { sizes: b.chico ? '(min-width:760px) 760px, 100vw' : b.bleed ? SIZES.bleed : SIZES.full, lazy: !b.ya && k > 1, prioridad: k === 0 })) + '</figure>' + (b.cortina ? '<button class="cortina-baja" type="button">Ver las preguntas <span aria-hidden="true">↓</span></button></div>' : '') + '</div>';
     } else if (b.type === 'duo') {
       h += `<div class="wrap"><div class="duo ${b.r === 'sq' ? 'sq' : 'tall'} rv">`;
       for (let j = 0; j < 2; j++) {
@@ -440,6 +490,7 @@ export function cuerpoDossier(c, sitio, ctx, pagina = null) {
   });
   if (gh) h += cierraGaleria();
 
+  if (h.includes('id="mensaje-cfg"')) h += bandaFaq(c);
   if (pagina) h += seguirBlock(c, pagina, ctx) + '\n';
   const pags = paginasDossier(c);
   const esUltima = pagina ? pags.length && pags[pags.length - 1].slug === pagina.slug : !pags.length;
