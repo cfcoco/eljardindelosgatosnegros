@@ -88,13 +88,13 @@ function textBlock(b, id, ctx) {
   const stkT = b.sticker ? `<span class="frase-stk" aria-hidden="true">${ctx.media(b.sticker, { sizes: '160px', lazy: true })}</span>` : '';
   // `escribe`: la frase en Trazo se va escribiendo palabra por palabra, de izquierda a derecha.
   let espera = 0.2;
-  const escrita = b.escribe ? esc(b.phrase || '').trim().split(/\s+/).map((w) => { const dura = b.encoge ? Math.max(0.2, w.length * 0.06) : Math.max(0.28, w.length * 0.095); const s = `<span class="pal" style="--d:${espera.toFixed(2)}s;--t:${dura.toFixed(2)}s">${w}</span>`; espera += dura * 0.92; return s; }).join(' ') : '';
+  const escrita = b.escribe ? esc(b.phrase || '').trim().split(/\s+/).map((w) => { const dura = b.encoge ? Math.max(0.12, w.length * 0.032) : Math.max(0.28, w.length * 0.095); const s = `<span class="pal" style="--d:${espera.toFixed(2)}s;--t:${dura.toFixed(2)}s">${w}</span>`; espera += dura * 0.92; return s; }).join(' ') : '';
   if (b.phrase && b.escribe) h += `<p class="trazo big-phrase escribe">${escrita}</p>`;
   else if (b.phrase) h += b.sticker ? `<div class="frase-st"><p class="trazo big-phrase">${esc(b.phrase)}</p>${stkT}</div>` : `<p class="trazo big-phrase">${esc(b.phrase)}</p>`;
   // con `escribe`, el título aparece después de la frase, subiendo palabra por palabra; la foto, recién después.
   let finTitulo = espera;
   if (b.h2 && b.escribe) {
-    h += `<h2 class="suben">${esc(b.h2).split(' ').map((w, i) => `<span class="sube" style="--d:${(b.encoge ? espera - 0.2 + i * 0.1 : espera + 0.15 + i * 0.13).toFixed(2)}s">${w}</span>`).join(' ')}</h2>`;
+    h += `<h2 class="suben">${esc(b.h2).split(' ').map((w, i) => `<span class="sube" style="--d:${(b.encoge ? espera - 0.25 + i * 0.06 : espera + 0.15 + i * 0.13).toFixed(2)}s">${w}</span>`).join(' ')}</h2>`;
     finTitulo = espera + 0.15 + b.h2.split(' ').length * 0.13 + 0.5;
   } else if (b.h2) h += `<h2>${esc(b.h2)}</h2>`;
   if (b.lead) h += `<p class="lead">${esc(b.lead)}</p>`;

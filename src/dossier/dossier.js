@@ -293,7 +293,7 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
   function iniciarTelon() {
     var telon = app.querySelector('.telon');
     if (!telon || reduce) return;
-    var desde = Date.now() + 2000, espera = null, subio = 0;
+    var desde = Date.now() + 1200, espera = null, subio = 0;
     var ver = function () {
       var quiere = (window.pageYOffset || 0) > 20;
       if (quiere && Date.now() < desde) { if (!espera) espera = setTimeout(function () { espera = null; ver(); }, desde - Date.now() + 20); return; }
@@ -306,7 +306,7 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
     var img = telon.querySelector('.wrap img');
     if (img && img.decode) img.decode().catch(function () {});
     /* recién se puede seguir cuando la foto terminó de subir y se la pudo mirar */
-    ruedaPorPantallas(telon, function () { return subio > 0 && Date.now() - subio > 2600; });
+    ruedaPorPantallas(telon, function () { return subio > 0 && Date.now() - subio > 850; });
   }
 
   /* Con la ruedita (o el panel de la notebook) cada movimiento pasa una pantalla entera: portada, foto completa
@@ -327,7 +327,7 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
       requestAnimationFrame(paso);
     };
     /* salto sin recorrido (portada y foto están en el mismo lugar: lo que se ve moverse es la foto) */
-    var saltar = function (a, z) { deslizar(a, z, 60); andando = true; setTimeout(function () { andando = false; }, 900); };
+    var saltar = function (a, z) { deslizar(a, z, 60); andando = true; setTimeout(function () { andando = false; }, 650); };
     window.addEventListener('wheel', function (e) {
       if (e.ctrlKey || !e.deltaY || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
       var ahora = Date.now(), sigue = ahora - ultima < 220;
@@ -341,19 +341,18 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
       if (andando || tragando) return;
       if (abajo) {
         if (y < medio - 4) { tragando = true; saltar(y, medio); }
-        else if (fotoVista()) { tragando = true; deslizar(y, fin, 1200); }
+        else if (fotoVista()) { tragando = true; deslizar(y, fin, 750); }
       } else {
         tragando = true;
-        if (y > medio + 4) deslizar(y, medio, 1100); else saltar(y, 0);
+        if (y > medio + 4) deslizar(y, medio, 750); else saltar(y, 0);
       }
     }, { passive: false });
   }
 
   /* ---------- pantalla quieta mientras dura una transición: no se puede seguir bajando hasta que termine ---------- */
   var candado = (function () {
-    var puesto = false, red = null, raiz = doc.documentElement;
-    var frenar = function (e) { if (puesto && e.cancelable) e.preventDefault(); };
-    var esTactil = !!(window.matchMedia && matchMedia('(hover:none)').matches);
+    var puesto = false, red = null, luego = null, rueda = 0, raiz = doc.documentElement;
+    var frenar = function (e) { if (e.type === 'wheel') rueda = Date.now(); if (puesto && e.cancelable) e.preventDefault(); };
     window.addEventListener('wheel', frenar, { passive: false });
     window.addEventListener('touchmove', frenar, { passive: false });
     doc.addEventListener('keydown', function (e) {
@@ -361,13 +360,21 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
       if (e.target.closest && e.target.closest('a,button,input,textarea,select,summary')) return;
       e.preventDefault();
     });
-    var sacar = function () { puesto = false; clearTimeout(red); if (esTactil) raiz.style.overflow = ''; };
+    var sacar = function () {
+      puesto = false; clearTimeout(red); clearTimeout(luego);
+      /* si el envión sigue, se espera a que termine (como mucho un segundo) para que no pase de largo */
+      var tope = Date.now() + 1000;
+      (function esperar() {
+        if (Date.now() - rueda < 180 && Date.now() < tope) { luego = setTimeout(esperar, 60); return; }
+        raiz.style.overflow = '';
+      })();
+    };
     return {
       poner: function (y) {
-        puesto = true;
+        puesto = true; clearTimeout(luego);
         var antes = raiz.style.scrollBehavior;
-        /* en el celu esto además corta el envión que traiga el dedo */
-        if (esTactil) raiz.style.overflow = 'hidden';
+        /* esto corta el envión que traiga el dedo o el panel de la notebook */
+        raiz.style.overflow = 'hidden';
         if (y !== null && y !== undefined) { raiz.style.scrollBehavior = 'auto'; window.scrollTo(0, y); raiz.style.scrollBehavior = antes; }
         clearTimeout(red); red = setTimeout(sacar, 7000);
       },
@@ -400,9 +407,9 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
       texto.classList.add('cambia');
       medidas();
       relojes = [
-        setTimeout(function () { sec.classList.add('clara'); }, 260),
-        setTimeout(function () { texto.classList.remove('cambia'); }, 520),
-        setTimeout(function () { corre = false; candado.sacar(); }, 1150)
+        setTimeout(function () { sec.classList.add('clara'); }, 180),
+        setTimeout(function () { texto.classList.remove('cambia'); }, 360),
+        setTimeout(function () { corre = false; candado.sacar(); }, 700)
       ];
     };
     /* ya terminada, sin movimiento (se llegó desde más abajo) */
@@ -433,7 +440,7 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
       sec.classList.add('va');
       /* si la frase ya venía escribiéndose mientras subía la pantalla, se descuenta ese rato */
       var llevaba = frase && frase.t0 ? desde - frase.t0 : 0;
-      relojes = [setTimeout(achicar, Math.max(500, duraEscritura() - llevaba + 250))];
+      relojes = [setTimeout(achicar, Math.max(400, Math.min(1400, duraEscritura() - llevaba)))];
     };
     var ver = function () {
       var r = sec.getBoundingClientRect(), alto = escena.clientHeight;
@@ -450,9 +457,9 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
     var ultima = 0;
     window.addEventListener('wheel', function (e) {
       var ahora = Date.now(), nuevo = ahora - ultima > 320; ultima = ahora;
-      if (corre && nuevo && e.deltaY > 0 && ahora - desde > 900) apuro();
+      if (corre && nuevo && e.deltaY > 0 && ahora - desde > 450) apuro();
     }, { passive: true });
-    window.addEventListener('touchstart', function () { if (corre && Date.now() - desde > 900) apuro(); }, { passive: true });
+    window.addEventListener('touchstart', function () { if (corre && Date.now() - desde > 450) apuro(); }, { passive: true });
     medidas(); ver();
   }
 
@@ -695,14 +702,14 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
     var mostrar = function () {
       soltarRelojes();
       s.classList.add('abre');
-      relojes = [setTimeout(terminar, 900)];
+      relojes = [setTimeout(terminar, 650)];
     };
     var arrancar = function () {
       llego = true; corre = true;
       candado.poner(null);
       var tope = doc.documentElement.scrollHeight - window.innerHeight;
-      acomodar(Math.min(tope, Math.round(s.getBoundingClientRect().top + (window.pageYOffset || 0))), 900);
-      relojes = [setTimeout(function () { s.classList.add('rueda'); }, 250), setTimeout(mostrar, video ? 2300 : 1500)];
+      acomodar(Math.min(tope, Math.round(s.getBoundingClientRect().top + (window.pageYOffset || 0))), 650);
+      relojes = [setTimeout(function () { s.classList.add('rueda'); }, 120), setTimeout(mostrar, video ? 1600 : 1100)];
     };
     var ver = function () {
       var y = window.pageYOffset || 0, bajando = y > antes; antes = y;
@@ -716,8 +723,8 @@ import { iniciarMedicion } from '../compartido/js/medicion.js';
       if (llego || cerrado) return;
       if (video) {
         /* recién cuando la foto ya ocupa media pantalla: antes se llevaba la página mientras todavía se miraba lo de arriba (ciclos, preguntas) */
-        if (bajando && r.top < alto * 0.5 && r.top > -alto * 0.25) arrancar();
-        else if (r.top <= alto * 0.25) abrir();
+        if (bajando && r.top < alto * 0.5 && r.bottom > alto * 0.35) arrancar();
+        else if (!bajando && r.top <= alto * 0.25) abrir();
       } else if (r.top <= alto * 0.5) {
         /* la remera (Alianzas): un momento para verla y aparece el formulario */
         if (!relojes.length) relojes = [setTimeout(function () { relojes = []; abrir(); }, 900)];

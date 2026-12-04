@@ -374,7 +374,7 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 }
 
 /* ---------- Ciclos de lectura (bloque `ciclos`, en Sobre el club) ----------
-   Fondo crema y tres recuadros alargados y apilados. Cerrados: todo en negro (borde, nombre y dibujo), sobrio.
+   Fondo crema y tres recuadros alargados y apilados. Cerrados: llenos de negro, nombre en crema y dibujo sin color.
    Recién al tocar uno aparece su color, también en el dibujo (pedido de Luz, 4/12/2026: "que no quede tan chiquilín"). */
 .cic{padding:88px 0 80px}
 .cic-cab{max-width:860px;margin:0 auto;padding:0 24px 30px}
@@ -382,17 +382,17 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .cic-cab h2{margin:0;font-size:var(--tit);line-height:1.1;color:var(--bordo);text-wrap:balance}
 .cic-cab .intro{margin:12px 0 0;font-size:var(--txt);line-height:1.5}
 .cic-lista{display:grid;gap:10px;max-width:860px;margin:0 auto;padding:0 16px}
-.ciclo{--g:24px;--c:var(--verde);min-width:0;background:transparent;color:var(--negro);border:1.5px solid var(--negro);border-radius:0 0 26px 0;transition:background-color .4s ease,border-color .4s ease,color .4s ease}
+.ciclo{--g:24px;--c:var(--verde);min-width:0;background:var(--negro);color:var(--crema);border:1.5px solid var(--negro);border-radius:0 0 26px 0;transition:background-color .4s ease,border-color .4s ease,color .4s ease}
 .ciclo.col-frambuesa{--c:var(--frambuesa)}
 .ciclo.col-bordo{--c:var(--bordo)}
 .ciclo.abierto{background:var(--c);border-color:var(--c);color:var(--crema)}
 .cic .cab-h{margin:0;font:inherit}
 .cic .cabeza{appearance:none;width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 22px 14px 24px;background:none;border:0;text-align:left;cursor:pointer;color:inherit;font:inherit}
-.cic .cabeza:focus-visible{outline:3px solid var(--negro);outline-offset:-5px;border-radius:0 0 22px 0}
+.cic .cabeza:focus-visible{outline:3px solid var(--crema);outline-offset:-5px;border-radius:0 0 22px 0}
 .cic .ciclo.abierto .cabeza:focus-visible{outline-color:var(--crema)}
 .cic .cabeza .t{font-size:var(--tit2);line-height:1.2;padding:6px 0}
 .cic .stk{display:block;width:68px;height:68px;flex:none;transition:transform .6s cubic-bezier(.16,1,.3,1)}
-.cic .stk img{width:100%;height:100%;object-fit:contain;filter:grayscale(1);transition:filter .6s ease}
+.cic .stk img{width:100%;height:100%;object-fit:contain;filter:grayscale(1) drop-shadow(1.5px 0 0 var(--crema)) drop-shadow(-1.5px 0 0 var(--crema)) drop-shadow(0 1.5px 0 var(--crema)) drop-shadow(0 -1.5px 0 var(--crema));transition:filter .6s ease}
 /* abierto: el dibujo recupera su color, con un borde fino crema que lo despega del recuadro */
 .cic .ciclo.abierto .stk img{filter:grayscale(0) drop-shadow(1.5px 0 0 var(--crema)) drop-shadow(-1.5px 0 0 var(--crema)) drop-shadow(0 1.5px 0 var(--crema)) drop-shadow(0 -1.5px 0 var(--crema))}
 /* el ex libris es un rectángulo lleno: un poco más chico para que pese igual que los otros dos */
@@ -428,9 +428,8 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
   .cic-lista{gap:12px}
   .ciclo{--g:32px}
   .cic .cabeza{padding:18px 44px 18px 40px}
-  .cic .cabeza .t{font-size:52px}
-  .cic .stk{width:104px;height:104px}
-  .ciclo.abierto .stk{width:92px;height:92px}
+  .cic .stk{width:84px;height:84px}
+  .ciclo.abierto .stk{width:76px;height:76px}
   .js .ciclo.abierto{display:grid;grid-template-columns:minmax(0,1fr) calc(250px + var(--g));grid-template-rows:1fr auto auto 1fr}
   .js .ciclo.abierto .cab-h{grid-column:1;grid-row:2}
   .js .ciclo.abierto .cabeza{padding:var(--g) 24px 0 40px}
@@ -577,7 +576,7 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .wrap.bleed .full.first video{display:block;width:100%;height:clamp(72px,12vw,230px);aspect-ratio:auto;object-fit:cover;object-position:50% 48%;margin:0 0 -2px}
 
 /* ---------- Títulos parejos y frase en Trazo que se escribe (Luz, 30/11/2026) ---------- */
-:root{--tit:clamp(34px,9vw,48px)}
+:root{--tit:clamp(37px,9.7vw,54px)}
 .big-phrase{font-size:var(--tit);text-wrap:balance}
 .faq h2{font-size:var(--tit)}
 /* La frase del manifiesto va en Trazo, más grande, y sus palabras aparecen una tras otra al entrar en pantalla. */
@@ -593,7 +592,7 @@ body{background:var(--crema);color:var(--negro);font-size:18px;line-height:1.55}
 .faq summary:focus-visible{outline-color:var(--verde)}
 .faq .resp{background:rgba(1,109,113,.17);color:#2a3a39}
 /* "Nos vemos entre las flores": siempre en una sola línea; en celu se achica para que entre (en compu mide 44 px). */
-.pie .phrase{white-space:nowrap;font-size:min(44px,calc((100vw - 56px)/10.4))}
+.pie .phrase{white-space:nowrap;font-size:min(50px,calc((100vw - 48px)/10.2))}
 .faq h2{color:var(--verde)}
 /* Respuesta: sin fondo de color; fondo blanco normal (el de la página), letra verde y una línea verde que la separa de la pregunta. */
 .faq .resp{background:transparent;color:var(--verde);border-top:1.5px solid var(--verde)}
@@ -670,11 +669,11 @@ h1.eyebrow{margin:0;line-height:inherit;font-family:inherit}
 .telon>.wrap{max-width:none}
 .telon>.wrap .full{margin:0;overflow:hidden}
 .telon>.wrap .full img{display:block;width:100%;height:100svh;object-fit:cover;object-position:var(--pos,50% 50%);aspect-ratio:auto!important}
-.js .telon{position:relative;min-height:160svh}
+.js .telon{position:relative;min-height:135svh}
 .js .telon>.cover{position:sticky;top:0;z-index:1;height:100svh;background:var(--crema)}
 .js .telon>.wrap{position:sticky;top:0;z-index:2;height:100svh;margin-top:-100svh;overflow:hidden;pointer-events:none}
-.js .telon>.wrap .full.rv{opacity:1;transform:translateY(101%);transition:transform 1.7s cubic-bezier(.66,0,.2,1)}
-.js .telon>.wrap .full img{transform:scale(1.12);transition:transform 2.8s cubic-bezier(.22,.7,.2,1)}
+.js .telon>.wrap .full.rv{opacity:1;transform:translateY(101%);transition:transform 1s cubic-bezier(.66,0,.2,1)}
+.js .telon>.wrap .full img{transform:scale(1.12);transition:transform 1.7s cubic-bezier(.22,.7,.2,1)}
 .js .telon.sube>.wrap .full.rv{transform:none}
 .js .telon.sube>.wrap .full img{transform:none}
 @media(prefers-reduced-motion:reduce){.js .telon{min-height:0}.js .telon>.cover{position:relative}.js .telon>.wrap{position:relative;margin-top:0;height:auto}.js .telon>.wrap .full.rv,.js .telon>.wrap .full img{transform:none;transition:none}}
@@ -728,7 +727,7 @@ h1.eyebrow{margin:0;line-height:inherit;font-family:inherit}
 .js .encoge{height:100svh}
 .js .encoge .enc-escena{position:relative;height:100svh;overflow:hidden}
 .js .encoge.sin-paso *,.js .encoge.sin-paso .enc-foto::after{transition:none!important}
-.js .encoge .enc-foto{position:absolute;left:0;top:0;width:100%;height:100%;transition:left .85s cubic-bezier(.65,0,.2,1),top .85s cubic-bezier(.65,0,.2,1),width .85s cubic-bezier(.65,0,.2,1),height .85s cubic-bezier(.65,0,.2,1)}
+.js .encoge .enc-foto{position:absolute;left:0;top:0;width:100%;height:100%;transition:left .65s cubic-bezier(.65,0,.2,1),top .65s cubic-bezier(.65,0,.2,1),width .65s cubic-bezier(.65,0,.2,1),height .65s cubic-bezier(.65,0,.2,1)}
 .js .encoge .enc-foto::after{content:"";position:absolute;inset:0;background:var(--negro);opacity:.62;pointer-events:none;transition:opacity .6s ease}
 .js .encoge.chica .enc-foto::after{opacity:0}
 .js .encoge .enc-escena .text{position:relative;z-index:2;max-width:none;padding:72px 24px 22px;transition:opacity .32s ease}
@@ -778,11 +777,11 @@ h1.eyebrow{margin:0;line-height:inherit;font-family:inherit}
 /* ---------- Frase que deja su lugar a la foto de los señaladores, entera (Luz, 4/12/2026) ---------- */
 .ff{background:var(--negro);color:var(--rosa);--alto:min(100vh,100vw)}
 .ff .ff-escena{position:relative}
-.ff .ff-frase{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35em;margin:0;padding:60px 30px;text-align:center;font-family:"Trazo","Gabarito",serif;font-weight:400;line-height:1.35;font-size:clamp(28px,8.4vw,34px)}
+.ff .ff-frase{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.35em;margin:0;padding:60px 30px;text-align:center;font-family:"Trazo","Gabarito",serif;font-weight:400;line-height:1.35;font-size:var(--tit)}
 .ff .ff-par{display:block;max-width:100%;text-wrap:balance}
 .ff .ff-foto{margin:0}
 .ff .ff-foto img{display:block;width:100%;height:auto;max-width:720px;margin:0 auto}
-@media(min-width:860px){.ff .ff-frase{font-size:48px;padding:80px 40px}}
+@media(min-width:860px){.ff .ff-frase{padding:80px 40px}}
 @supports(height:100svh){.ff{--alto:min(100svh,100vw)}}
 .js .ff{height:calc(var(--alto) + 65vh)}
 @supports(height:100svh){.js .ff{height:calc(var(--alto) + 65svh)}}
@@ -1003,6 +1002,8 @@ h1.eyebrow{margin:0;line-height:inherit;font-family:inherit}
 .cortina-baja span{font-size:22px;line-height:1;animation:bob 2.2s ease-in-out infinite}
 .cortina-baja:focus-visible{outline:2px solid var(--rosa);outline-offset:2px}
 html.con-cortina{overscroll-behavior-y:contain}
+/* la barra de la compu guarda su lugar cuando la página se frena en una transición: nada se corre de costado */
+html{scrollbar-gutter:stable}
 .faq h2.por-palabras .pb>span{transition-delay:calc(var(--i) * 70ms + .1s)}
 html.cortina-espera .faq h2.por-palabras .pb>span{transform:translateY(125%) rotate(4deg);transition:none}
 @media(min-width:860px){
@@ -1048,12 +1049,12 @@ html.cortina-espera .faq h2.por-palabras .pb>span{transform:translateY(125%) rot
 .con-foto-atras.por-forma .ancha{display:none}
 @media(min-aspect-ratio:1/1){.js .con-foto-atras.por-forma .ancha{display:block}.js .con-foto-atras.por-forma .alta{display:none}}
 .js .con-foto-atras.video.achica img{object-position:50% 50%;transform:scale(1.3)}
-.js .rueda .con-foto-atras.video.achica img{animation:achica 2.8s cubic-bezier(.45,.05,.3,1) both}
+.js .rueda .con-foto-atras.video.achica img{animation:achica 2s cubic-bezier(.45,.05,.3,1) both}
 @keyframes achica{from{transform:scale(1.3)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.js .con-foto-atras.video.achica img{transform:none;animation:none}}
 /* el mismo zoom en los formularios de Alianzas y Preguntas frecuentes (Luz, 4/12/2026): cada foto conserva su encuadre */
 .js .con-fondo.lado-centro .con-foto-atras.video.achica img{object-position:50% 32%}
-@media(min-width:960px){.js .con-fondo.lado-centro .con-foto-atras.video.achica img{object-position:50% 25%}}
+@media(min-width:960px){.js .con-fondo.lado-centro .con-foto-atras.video.achica img{object-position:50% 50%}}
 .sumate+.pie{margin-top:0}
 /* la cita y la frase de la mesa van pegadas, sin hilo claro entre los dos negros */
 .manif+.ff{margin-top:-1px}
@@ -1106,7 +1107,8 @@ html.cortina-espera .faq h2.por-palabras .pb>span{transform:translateY(125%) rot
 @keyframes marqtira{to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){.marqtira-pista{animation:none}}
 /* ---------- Una sola escala de letra (Luz, 4/12/2026): títulos --tit, --tit2 y --tit-g; todo lo que se lee --txt; rótulos 12 px; botones 14 px. Las citas quedan grandes. ---------- */
-.seguir .card .trazo{font-size:var(--tit)}
+.seguir .card .trazo{font-size:min(var(--tit),10vw)}
+@media(min-width:700px){.seguir .card .trazo{font-size:var(--tit)}}
 .encuentro input,.encuentro textarea,.contacto .mensaje input,.contacto .mensaje textarea,.contacto .con-caja .mensaje input,.contacto .con-caja .mensaje textarea{font-size:var(--txt)}
 .faq summary,.encuentro .q{font-size:var(--txt);line-height:1.3}
 .faq details p,.offer .text .pase-lista p{font-size:var(--txt);line-height:1.55}
